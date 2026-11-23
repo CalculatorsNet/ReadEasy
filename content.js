@@ -1,4 +1,4 @@
-// stupid ass content.js script
+// stupid content.js script
 let site = location.hostname;
 let page = document.querySelector("html");
 
@@ -35,13 +35,6 @@ function getBlocks(){
         // skip if inside another one
         let outside = b.parentElement.closest(blockTags);
         if (outside !== null && main.contains(outside)) {
-            continue;
-        }
-        //skip hidden stuff
-        if (b.getClientRects().length === 0){
-            continue;
-        }
-        if (b.getContent.trim().length < 2){
             continue;
         }
         list.push(b);
