@@ -32,6 +32,7 @@ function dysOn(){
     c.style.width = 
     c.style.height =
     c.style.background =
+    c.style.pointerEvents = 
     c.style.zIndex =
     */
    page.appendChild(c);
@@ -55,5 +56,40 @@ function lowOn(){
     page.appendChild(s);
 }
 function lowOff(){
-    if (document.getElementById())
+    if (document.getElementById("readeasy-low") != null){
+        document.getElementById("readeasy-low").remove();
+    }
+}
+
+// adhd
+// a dark box on top and a dark box on the bottom, gap follows mousee
+function adhdOn(){
+    let a = document.createElement("div");
+    a.id = "readeasy-top";
+    /*
+    a.style.position =
+    a.style.top =
+    a.style.left =
+    a.style.width = 
+    a.style.height =
+    a.style.background =
+    a.style.pointerEvents =
+    a.style.zIndex =
+    */
+   page.appendChild(a);
+   let b = document.createElement("div");
+   b.id = "readeasy-bottom";
+   /*
+    b.id =
+    b.style.position =
+    b.style.top =
+    b.style.left =
+    b.style.width = 
+    b.style.height =
+    b.style.background =
+    b.style.pointerEvents = 
+    b.style.zIndex =
+    */
+   page.appendChild(b);
+   document.addEventListener("mousemove", mouse);
 }
