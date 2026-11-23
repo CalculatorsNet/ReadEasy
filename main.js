@@ -14,6 +14,15 @@ let ttsCount = 0;
 let baseColor = "gray";
 let singColor = "pink";
 let doubColor = "red";
+
+//Load the corresponding color of the buttons based on presses
+chrome.storage.local.get(["dysCount", "adhdCount", "lowCount", "simplifyCount", "ttsCount"], (count) => {
+  dysCount = count.dysCount ?? 0;
+  adhdCount = count.adhdCount ?? 0;
+  lowCount = count.lowCount ?? 0;
+  simplifyCount = count.simplifyCount ?? 0;
+  ttsCount = count.ttsCount ?? 0;
+});
 //Handles the color scheming for toggles when single and double tapped given button
 function toggle(element) {
   let item = element.id.toLowerCase();
@@ -35,14 +44,22 @@ function toggle(element) {
       ttsCount++;
       count = ttsCount;
     }
-
+    chrome.storage.local.set({
+      dysCount,
+      adhdCount,
+      lowCount,
+      simplifyCount,
+      ttsCount
+    })
     if (count % 3 == 1) {
       element.style.backgroundColor = singColor;
-    } else     if (count % 3 == 2) {
+    } else  if (count % 3 == 2) {
       element.style.backgroundColor = doubColor;
     } else {
       element.style.backgroundColor = baseColor;
     }
+
+
   });
 }
 
