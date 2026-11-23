@@ -1,5 +1,4 @@
-// ReadEasy content.js script
-
+// stupid ass content.js script
 let site = location.hostname;
 let page = document.querySelector("html");
 
