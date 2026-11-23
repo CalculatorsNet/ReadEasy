@@ -15,8 +15,8 @@ let baseColor = "gray";
 let singColor = "pink";
 let doubColor = "red";
 
-function setColor(element, count) {
-  if (count % 3 == 1) {
+function setColor(element, count, save) {
+  if (count % 3 == 1 && !save) {
     element.style.backgroundColor = singColor;
   } else  if (count % 3 == 2) {
     element.style.backgroundColor = doubColor;
@@ -26,17 +26,38 @@ function setColor(element, count) {
 }
 //Load the corresponding color of the buttons based on presses
 chrome.storage.local.get(["dysCount", "adhdCount", "lowCount", "simplifyCount", "ttsCount"], (count) => {
-  dysCount = count.dysCount ?? 0;
-  adhdCount = count.adhdCount ?? 0;
-  lowCount = count.lowCount ?? 0;
-  simplifyCount = count.simplifyCount ?? 0;
-  ttsCount = count.ttsCount ?? 0;
+//Reset the count and make it the basic normal color if the previous entry was either a temporary or just normal color anyways
+  if (count.dysCount % 3 == 2) {
+    dysCount = count.dysCount;
+  } else {
+    dysCount = 0;
+  }
+  if (count.adhdCount % 3 == 2) {
+    adhdCount = count.adhdCount;
+  } else {
+    adhdCount = 0;
+  }
+  if (count.lowCount % 3 == 2) {
+    lowCount = count.lowCount;
+  } else {
+    lowCount = 0;
+  }
+  if (count.simplifyCount % 3 == 2) {
+    simplifyCount = count.simplifyCount;
+  } else {
+    simplifyCount = 0;
+  }
+  if (count.ttsCount % 3 == 2) {
+    ttsCount = count.ttsCount;
+  } else {
+    ttsCount = 0;
+  }
 
-  setColor(dyslexiaButton, dysCount);
-  setColor(adhdButton, adhdCount);
-  setColor(lowVisionButton, lowCount);
-  setColor(simplifyButton, simplifyCount);
-  setColor(ttsButton, ttsCount);
+  setColor(dyslexiaButton, dysCount, true);
+  setColor(adhdButton, adhdCount, true);
+  setColor(lowVisionButton, lowCount, true);
+  setColor(simplifyButton, simplifyCount, true);
+  setColor(ttsButton, ttsCount, true);
 });
 //Handles the color scheming for toggles when single and double tapped given button
 function toggle(element) {
@@ -66,7 +87,7 @@ function toggle(element) {
       simplifyCount,
       ttsCount
     })
-    setColor(element, count);
+    setColor(element, count, false);
   });
 }
 
