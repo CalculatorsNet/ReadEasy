@@ -20,6 +20,7 @@ function dysOn(){
     s.id = "readeasy-dys";
     // add styles here in the format of like
     // s.innerHTML = 
+    // open dyslexic font and like letter spacing word spacing that type of stuff
     page.appendChild(s);
     let c = document.createElement("div");
     // add styles for c here
@@ -42,4 +43,17 @@ function dysOff(){
     if (document.getElementById("readeasy-dys") != null){
         document.getElementById("readeasy-dys").remove();
     }
+}
+
+// low vision
+function lowOn(){
+    let s = document.createElement("style");
+    s.id = "readeasy-low";
+    // add styles here in the format of like
+    // s.innerHTML = 
+    // increase contrast between background and text color
+    page.appendChild(s);
+}
+function lowOff(){
+    if (document.getElementById())
 }
