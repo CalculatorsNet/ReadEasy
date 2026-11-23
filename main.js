@@ -15,6 +15,15 @@ let baseColor = "gray";
 let singColor = "pink";
 let doubColor = "red";
 
+function setColor(element, count) {
+  if (count % 3 == 1) {
+    element.style.backgroundColor = singColor;
+  } else  if (count % 3 == 2) {
+    element.style.backgroundColor = doubColor;
+  } else {
+    element.style.backgroundColor = baseColor;
+  }
+}
 //Load the corresponding color of the buttons based on presses
 chrome.storage.local.get(["dysCount", "adhdCount", "lowCount", "simplifyCount", "ttsCount"], (count) => {
   dysCount = count.dysCount ?? 0;
@@ -22,6 +31,12 @@ chrome.storage.local.get(["dysCount", "adhdCount", "lowCount", "simplifyCount", 
   lowCount = count.lowCount ?? 0;
   simplifyCount = count.simplifyCount ?? 0;
   ttsCount = count.ttsCount ?? 0;
+
+  setColor(dyslexiaButton, dysCount);
+  setColor(adhdButton, adhdCount);
+  setColor(lowVisionButton, lowCount);
+  setColor(simplifyButton, simplifyCount);
+  setColor(ttsButton, ttsCount);
 });
 //Handles the color scheming for toggles when single and double tapped given button
 function toggle(element) {
@@ -51,15 +66,7 @@ function toggle(element) {
       simplifyCount,
       ttsCount
     })
-    if (count % 3 == 1) {
-      element.style.backgroundColor = singColor;
-    } else  if (count % 3 == 2) {
-      element.style.backgroundColor = doubColor;
-    } else {
-      element.style.backgroundColor = baseColor;
-    }
-
-
+    setColor(element, count);
   });
 }
 
