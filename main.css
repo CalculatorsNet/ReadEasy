@@ -1,11 +1,40 @@
 body {
     height:400px;
     width:300px;
+    justify-content: center;
+  margin: 0 auto;
 }
-
+button{
+    display: block;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    margin-top: 20px;
+    font-size: 25px;
+}
+.access_features{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
 .access_features button{
     height: 100px;
+    text-align:center;
+    align-self: center;
+    justify-content: center;
+    margin-right: 10px;
+    flex-wrap: wrap;
+}
+
+h1{
+    text-align:center;
+    font-size: 50px;
+    margin-top:0px;
+    margin-bottom: 10px;
 }
 label{
-
+    display: block;
+    font-size: 20px;
+    text-align:center;
+    justify-content: center;
 }
