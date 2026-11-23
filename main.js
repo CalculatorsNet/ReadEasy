@@ -16,25 +16,26 @@ let singColor = "pink";
 let doubColor = "red";
 //Handles the color scheming for toggles when single and double tapped given button
 function toggle(element) {
-  let item = element.tagName.toLowerCase();
+  let item = element.id.toLowerCase();
   let count = 0;
-  if (item === "dyslexia_but") {
-    dysCount++;
-    count = dysCount;
-  } else if (item === "adhd_but") {
-    adhdCount++;
-    count = adhdCount;
-  }else if (item === "lowVis_but") {
-    lowCount++;
-    count = lowCount;
-  }else if (item === "simplify_but") {
-    simplifyCount++;
-    count = simplifyCount;
-  }else if (item === "tts_but") {
-    ttsCount++;
-    count = ttsCount;
-  }
   element.addEventListener('click', async () => {
+    if (item === "dyslexia_but") {
+      dysCount++;
+      count = dysCount;
+    } else if (item === "adhd_but") {
+      adhdCount++;
+      count = adhdCount;
+    }else if (item === "lowvis_but") {
+      lowCount++;
+      count = lowCount;
+    }else if (item === "simplify_but") {
+      simplifyCount++;
+      count = simplifyCount;
+    }else if (item === "tts_but") {
+      ttsCount++;
+      count = ttsCount;
+    }
+
     if (count % 3 == 1) {
       element.style.backgroundColor = singColor;
     } else     if (count % 3 == 2) {
