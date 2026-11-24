@@ -45,10 +45,19 @@ label{
     display: flex;
     justify-content: center;
     margin-bottom: 16px;
+    gap: 8px;
 }
 
 .style_picker button {
     flex: 0 1 50px;
+    cursor: pointer;
+    color: #0f172a;
+    border: 1px solid black;
+    border-radius: 8px;
+}
+
+.style_picker button:active {
+    background-color: rgb(220,220,220);
 }
 
 
