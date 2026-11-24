@@ -15,7 +15,7 @@ Colors good for disabilty:
 
 /* body styling, height and width of the page*/
 body {
-    height:400px;
+    height:410px;
     width:360px;
     margin: 0;
     padding: 15px;
@@ -54,6 +54,8 @@ label{
     color: #0f172a;
     border: 1px solid black;
     border-radius: 8px;
+    font-size: 16px;
+    padding:5px;
 }
 
 .style_picker button:active {
