@@ -11,9 +11,12 @@ let lowCount = 0;
 let simplifyCount = 0;
 let ttsCount = 0;
 //Button colors
-let baseColor = "gray";
-let singColor = "pink";
-let doubColor = "red";
+
+
+// UPDATED BY SUYASH: modifying base colors to be more strongly contrasting (all are of the same shade)
+let baseColor = "#0505fc"; // lightest blue 
+let singColor = "#000080"; // medium/dark blue
+let doubColor = "#000003"; // darkest blue
 
 function setColor(element, count, save) {
   if (count % 3 == 1 && !save) {

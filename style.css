@@ -1,10 +1,15 @@
 /*
 PLANNING LOCATION;
 Colors good for disabilty:
+    High Contrast Focus
+    Dark Navy: 000080
+    Off-white: #faf9f6 or #F2F0EF
+    Black: black
 
-
-
-
+    For buttons with 3 versions, it should be three of the same color family, different levels.
+    dark navy: 000003
+    medium navy: 000080
+    light navy: 0505fc
 
 */
 
@@ -15,8 +20,8 @@ body {
     margin: 0;
     padding: 15px;
     font-family:Arial, Helvetica, sans-serif;
-    background-color: #f0d0ce;
-    color: #0f172a;
+    background-color: #faf9f6;
+    color: black;
 }
 
 /* only for the top header that says ReadEasy*/
@@ -32,7 +37,7 @@ label{
     margin-bottom: 14px;
     font-size: 12px;
     line-height: 1.4;
-    color: #0f172a;
+    color: black;
     text-align:center;
 }
 
@@ -52,8 +57,8 @@ label{
     padding: 8px 10px;
     font-size: 13px;
     font-weight: bold;
-    color: #0f172a;
-    border: 1px solid black;
+    color: #faf9f6;
+    border: 1px solid white;
     border-radius: 8px;
     /* to provide the clicking effect */
     cursor: pointer;
