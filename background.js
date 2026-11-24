@@ -1,9 +1,17 @@
+//TODO: proxy api key to ensure it's hidden (do later)
 const apiKey = "use for testing ONLY";
-//delete for after testing
-let sentenceTest = "Despite the fact that the company had experienced a significant decline in its overall profit margins over the course of the previous fiscal year, the board of directors ultimately made the decision to approve a substantial bonus package for all executive-level employees."
+// for testing
+//let sentenceTest = "Despite the fact that the company had experienced a significant decline in its overall profit margins over the course of the previous fiscal year, the board of directors ultimately made the decision to approve a substantial bonus package for all executive-level employees."
 const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
 //getting values from storage
-chrome.storage.local.get(["dysCount", "adhdCount", "lowCount", "simplifyCount", "ttsCount"], (count) => {
+chrome.storage.local.get([
+    "dysCount", 
+    "adhdCount", 
+    "lowCount", 
+    "simplifyCount", 
+    "ttsCount"
+], 
+(count) => {
     console.log(count);
 });
 
@@ -15,8 +23,13 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         chrome.tabs.sendMessage(tabs[0].id, {message: "applyingFeatures"});
     }) 
     
-    chrome.storage.local.set({"dysCount": request.dysCount, "adhdCount": request.adhdCount, "lowCount": request.lowCount, "simplifyCount": request.simplifyCount, "ttsCount": request.ttsCount}) 
-
+    chrome.storage.local.set({
+        "dysCount": request.dysCount, 
+        "adhdCount": request.adhdCount, 
+        "lowCount": request.lowCount, 
+        "simplifyCount": request.simplifyCount, 
+        "ttsCount": request.ttsCount
+    }) 
 });
 
 //switching to gemini api i got bored of this part
@@ -63,7 +76,4 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 });
 
 
-//
-
-
-
+//more stuff later
