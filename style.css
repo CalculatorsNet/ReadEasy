@@ -74,6 +74,12 @@ label{
     padding:5px;
     font-family: "Montserrat", system-ui;
 }
+#classic {
+    font-family: "Montserrat", system-ui;
+}
+#modern {
+    font-family: "Playfair Display", "Montserrat", system-ui;
+}
 
 .style_picker button:active {
     background-color: rgb(220,220,220);
