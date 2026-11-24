@@ -119,6 +119,10 @@ label{
 /* show only when class = modern */
 body.modern .modern_only {
     display: block;
+}
+
+/* ADD ALL MODERN ONLY HERE ... FORMAT:*/
+/* body.modern .modern_only .modern_text {
     margin-top: 10px;
     padding: 8px;
     border-radius: 8px;
@@ -127,6 +131,8 @@ body.modern .modern_only {
     font-size: 13px;
     text-align: center;
 }
+*/ 
+
 
 body.modern {
     height:420px;
@@ -140,7 +146,7 @@ body.modern {
 
 /* ALL CONFIGURATIONS TO ELEMENTS that look different in modern mode*/
 body.modern .access_features button{
-    border-radius: 16px;
+    border-radius: 30px;
 }
 
 body.modern #activate {
