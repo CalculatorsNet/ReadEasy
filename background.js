@@ -22,9 +22,12 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   console.log(text);
 });
 
+//function for the dyslexia
+async function dyslexic() {
+
+}
+
 //switching to gemini api i got bored of this part
-
-
 async function simplifyText(text) {
 
     const response = await fetch(url + apiKey, {
