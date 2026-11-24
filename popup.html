@@ -5,7 +5,7 @@
 <title>ReadyEasy</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class = "classic">
     <h1>ReadEasy</h1>
     <!--Should be selectable buttons that get highlgihted when selected -->
 
@@ -28,13 +28,23 @@
         <!--Dims the other lines and focuses only on a highlighted section-->
         <button id="adhd_but">ADHD</button>
         <!--Larger fonts and more contrast with words and the background -->
-        <button id="lowVis_but">Low VIsion</button>
+        <button id="lowVis_but">Low Vision</button>
         <button id="simplify_but">Simplify</button>
         <button id="tts_but">Text To Speech</button>
     </div>
     <button id="activate">Activate</button>
+
+    <!-- all items that are shown only in modern mode -->
+    <div class = "modern_only">
+        <p class = "modern_text">Modern View Active</p>
+    </div>
+
+    <!-- all items that are only shown in classic mode -->
+    <div class = "classic_only">
+
+    </div>
+
+
     <script src="main.js"></script>
 </body>
 </html>
-
-

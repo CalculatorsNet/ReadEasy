@@ -13,8 +13,15 @@ Colors good for disabilty:
 
 */
 
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+
 /* body styling, height and width of the page*/
-body {
+body.classic {
     height:400px;
     width:360px;
     margin: 0;
@@ -100,4 +107,30 @@ label{
 
 #activate:active{
     background-color: rgb(220,220,220);
+}
+
+/* hide modern only by default */
+.modern_only{
+    display: border-box;
+}
+
+/* show only when class = modern */
+body.modern .modern_only {
+    display: block;
+    margin-top: 10px;
+    padding: 8px;
+    border-radius: 8px;
+    background-color: rgba(232, 231, 224, 0.8);
+    color: #0f172a;
+    font-size: 13px;
+    text-align: center;
+}
+
+body.modern {
+    background-color: green;
+}
+
+/* test: make buttons more round */
+body.modern .access_features button, body.modern #activate{
+    border-radius: 16px;
 }
