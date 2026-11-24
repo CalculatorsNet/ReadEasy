@@ -133,6 +133,7 @@ body.modern {
 }
 
 /* test: make buttons more round */
-body.modern .access_features button, body.modern #activate{
+body.modern .access_features button,
+body.modern #activate{
     border-radius: 16px;
 }

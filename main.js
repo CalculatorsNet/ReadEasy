@@ -4,6 +4,8 @@ let lowVisionButton = document.getElementById("lowVis_but");
 let simplifyButton = document.getElementById("simplify_but");
 let ttsButton = document.getElementById("tts_but");
 let activateButton = document.getElementById("activate");
+let modernButton = document.getElementById("modern");
+let classicButton = document.getElementById("classic");
 //Easy scaling for features and implementing toggles
 let features = [dyslexiaButton, adhdButton, lowVisionButton, simplifyButton, ttsButton];
 let dysCount = 0;
@@ -107,5 +109,33 @@ activateButton.addEventListener('click', async () => {
   //Check all features to see which should be called and which should also be saved
   if (dysCount === 1) {
 
+  }
+});
+
+//Keeps track of which style is in use currently
+function setPopMode(mode) {
+  //Deletes the class
+  document.body.classList.remove("classic", "modern");
+  //Applies the correct style class to body
+  document.body.classList.add(mode);
+  chrome.storage.local.set({ popMode: mode });
+}
+
+modernButton.addEventListener('click', async () => {
+  setPopMode("modern");
+  console.log("modern touched me");
+});
+
+classicButton.addEventListener('click', async () => {
+  setPopMode("classic");
+  console.log("classic touched me");
+})
+
+//Save the state of the style effects
+chrome.storage.local.get(["popMode"], (data) => {
+  if (data.popMode === "modern") {
+    setPopMode("modern");
+  } else {
+    setPopMode("classic");
   }
 });
