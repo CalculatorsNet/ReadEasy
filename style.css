@@ -30,7 +30,7 @@ Colors good for disabilty:
 /* body styling, height and width of the page*/
 body.classic {
     height:450px;
-    width:360px;
+    width:400px;
     margin: 0;
     padding: 15px;
     background-color:rgba(232, 231, 224, 0.8);
@@ -154,7 +154,7 @@ body.modern .modern_only {
 
 body.modern {
     height:450px;
-    width:360px;
+    width:400px;
     margin: 0;
     padding: 15px;
     background-color: #f9fce6;
