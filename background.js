@@ -1,4 +1,4 @@
-const apiKey = "AQ.Ab8RN6IHViz3tcPap-I98zVK7VOxja7nDOjtHYhfraj6vBzWvw";
+const apiKey = "use for testing ONLY";
 //delete for after testing
 let sentenceTest = "Despite the fact that the company had experienced a significant decline in its overall profit margins over the course of the previous fiscal year, the board of directors ultimately made the decision to approve a substantial bonus package for all executive-level employees."
 const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
