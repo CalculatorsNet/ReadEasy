@@ -14,9 +14,9 @@ let ttsCount = 0;
 
 
 // UPDATED BY SUYASH: modifying base colors to be more strongly contrasting (all are of the same shade)
-let baseColor = "#000003";//black
-let singColor = "#000080"; // medium/dark blue
-let doubColor = "#0505fc";; // darkest blue
+let baseColor = "#000037";//black
+let singColor = "#00008a"; // medium/dark blue
+let doubColor = "#0000ff";; // darkest blue
 
 function setColor(element, count, save) {
   if (count % 3 == 1 && !save) {
