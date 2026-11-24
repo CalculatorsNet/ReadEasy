@@ -113,7 +113,7 @@ label{
 
 /* hide modern only by default */
 .modern_only{
-    display: border-box;
+    display: none;
 }
 
 /* show only when class = modern */
@@ -129,7 +129,13 @@ body.modern .modern_only {
 }
 
 body.modern {
+    height:400px;
+    width:360px;
+    margin: 0;
+    padding: 15px;
     background-color: green;
+    color: #0f172a;
+    font-family: Helvetica, Arial, sans-serif;
 }
 
 /* test: make buttons more round */
