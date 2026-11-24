@@ -95,4 +95,6 @@ function adhdOn(){
 
 let webText = getStuff();
 //send message about the text on the website
-browser.runtime.sendMessage({type: "body_text", text: webText})
+chrome.runtime.sendMessage({type: "body_text", text: webText})
+
+chrome.local.storage.get({})
