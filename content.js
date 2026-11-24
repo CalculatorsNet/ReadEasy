@@ -9,8 +9,8 @@ let tts = false;
 
 // get page
 function getStuff(){
-    let stuff = document.querySelector("body");
-    return  stuff.innerText ? stuff : "";
+    let stuff = document.body.innerText;
+    return  stuff;
 }
 
 // dyslexia
@@ -46,14 +46,16 @@ function dysOff(){
 }
 
 // low vision
-function lowOn(){
-    let s = document.createElement("style");
-    s.id = "readeasy-low";
-    // add styles here in the format of like
-    // s.innerHTML =
-    // increase contrast between background and text color
-    page.appendChild(s);
-}
+function lowOn() {
+  //CHANGE THIS TO GREATER THAN 1 AFTER LOWOFF IS MADE (does not turn off right now);
+  const scaleFactor = 1;
+
+  //Check if the  if the lowvision is currently activated
+  if (document.getElementById("generated_lowVision")) return;
+  const newSizing = document.createElement('style');
+  newSizing.id = "generated_lowVision";
+  newSizing.textContent = ` * { font-size: ${scaleFactor}em !important; }`;
+  (document.head || document.documentElement).appendChild(newSizing);}
 // function lowOff(){
 //     if (document.getElementById("readeasy-low") != null){
 //         document.getElementById("readeasy-low").remove();
@@ -97,4 +99,28 @@ let webText = getStuff();
 //send message about the text on the website
 chrome.runtime.sendMessage({type: "body_text", text: webText})
 
-chrome.local.storage.get({})
+//apply the change based on the call and button pressed in popup
+function applyFeature(feature) {
+  if (feature === "dyslexia") {
+    dysOn();
+  } else if (feature === "adhd") {
+    adhdOn();
+  } else if (feature === "lowVision") {
+    lowOn();
+  }
+}
+//Receive the actual requests after being sent it in the popup
+chrome.storage.local.get(["activatedFeatures", "permanentFeatures"], (features) => {
+  //Load the active and permanent features
+  let active = features.activatedFeatures || [];
+  let permanent = features.permanentFeatures || [];
+
+  //Need to check what they are and run the functions accordingly
+  active.forEach((feature) => {
+    applyFeature(feature);
+  });
+
+  permanent.forEach((feature) => {
+    applyFeature(feature);
+  });
+});

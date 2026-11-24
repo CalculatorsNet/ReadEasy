@@ -136,7 +136,7 @@ activateButton.addEventListener('click', async () => {
   if (simplifyCount%3 === 1) {
     activate.push("simplify");
   }
-  if (dysCount % 3 === 2) {
+  if (simplifyCount % 3 === 2) {
     activate.push("simplify");
     permanent.push("simplify")
   }
@@ -150,7 +150,7 @@ activateButton.addEventListener('click', async () => {
   }
 
   //Send the actual requests to the ocntent.js
-  chrome.local.storage.set({ activatedFeatures: activate, permanentFeatures: permanent });
+  await chrome.storage.local.set({ activatedFeatures: activate, permanentFeatures: permanent });
 });
 //Keeps track of which style is in use currently
 function setPopMode(mode) {
@@ -163,12 +163,10 @@ function setPopMode(mode) {
 
 modernButton.addEventListener('click', async () => {
   setPopMode("modern");
-  console.log("modern touched me");
 });
 
 classicButton.addEventListener('click', async () => {
   setPopMode("classic");
-  console.log("classic touched me");
 })
 
 //Save the state of the style effects
