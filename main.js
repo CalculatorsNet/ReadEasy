@@ -13,13 +13,11 @@ let adhdCount = 0;
 let lowCount = 0;
 let simplifyCount = 0;
 let ttsCount = 0;
-//Button colors
-
 
 // UPDATED BY SUYASH: modifying base colors to be more strongly contrasting (all are of the same shade)
 let baseColor = "#000037";//black
 let singColor = "#00008a"; // medium/dark blue
-let doubColor = "#0000ff";; // darkest blue
+let doubColor = "#0000ff"; // darkest blue
 
 function setColor(element, count, save) {
   if (count % 3 == 1 && !save) {
@@ -156,6 +154,16 @@ activateButton.addEventListener('click', async () => {
 function setPopMode(mode) {
   //Deletes the class
   document.body.classList.remove("classic", "modern");
+
+  // to update the button. the current version gets greater bolding than the other version.
+  if (mode === "modern") {
+    modernButton.style.fontWeight = "bold";
+    classicButton.style.fontWeight = "250";
+  } else {
+    classicButton.style.fontWeight = "bold";
+    modernButton.style.fontWeight = "250";
+  }
+
   //Applies the correct style class to body
   document.body.classList.add(mode);
   chrome.storage.local.set({ popMode: mode });
