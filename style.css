@@ -22,7 +22,7 @@ Colors good for disabilty:
 
 /* body styling, height and width of the page*/
 body.classic {
-    height:400px;
+    height:450px;
     width:360px;
     margin: 0;
     padding: 15px;
@@ -129,17 +129,20 @@ body.modern .modern_only {
 }
 
 body.modern {
-    height:400px;
+    height:420px;
     width:360px;
     margin: 0;
     padding: 15px;
-    background-color: green;
+    background-color: #f9fce6;
     color: #0f172a;
     font-family: Helvetica, Arial, sans-serif;
 }
 
-/* test: make buttons more round */
-body.modern .access_features button,
-body.modern #activate{
+/* ALL CONFIGURATIONS TO ELEMENTS that look different in modern mode*/
+body.modern .access_features button{
     border-radius: 16px;
+}
+
+body.modern #activate {
+    border-radius: 0px;
 }
