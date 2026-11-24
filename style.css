@@ -1,3 +1,4 @@
+/* body styling, height and width of the page*/
 body {
     height:340px;
     width:360px;
@@ -8,37 +9,43 @@ body {
     color: #0f172a;
 }
 
+/* only for the top header that says ReadEasy*/
 h1 {
     margin: 0 0 6px;
     font-size: 22px;
     text-align: center;
 }
 
-button{
-    display: block;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto;
-    margin-top: 20px;
-    font-size: 25px;
-}
-.access_features{
-    display:flex;
-    justify-content: center;
-    align-items: center;
-}
-.access_features button{
-    height: 100px;
-    text-align:center;
-    align-self: center;
-    justify-content: center;
-    margin-right: 10px;
-    flex-wrap: wrap;
-}
-
+/* the label that is at the top, explains how buttons work*/
 label{
     display: block;
-    font-size: 20px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #0f172a;
     text-align:center;
+}
+
+/* from the buttons div, access_features */
+
+.access_features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     justify-content: center;
 }
+
+.access_features button {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 110px;
+    min-height: 46px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #0f172a;
+    border: 1px solid black;
+    border-radius: 8px;
+    /* to provide the clicking effect */
+    cursor: pointer;
+}
+
