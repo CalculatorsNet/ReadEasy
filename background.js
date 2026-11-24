@@ -1,4 +1,4 @@
-const apiKey = "add later for testing" //move to env variable later
+const apiKey = "AQ.Ab8RN6IHViz3tcPap-I98zVK7VOxja7nDOjtHYhfraj6vBzWvw";
 //delete for after testing
 let sentenceTest = "Despite the fact that the company had experienced a significant decline in its overall profit margins over the course of the previous fiscal year, the board of directors ultimately made the decision to approve a substantial bonus package for all executive-level employees."
 const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
@@ -22,6 +22,8 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 //switching to gemini api i got bored of this part
 
 
+
+//simplify text logic
 async function simplifyText(text) {
 
     const response = await fetch(url, {
@@ -39,8 +41,29 @@ async function simplifyText(text) {
         }
     );
     const data = await response.json();
-    const gemini_response = data.candidates[0]?.content.parts?.[0].text; 
+    const gemini_response = data.candidates?.[0]?.content?.parts?.[0]?.text; 
+    console.log(data);
     console.log("simplified text: ", gemini_response)
+    return gemini_response;
 }
 
-simplifyText(sentenceTest);
+//function to grab website text from content.js, process and send back to content.js to display on website
+//request type should be "simplify_text"
+chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+    if(request.type === "simplify_text"){
+        simplifyText(request.text).then((simplifiedText) => {
+            sendResponse({simplifiedText: simplifiedText});
+        }).catch((error) => {
+            console.error("simplifying text failed: ", error);
+            sendResponse({simplifiedText: null});
+            
+        });
+        return true;
+    }
+});
+
+
+//
+
+
+
