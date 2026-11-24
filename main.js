@@ -11,9 +11,9 @@ let lowCount = 0;
 let simplifyCount = 0;
 let ttsCount = 0;
 //Button colors
-let baseColor = "gray";
-let singColor = "pink";
-let doubColor = "red";
+let baseColor = "rgba(226, 235, 229, 0.8)";
+let singColor = "rgba(220, 252, 154, 0.8)";
+let doubColor = "rgba(164, 253, 0, 0.8)";
 
 function setColor(element, count, save) {
   if (count % 3 == 1 && !save) {
