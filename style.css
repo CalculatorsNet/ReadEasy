@@ -72,6 +72,7 @@ label{
     border-radius: 8px;
     font-size: 16px;
     padding:5px;
+    font-family: "Montserrat", system-ui;
 }
 
 .style_picker button:active {
@@ -151,7 +152,7 @@ body.modern {
     margin: 0;
     padding: 15px;
     background-color: #f9fce6;
-    background: linear-gradient(45deg, #000037 0%, #0000ff 100%);
+    background: linear-gradient(45deg, #0000ff 0%, #0084ff 100%);
     color: white;
     font-family: Helvetica, Arial, sans-serif;
 }
@@ -162,6 +163,17 @@ body.modern h1{
     font-size: 45px;
     text-align: center;
     font-family: "Comic Relief", "Comic Sans MS", system-ui;
+}
+
+body.modern .style_picker button {
+    flex: 0 1 50px;
+    cursor: pointer;
+    color: #0f172a;
+    border: 1px solid black;
+    border-radius: 8px;
+    font-size: 16px;
+    padding:5px;
+    font-family: "Playfair Display", "Montserrat", system-ui;
 }
 
 body.modern label {
