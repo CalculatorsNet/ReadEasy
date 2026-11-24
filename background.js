@@ -1,4 +1,4 @@
-const apiKey = "AQ.Ab8RN6JH9bujOC_RqJHBLHsUJKbfnsr6wasqxlgWDWd1fTzmoQ" //move to env variable later
+const apiKey = "add later for testing" //move to env variable later
 //delete for after testing
 let sentenceTest = "Despite the fact that the company had experienced a significant decline in its overall profit margins over the course of the previous fiscal year, the board of directors ultimately made the decision to approve a substantial bonus package for all executive-level employees."
 const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"

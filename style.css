@@ -1,40 +1,200 @@
-body {
-    height:400px;
-    width:300px;
-    justify-content: center;
-  margin: 0 auto;
-}
-button{
-    display: block;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto;
-    margin-top: 20px;
-    font-size: 25px;
-}
-.access_features{
-    display:flex;
-    justify-content: center;
-    align-items: center;
-}
-.access_features button{
-    height: 100px;
-    text-align:center;
-    align-self: center;
-    justify-content: center;
-    margin-right: 10px;
-    flex-wrap: wrap;
+/*
+PLANNING LOCATION;
+Colors good for disabilty:
+    High Contrast Focus
+    Dark Navy: 000080
+    Off-white: #faf9f6 or #F2F0EF
+    Black: black
+
+    For buttons with 3 versions, it should be three of the same color family, different levels.
+    dark navy: 000003
+    medium navy: 000080
+    light navy: 0505fc
+
+*/
+
+/* Comic Relief import*/
+@import url('https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap');
+/* Montserrat import*/
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+/* Playfair Display import */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
-h1{
-    text-align:center;
-    font-size: 50px;
-    margin-top:0px;
-    margin-bottom: 10px;
+
+/* body styling, height and width of the page*/
+body.classic {
+    height:450px;
+    width:360px;
+    margin: 0;
+    padding: 15px;
+    background-color:rgba(232, 231, 224, 0.8);
+    color: #0f172a;
+    font-family: system-ui;
 }
+    /* only for the top header that says ReadEasy*/
+h1 {
+    margin: 0 0 6px;
+    font-size: 45px;
+    text-align: center;
+    font-family: "Comic Relief", "Comic Sans MS", system-ui;
+}
+
+/* the label that is at the top, explains how buttons work*/
 label{
     display: block;
+    margin-bottom: 14px;
     font-size: 20px;
+    line-height: 1.4;
+    color: black;
     text-align:center;
+    font-family: "Montserrat", system-ui;
+    }
+
+/* classy vs modern style picker */
+.style_picker {
+    display: flex;
     justify-content: center;
+    margin-bottom: 16px;
+    gap: 8px;
+}
+
+.style_picker button {
+    flex: 0 1 50px;
+    cursor: pointer;
+    color: #0f172a;
+    border: 1px solid black;
+    border-radius: 8px;
+    font-size: 16px;
+    padding:5px;
+    font-family: "Montserrat", system-ui;
+}
+
+.style_picker button:active {
+    background-color: rgb(220,220,220);
+}
+
+
+/* from the buttons div, access_features */
+
+.access_features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+.access_features button {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 110px;
+    min-height: 46px;
+    padding: 8px 10px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #faf9f6;
+    border: 1px solid white;
+    border-radius: 8px;
+    font-family: "Montserrat", system-ui;
+
+    /* to provide the clicking effect */
+    cursor: pointer;
+}
+
+#activate {
+    display: block;
+    width: 100%;
+    margin-top: 18px;
+    padding: 10px 14px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #0f172a;
+    border: 1px solid black;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: "Montserrat", system-ui;
+}
+
+#activate:active{
+    background-color: rgb(220,220,220);
+}
+
+/* hide modern only by default */
+.modern_only{
+    display: none;
+}
+
+/* show only when class = modern */
+body.modern .modern_only {
+    display: block;
+}
+
+/* ADD ALL MODERN ONLY HERE ... FORMAT:*/
+/* body.modern .modern_only .modern_text {
+    margin-top: 10px;
+    padding: 8px;
+    border-radius: 8px;
+    background-color: rgba(232, 231, 224, 0.8);
+    color: #0f172a;
+    font-size: 13px;
+    text-align: center;
+}
+*/ 
+
+
+body.modern {
+    height:450px;
+    width:360px;
+    margin: 0;
+    padding: 15px;
+    background-color: #f9fce6;
+    background: linear-gradient(45deg, #0000ff 0%, #0084ff 100%);
+    color: white;
+    font-family: Helvetica, Arial, sans-serif;
+}
+
+/* ALL CONFIGURATIONS TO ELEMENTS that look different in modern mode*/
+body.modern h1{
+    margin: 0 0 6px;
+    font-size: 45px;
+    text-align: center;
+    font-family: "Comic Relief", "Comic Sans MS", system-ui;
+}
+
+body.modern .style_picker button {
+    flex: 0 1 50px;
+    cursor: pointer;
+    color: #0f172a;
+    border: 1px solid black;
+    border-radius: 8px;
+    font-size: 16px;
+    padding:5px;
+    font-family: "Playfair Display", "Montserrat", system-ui;
+}
+
+body.modern label {
+    color: white;
+    font-weight: 400;
+    font-family: "Playfair Display", "Montserrat", system-ui;
+}
+
+body.modern .access_features button{
+    border-radius: 30px;
+    box-sizing: border-box;
+    padding: 5px 5px;
+    font-family: "Playfair Display", "Montserrat", system-ui;
+}
+
+body.modern #activate {
+    border-radius: 30px;
+    padding: 5px;
+    width: 100px;
+    margin: 18px auto 0;
+    display: grid;
+    place-items: center;
+    font-family: "Montserrat", system-ui;
 }

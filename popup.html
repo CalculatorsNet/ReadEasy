@@ -5,11 +5,23 @@
 <title>ReadyEasy</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <h1>Read Easy</h1>
-    <!--Should be selectable buttons that get highlgihted when selected
-   Double tap changes color to signify that that feature will activate automatically on all websites -->
+<body class = "classic">
+    <h1>ReadEasy</h1>
+    <!--Should be selectable buttons that get highlgihted when selected -->
+
+    <!-- allows one to pick between classic or modern -->
+    <div class = "style_picker">
+        <button id="classic"> Classic </button>
+        <button id="modern"> Modern </button>
+    </div>
+
+
+   <!-- Double tap changes color to signify that that feature will activate automatically on all websites -->
 <label>Single tap to activate for current website. Double tap to activate automatically on all websites</label>
+
+
+
+
    <div class="access_features">
         <!--Increased letter spacing (1.5 to 2.0)
        Simple fonts like sans serif or opendyslexic
@@ -19,11 +31,23 @@
         <!--Dims the other lines and focuses only on a highlighted section-->
         <button id="adhd_but">ADHD</button>
         <!--Larger fonts and more contrast with words and the background -->
-        <button id="lowVis_but">Low VIsion</button>
+        <button id="lowVis_but">Low Vision</button>
         <button id="simplify_but">Simplify</button>
         <button id="tts_but">Text To Speech</button>
     </div>
     <button id="activate">Activate</button>
+
+    <!-- all items that are shown only in modern mode -->
+    <div class = "modern_only">
+        
+    </div>
+
+    <!-- all items that are only shown in classic mode -->
+    <div class = "classic_only">
+
+    </div>
+
+
     <script src="main.js"></script>
 </body>
 </html>

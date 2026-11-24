@@ -3,6 +3,9 @@ let adhdButton = document.getElementById("adhd_but");
 let lowVisionButton = document.getElementById("lowVis_but");
 let simplifyButton = document.getElementById("simplify_but");
 let ttsButton = document.getElementById("tts_but");
+let activateButton = document.getElementById("activate");
+let modernButton = document.getElementById("modern");
+let classicButton = document.getElementById("classic");
 //Easy scaling for features and implementing toggles
 let features = [dyslexiaButton, adhdButton, lowVisionButton, simplifyButton, ttsButton];
 let dysCount = 0;
@@ -11,9 +14,12 @@ let lowCount = 0;
 let simplifyCount = 0;
 let ttsCount = 0;
 //Button colors
-let baseColor = "gray";
-let singColor = "pink";
-let doubColor = "red";
+
+
+// UPDATED BY SUYASH: modifying base colors to be more strongly contrasting (all are of the same shade)
+let baseColor = "#000037";//black
+let singColor = "#00008a"; // medium/dark blue
+let doubColor = "#0000ff";; // darkest blue
 
 function setColor(element, count, save) {
   if (count % 3 == 1 && !save) {
@@ -95,3 +101,79 @@ function toggle(element) {
 for (let i = 0; i < features.length; i++){
   toggle(features[i]);
 }
+
+
+activateButton.addEventListener('click', async () => {
+  //stores the features that are currently permanent (clicked twice)
+  let permanent = [];
+  //permanent and temp together that need to be called
+  let activate = [];
+  //Check all features to see which should be called and which should also be saved
+  if (dysCount%3 === 1) {
+    activate.push("dyslexia");
+  }
+  if (dysCount % 3 === 2) {
+    activate.push("dyslexia");
+    permanent.push("dyslexia")
+  }
+
+  if (adhdCount%3 === 1) {
+    activate.push("adhd");
+  }
+  if (adhdCount % 3 === 2) {
+    activate.push("adhd");
+    permanent.push("adhd")
+  }
+
+  if (lowCount%3 === 1) {
+    activate.push("lowVision");
+  }
+  if (lowCount % 3 === 2) {
+    activate.push("lowVision");
+    permanent.push("lowVision")
+  }
+
+  if (simplifyCount%3 === 1) {
+    activate.push("simplify");
+  }
+  if (simplifyCount % 3 === 2) {
+    activate.push("simplify");
+    permanent.push("simplify")
+  }
+
+  if (ttsCount%3 === 1) {
+    activate.push("tts");
+  }
+  if (ttsCount % 3 === 2) {
+    activate.push("tts");
+    permanent.push("tts")
+  }
+
+  //Send the actual requests to the ocntent.js
+  await chrome.storage.local.set({ activatedFeatures: activate, permanentFeatures: permanent });
+});
+//Keeps track of which style is in use currently
+function setPopMode(mode) {
+  //Deletes the class
+  document.body.classList.remove("classic", "modern");
+  //Applies the correct style class to body
+  document.body.classList.add(mode);
+  chrome.storage.local.set({ popMode: mode });
+}
+
+modernButton.addEventListener('click', async () => {
+  setPopMode("modern");
+});
+
+classicButton.addEventListener('click', async () => {
+  setPopMode("classic");
+})
+
+//Save the state of the style effects
+chrome.storage.local.get(["popMode"], (data) => {
+  if (data.popMode === "modern") {
+    setPopMode("modern");
+  } else {
+    setPopMode("classic");
+  }
+});
