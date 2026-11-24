@@ -13,6 +13,13 @@ Colors good for disabilty:
 
 */
 
+/* Comic Relief import*/
+@import url('https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap');
+/* Montserrat import*/
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+/* Playfair Display import */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
 *,
 *::before,
 *::after {
@@ -28,13 +35,14 @@ body.classic {
     padding: 15px;
     background-color:rgba(232, 231, 224, 0.8);
     color: #0f172a;
-    font-family: Helvetica, Arial, sans-serif;
+    font-family: system-ui;
 }
     /* only for the top header that says ReadEasy*/
 h1 {
     margin: 0 0 6px;
     font-size: 45px;
     text-align: center;
+    font-family: "Comic Relief", "Comic Sans MS", system-ui;
 }
 
 /* the label that is at the top, explains how buttons work*/
@@ -45,6 +53,7 @@ label{
     line-height: 1.4;
     color: black;
     text-align:center;
+    font-family: "Montserrat", system-ui;
     }
 
 /* classy vs modern style picker */
@@ -89,6 +98,7 @@ label{
     color: #faf9f6;
     border: 1px solid white;
     border-radius: 8px;
+    font-family: "Montserrat", system-ui;
 
     /* to provide the clicking effect */
     cursor: pointer;
@@ -105,6 +115,7 @@ label{
     border: 1px solid black;
     border-radius: 8px;
     cursor: pointer;
+    font-family: "Montserrat", system-ui;
 }
 
 #activate:active{
@@ -135,20 +146,43 @@ body.modern .modern_only {
 
 
 body.modern {
-    height:420px;
+    height:450px;
     width:360px;
     margin: 0;
     padding: 15px;
     background-color: #f9fce6;
-    color: #0f172a;
+    background: linear-gradient(45deg, #000037 0%, #0000ff 100%);
+    color: white;
     font-family: Helvetica, Arial, sans-serif;
 }
 
 /* ALL CONFIGURATIONS TO ELEMENTS that look different in modern mode*/
+body.modern h1{
+    margin: 0 0 6px;
+    font-size: 45px;
+    text-align: center;
+    font-family: "Comic Relief", "Comic Sans MS", system-ui;
+}
+
+body.modern label {
+    color: white;
+    font-weight: 400;
+    font-family: "Playfair Display", "Montserrat", system-ui;
+}
+
 body.modern .access_features button{
     border-radius: 30px;
+    box-sizing: border-box;
+    padding: 5px 5px;
+    font-family: "Playfair Display", "Montserrat", system-ui;
 }
 
 body.modern #activate {
-    border-radius: 0px;
+    border-radius: 30px;
+    padding: 5px;
+    width: 100px;
+    margin: 18px auto 0;
+    display: grid;
+    place-items: center;
+    font-family: "Montserrat", system-ui;
 }
