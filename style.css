@@ -204,3 +204,40 @@ body.modern #activate {
     place-items: center;
     font-family: "Montserrat", system-ui;
 }
+
+
+/* shared popup frame for the settings stuff */
+body.classic, body.modern {
+    position: relative;
+    overflow: hidden;
+    width: 400px;
+    height: 450px;
+    margin: 0;
+    padding: 15px;
+}
+
+/* overall top bar */
+.top-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* refers to both the settings icon and the x icon */
+.icon_button {
+    background: transparent;
+    border: 1px solid currentColor;
+    cursor: pointer;
+    border-radius: 8px;
+    color: inherit;
+    font-size: 18px;
+    line-height: 1;
+    padding: 6px 8px;
+}
+
+.top-bar .icon_button {
+    position: absolute;
+    right: 0;
+    top: 2px;
+}
