@@ -3,6 +3,7 @@ let adhdButton = document.getElementById("adhd_but");
 let lowVisionButton = document.getElementById("lowVis_but");
 let simplifyButton = document.getElementById("simplify_but");
 let ttsButton = document.getElementById("tts_but");
+let activateButton = document.getElementById("activate");
 //Easy scaling for features and implementing toggles
 let features = [dyslexiaButton, adhdButton, lowVisionButton, simplifyButton, ttsButton];
 let dysCount = 0;
@@ -98,3 +99,13 @@ function toggle(element) {
 for (let i = 0; i < features.length; i++){
   toggle(features[i]);
 }
+
+
+activateButton.addEventListener('click', async () => {
+  //stores the features that are currently permanent (clicked twice)
+  let permanent = [];
+  //Check all features to see which should be called and which should also be saved
+  if (dysCount === 1) {
+
+  }
+});

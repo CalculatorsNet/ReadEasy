@@ -61,6 +61,8 @@ label{
     color: #0f172a;
     border: 1px solid black;
     border-radius: 8px;
+    font-size: 16px;
+    padding:5px;
 }
 
 .style_picker button:active {
