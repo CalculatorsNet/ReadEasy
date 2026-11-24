@@ -238,7 +238,7 @@ body.classic, body.modern {
 
 .top-bar .icon_button {
     position: absolute;
-    right: 0;
+    left: 0;
     top: 2px;
 }
 
@@ -254,7 +254,7 @@ body.classic, body.modern {
 .settings-drawer {
     position: fixed;
     top: 0;
-    right: 0;
+    left: 0;
     width: 250px;
     height: 100%;
     padding: 16px;
@@ -264,8 +264,8 @@ body.classic, body.modern {
     color: #0f172a; /* wait what have we been using this color for */
 
     /* animations */
-    box-shadow: -4px 0 16px rgba(0,0,0,.2);
-    transform: translateX(100%);
+    box-shadow: 4px 0 16px rgba(0,0,0,.2);
+    transform: translateX(-100%);
     transition: transform 0.25s ease;
 
     /* yeah the z-index here does have to be larger */
