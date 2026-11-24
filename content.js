@@ -47,6 +47,7 @@ function dysOff(){
 
 // low vision
 function lowOn(){
+
     let s = document.createElement("style");
     s.id = "readeasy-low";
     // add styles here in the format of like
