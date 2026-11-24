@@ -185,3 +185,25 @@ chrome.storage.local.get(["popMode"], (data) => {
     setPopMode("classic");
   }
 });
+
+
+
+// SETTINGS PAGE SETUP - done by svaki
+const settingsButton = document.getElementById("settings");                 // button to open settings
+const closeDrawerButton = document.getElementById("close-drawer-button");   // button to close drawer (the 'x')
+const drawer = document.getElementById("settings-drawer");                  // the drawer (the whole aside)
+const backdrop = document.getElementById("drawer-backdrop");                // the backdrop to gray out the rest of the screen
+// modernButton and classicButton are defined at the start :)
+// const fontSizeSelect = document.getElementById("font-size-select");         for the future cool thing :) (will need updating)
+
+// function to set drawer open
+function setDrawerOpen (isOpen) {
+  drawer.classList.toggle("is-open", isOpen);
+  backdrop.hidden = !isOpen;
+  settingsButton.setAttribute("aria-expanded", String(isOpen));
+}
+
+settingsButton.addEventListener("click", () => setDrawerOpen(true));
+closeDrawerButton.addEventListener("click", () => setDrawerOpen(false));
+// you can also close by hitting the backdrop
+backdrop.addEventListener("click", () => setDrawerOpen(false));
