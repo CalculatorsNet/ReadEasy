@@ -17,21 +17,35 @@
     <div id = "drawer-backdrop" class = "drawer-backdrop" hidden> </div>
 
     <!-- right-side settings panel using an aside -->
+    <aside id = "settings-drawer" class = "settings-drawer" aria-label = "Extension settings">
+
         <!-- div for drawer header -->
+        <div class = "drawer-header">
+            <h2>Settings</h2>
+            <!-- also made a close drawer button, works the same as the overlay i think -->
+            <button id = "close-drawer-button" class = "icon_button" type = "button" aria-label = "Close settings">&times</button>
+        </div>
 
-
-        <!-- div for c/m choice -->
-
+        <!-- div for c/m theme choice -->
+        <div class = "setting-group">
+            <span class = "setting-label">Theme</span>
+            <div class = "style_picker">
+                <button id = "classic" type = "button">Classic</button>
+                <button id = "modern" type = "button">Modern</button>
+            </div>
+        </div>
 
         <!-- FUTURE ADDITION: font-size selector feature? -->
 
-
+    </aside>
     <!-- allows one to pick between classic or modern -->
+
+    <!-- not needed, style picker is now in the settings page, see second div inside the aside above.
     <div class = "style_picker">
         <button id="classic"> Classic </button>
         <button id="modern"> Modern </button>
     </div>
-
+    -->
 
    <!-- Double tap changes color to signify that that feature will activate automatically on all websites -->
 <label>Single tap to activate for current website. Double tap to activate automatically on all websites</label>
