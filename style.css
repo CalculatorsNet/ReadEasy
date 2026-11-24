@@ -41,6 +41,18 @@ label{
     text-align:center;
 }
 
+/* classy vs modern style picker */
+.style_picker {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.style_picker button {
+    flex: 0 1 50px;
+}
+
+
 /* from the buttons div, access_features */
 
 .access_features {
