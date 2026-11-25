@@ -66,45 +66,17 @@ function lowOff(){
 }
 
 // adhd
-// a dark box on top and a dark box on the bottom, gap follows mousee
-function adhdOn(){
-    let a = document.createElement("div");
-    a.id = "readeasy-top";
-    /*
-    a.style.position =
-    a.style.top =
-    a.style.left =
-    a.style.width =
-    a.style.height =
-    a.style.background =
-    a.style.pointerEvents =
-    a.style.zIndex =
-    */
-   page.appendChild(a);
-   let b = document.createElement("div");
-   b.id = "readeasy-bottom";
-   /*
-    b.id =
-    b.style.position =
-    b.style.top =
-    b.style.left =
-    b.style.width =
-    b.style.height =
-    b.style.background =
-    b.style.pointerEvents =
-    b.style.zIndex =
-    */
-   page.appendChild(b);
-   document.addEventListener("mousemove", mouse);
-}
-
 let adhdGapHeight = 90;
-function mouse(e) {
+let adhdLastY = null;
+
+function renderAdhdMask(clientY) {
   let topBox = document.getElementById("readeasy-top");
   let bottomBox = document.getElementById("readeasy-bottom");
   if (!topBox || !bottomBox) return;
 
-  let y = e.clientY;
+  let y = typeof clientY === "number" ? clientY : (adhdLastY ?? window.innerHeight / 2);
+  adhdLastY = y;
+
   let gapTop = Math.max(0, y - adhdGapHeight / 2);
   let gapBottom = Math.min(window.innerHeight, y + adhdGapHeight/2);
 
@@ -125,6 +97,34 @@ function mouse(e) {
   bottomBox.style.background = "rgba(0,0,0,.55)";
   bottomBox.style.pointerEvents = "none";
   bottomBox.style.zIndex = "2147483646";
+}
+
+// a dark box on top and a dark box on the bottom, gap follows mousee
+function adhdOn(){
+    let container = document.body || document.documentElement;
+    if (!container) return;
+
+    let topBox = document.getElementById("readeasy-top");
+    if (!topBox) {
+      topBox = document.createElement("div");
+      topBox.id = "readeasy-top";
+      container.appendChild(topBox);
+    }
+
+    let bottomBox = document.getElementById("readeasy-bottom");
+    if (!bottomBox) {
+      bottomBox = document.createElement ("div");
+      bottomBox.id = "readeasy-bottom";
+      container.appendChild(bottomBox);
+    }
+
+    renderAdhdMask(adhdLastY ?? window.innerHeight/2);
+    document.removeEventListener("mousemove", mouse);
+    document.addEventListener("mousemove", mouse);
+}
+
+function mouse(e) {
+  renderAdhdMask(e.clientY);
 }
 
 function adhdOff() {
