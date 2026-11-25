@@ -1,8 +1,10 @@
 //TODO: proxy api key to ensure it's hidden (do later)
-const apiKey = "use for testing ONLY";
+//const apiKey = "use for testing ONLY";
+
 // for testing
-//let sentenceTest = "Despite the fact that the company had experienced a significant decline in its overall profit margins over the course of the previous fiscal year, the board of directors ultimately made the decision to approve a substantial bonus package for all executive-level employees."
-const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+let sentenceTest = "Despite the fact that the company had experienced a significant decline in its overall profit margins over the course of the previous fiscal year, the board of directors ultimately made the decision to approve a substantial bonus package for all executive-level employees."
+//const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
+const url = "https://readeasy-simplify-proxy.hiderkey.workers.dev/"; //tenative url for worker to use
 //getting values from storage
 chrome.storage.local.get([
     "dysCount", 
@@ -38,13 +40,12 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
 //simplify text logic
 async function simplifyText(text) {
-
     const response = await fetch(url, {
             method: "POST",
             headers:
             {
                 "Content-Type": "application/json",
-                "x-goog-api-key": apiKey  
+                //delete later "x-goog-api-key": apiKey  
             },
             body: JSON.stringify({
                 contents: [{
@@ -77,3 +78,5 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
 
 //more stuff later
+//test code for service worker
+simplifyText(sentenceTest);
