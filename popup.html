@@ -37,9 +37,12 @@
                 <button id = "classic" type = "button">Classic</button>
                 <button id = "modern" type = "button">Modern</button>
             </div>
+            <!-- FUTURE ADDITION: font-size selector feature?
+            The goat Ezra is implenting it right now-->
+            <span class="setting-label">Low Vision Text Multiplier</span>
+            <input id="vision_slider" type = "range" min=".9" max="2" step=".05" value="1">
+            <label id="vision_multiplier">1</label>
         </div>
-
-        <!-- FUTURE ADDITION: font-size selector feature? -->
 
     </aside>
     <!-- allows one to pick between classic or modern -->
@@ -74,7 +77,7 @@
 
     <!-- all items that are shown only in modern mode -->
     <div class = "modern_only">
-        
+
     </div>
 
     <!-- all items that are only shown in classic mode -->
