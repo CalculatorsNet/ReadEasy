@@ -309,3 +309,11 @@ body.classic, body.modern {
     border-width: 1px;
     border-radius: 20px;
 }
+
+#extension_multiplier {
+    background-color: white;
+    border-color: black;
+    border: solid;
+    border-width: 1px;
+    border-radius: 20px;
+}

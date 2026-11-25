@@ -198,7 +198,6 @@ const closeDrawerButton = document.getElementById("close-drawer-button");   // b
 const drawer = document.getElementById("settings-drawer");                  // the drawer (the whole aside)
 const backdrop = document.getElementById("drawer-backdrop");                // the backdrop to gray out the rest of the screen
 // modernButton and classicButton are defined at the start :)
-// const fontSizeSelect = document.getElementById("font-size-select");         for the future cool thing :) (will need updating)
 
 // function to set drawer open
 function setDrawerOpen (isOpen) {
@@ -215,4 +214,15 @@ backdrop.addEventListener("click", () => setDrawerOpen(false));
 //Get the value for the vision multiplier visionSlider
 visionSlider.addEventListener('change', async () => {
   visionMulitplierLabel.textContent = visionSlider.value;
+})
+
+// extension multiplier: extension_multiplier
+let extensionSlider = document.getElementById("extension_slider");
+let extensionMultiplierLabel = document.getElementById("extension_multiplier");
+let extFontMult = extensionMultiplierLabel.textContent;                           // keep track of the specific multiplier
+
+// get the value for the vision multiplier visionslider
+extensionSlider.addEventListener('change', async () => {
+  extensionMultiplierLabel.textContent = extensionSlider.value;
+  extFontMult = extensionSlider.value;
 })
