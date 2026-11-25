@@ -260,7 +260,7 @@ body.classic, body.modern {
     padding: 16px;
 
     /* slightly darker than the classics page for a little contrast */
-    background-color: rgba(212, 211, 198, 0.8);
+    background-color: rgba(212, 211, 198, 1);
     color: #0f172a; /* wait what have we been using this color for */
 
     /* animations */
@@ -333,6 +333,15 @@ body.classic, body.modern {
 }
 
 #extension_multiplier{
+    background-color:white;
+    border-color:black;
+    border: solid;
+    border-width: 1px;
+    border-radius:20px;
+    display:block;
+}
+
+#adhd_opacity_multiplier{
     background-color:white;
     border-color:black;
     border: solid;

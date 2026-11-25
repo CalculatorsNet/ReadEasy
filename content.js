@@ -68,7 +68,7 @@ function lowOff(){
 // adhd
 let adhdGapHeight = 90;
 let adhdLastY = null;
-
+let adhdOpacity = .55;
 function renderAdhdMask(clientY) {
   let topBox = document.getElementById("readeasy-top");
   let bottomBox = document.getElementById("readeasy-bottom");
@@ -85,7 +85,7 @@ function renderAdhdMask(clientY) {
   topBox.style.left = "0px";
   topBox.style.width = "100vw";
   topBox.style.height =  `${gapTop}px`;
-  topBox.style.background = "rgba(0,0,0,.55)"
+  topBox.style.background =`rgba(0,0,0,${adhdOpacity})`;
   topBox.style.pointerEvents = "none";
   topBox.style.zIndex = "2147483646";
 
@@ -94,7 +94,7 @@ function renderAdhdMask(clientY) {
   bottomBox.style.left = "0px";
   bottomBox.style.width = "100vw";
   bottomBox.style.height = `${Math.max(0, window.innerHeight - gapBottom)}px`;
-  bottomBox.style.background = "rgba(0,0,0,.55)";
+  bottomBox.style.background = `rgba(0,0,0,${adhdOpacity})`;
   bottomBox.style.pointerEvents = "none";
   bottomBox.style.zIndex = "2147483646";
 }
