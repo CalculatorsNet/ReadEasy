@@ -98,8 +98,41 @@ function adhdOn(){
    document.addEventListener("mousemove", mouse);
 }
 
+let adhdGapHeight = 90;
+function mouse(e) {
+  let topBox = document.getElementById("readeasy-top");
+  let bottomBox = document.getElementById("readeasy-bottom");
+  if (!topBox || !bottomBox) return;
+
+  let y = e.clientY;
+  let gapTop = Math.max(0, y - adhdGapHeight / 2);
+  let gapBottom = Math.min(window.innerHeight, y + adhdGapHeight/2);
+
+  topBox.style.position = "fixed";
+  topBox.style.top = "0px";
+  topBox.style.left = "0px";
+  topBox.style.width = "100vw";
+  topBox.style.height =  `${gapTop}px`;
+  topBox.style.background = "rgba(0,0,0,.55)"
+  topBox.style.pointerEvents = "none";
+  topBox.style.zIndex = "2147483646";
+
+  bottomBox.style.position = "fixed";
+  bottomBox.style.top = `${gapBottom}px`;
+  bottomBox.style.left = "0px";
+  bottomBox.style.width = "100vw";
+  bottomBox.style.height = `${Math.max(0, window.innerHeight - gapBottom)}px`;
+  bottomBox.style.background = "rgba(0,0,0,.55)";
+  bottomBox.style.pointerEvents = "none";
+  bottomBox.style.zIndex = "2147483646";
+}
+
 function adhdOff() {
-  
+  document.removeEventListener("mousemove", mouse);
+  let topBox = document.getElementById("readeasy-top");
+  let bottomBox = document.getElementById("readeasy-bottom");
+  if (topBox) topBox.remove();
+  if (bottomBox) bottomBox.remove();
 }
 
 let webText = getStuff();
