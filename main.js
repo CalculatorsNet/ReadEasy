@@ -8,6 +8,7 @@ let modernButton = document.getElementById("modern");
 let classicButton = document.getElementById("classic");
 let visionSlider = document.getElementById("vision_slider");
 let visionMulitplierLabel = document.getElementById("vision_multiplier");
+let visionLabel = document.getElementById("vision_label")
 //Easy scaling for features and implementing toggles
 let features = [dyslexiaButton, adhdButton, lowVisionButton, simplifyButton, ttsButton];
 let dysCount = 0;
@@ -29,6 +30,17 @@ function setColor(element, count, save) {
   } else {
     element.style.backgroundColor = baseColor;
   }
+
+  //Show the multiplier for only the lowvision when it is activated permanently or temporarily and hide otherwise
+  if (element === lowVisionButton && count % 3 >= 1) {
+    visionLabel.style.display = "block";
+    visionSlider.style.display = "block";
+    visionMulitplierLabel.style.display = "block";
+  } else if (element === lowVisionButton) {
+    visionLabel.style.display = "none";
+    visionSlider.style.display = "none";
+    visionMulitplierLabel.style.display = "none";
+  }
 }
 //Load the corresponding color of the buttons based on presses
 chrome.storage.local.get(["dysCount", "adhdCount", "lowCount", "simplifyCount", "ttsCount"], (count) => {
@@ -45,8 +57,14 @@ chrome.storage.local.get(["dysCount", "adhdCount", "lowCount", "simplifyCount", 
   }
   if (count.lowCount % 3 == 2) {
     lowCount = count.lowCount;
+    visionLabel.style.display = "block";
+    visionSlider.style.display = "block";
+    visionMulitplierLabel.style.display = "block";
   } else {
     lowCount = 0;
+    visionLabel.style.display = "none";
+    visionSlider.style.display = "none";
+    visionMulitplierLabel.style.display = "none";
   }
   if (count.simplifyCount % 3 == 2) {
     simplifyCount = count.simplifyCount;

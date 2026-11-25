@@ -98,6 +98,10 @@ function adhdOn(){
    document.addEventListener("mousemove", mouse);
 }
 
+function adhdOff() {
+  
+}
+
 let webText = getStuff();
 //send message about the text on the website
 chrome.runtime.sendMessage({type: "body_text", text: webText})
