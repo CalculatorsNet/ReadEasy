@@ -38,7 +38,7 @@ function dysOn(){
 }
 function dysOff(){
     if (document.getElementById("readeasy-dys") != null){
-        document.getElementById("readyeasy-dys").remove();
+        document.getElementById("readeasy-dys").remove();
     }
     if (document.getElementById("readeasy-dys") != null){
         document.getElementById("readeasy-dys").remove();
@@ -48,20 +48,22 @@ function dysOff(){
 let scaleFactor = 1;
 // low vision
 function lowOn() {
-  //CHANGE THIS TO GREATER THAN 1 AFTER LOWOFF IS MADE (does not turn off right now);
-
-  //Check if the  if the lowvision is currently activated
-  if (document.getElementById("generated_lowVision")) return;
-  const newSizing = document.createElement('style');
-  newSizing.id = "generated_lowVision";
-  newSizing.textContent = ` * { font-size: ${scaleFactor}rem !important; }`;
-  (document.head || document.documentElement).appendChild(newSizing);
+  let visionElement = document.getElementById("generated_lowVision");
+  //Only add the vision scaling feature if it has not already been implemented
+  if (!visionElement) {
+    visionElement = document.createElement('style');
+    visionElement.id = "generated_lowVision";
+    (document.head || document.documentElement).appendChild(visionElement);
+  }
+  //Could be wrong because it does not multiply
+  visionElement.textContent = ` html { zoom: ${scaleFactor}; }`;
 }
-// function lowOff(){
-//     if (document.getElementById("readeasy-low") != null){
-//         document.getElementById("readeasy-low").remove();
-//     }
-// }
+
+function lowOff(){
+    if (document.getElementById("generated_lowVision") != null){
+        document.getElementById("generated_lowVision").remove();
+    }
+}
 
 // adhd
 // a dark box on top and a dark box on the bottom, gap follows mousee
@@ -110,24 +112,36 @@ function applyFeature(feature) {
     lowOn();
   }
 }
-//Receive the actual requests after being sent it in the popup
-chrome.storage.local.get(["activatedFeatures", "permanentFeatures"], (features) => {
-  //Load the active and permanent features
-  let active = features.activatedFeatures || [];
-  let permanent = features.permanentFeatures || [];
 
-  //Need to check what they are and run the functions accordingly
-  active.forEach((feature) => {
-    applyFeature(feature);
+//function that basically syncs all changes when the new info is changed
+function syncChanges() {
+  //Receive the actual requests after being sent it in the popup
+  chrome.storage.local.get(["activatedFeatures", "permanentFeatures", "lowVisionMultiplier"], (value) => {
+    //Load the active and permanent features
+    let active = value.activatedFeatures || [];
+    let permanent = value.permanentFeatures || [];
+    scaleFactor = Number(value.lowVisionMultiplier) || 1;
+
+    //Set all of them off and then let them activate the ones that are correct
+    dysOff();
+    lowOff();
+    //Need to check what they are and run the functions accordingly
+    active.forEach((feature) => {
+      applyFeature(feature);
+    });
+
+    permanent.forEach((feature) => {
+      applyFeature(feature);
+    });
   });
+}
 
-  permanent.forEach((feature) => {
-    applyFeature(feature);
-  });
-});
+//Initial call
+syncChanges();
 
-//retrieve the correct vision multiplier
-chrome.storage.local.get(["lowVisionMultiplier"], (value) => {
-  //Have to conver tot number because it is text before in teh slider
-   scaleFactor = Number(value.lowVisionMultiplier) || 1;
+//Update everything when there is a change in activity on the popup
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "local") {
+    syncChanges();
+  }
 })
