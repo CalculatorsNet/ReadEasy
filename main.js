@@ -6,6 +6,8 @@ let ttsButton = document.getElementById("tts_but");
 let activateButton = document.getElementById("activate");
 let modernButton = document.getElementById("modern");
 let classicButton = document.getElementById("classic");
+let visionSlider = document.getElementById("vision_slider");
+let visionMulitplierLabel = document.getElementById("vision_multiplier");
 //Easy scaling for features and implementing toggles
 let features = [dyslexiaButton, adhdButton, lowVisionButton, simplifyButton, ttsButton];
 let dysCount = 0;
@@ -149,6 +151,8 @@ activateButton.addEventListener('click', async () => {
 
   //Send the actual requests to the ocntent.js
   await chrome.storage.local.set({ activatedFeatures: activate, permanentFeatures: permanent });
+  //Store the slider multiplier so that when the activate button is pressed it is stored.
+  chrome.storage.local.set({ lowVisionMultiplier: Number(visionSlider.value)});
 });
 //Keeps track of which style is in use currently
 function setPopMode(mode) {
@@ -207,3 +211,8 @@ settingsButton.addEventListener("click", () => setDrawerOpen(true));
 closeDrawerButton.addEventListener("click", () => setDrawerOpen(false));
 // you can also close by hitting the backdrop
 backdrop.addEventListener("click", () => setDrawerOpen(false));
+
+//Get the value for the vision multiplier visionSlider
+visionSlider.addEventListener('change', async () => {
+  visionMulitplierLabel.textContent = visionSlider.value;
+})

@@ -1,18 +1,16 @@
 //TODO: proxy api key to ensure it's hidden (do later)
-//const apiKey = "use for testing ONLY";
-
+const apiKey = "use for testing ONLY";
 // for testing
-let sentenceTest = "Despite the fact that the company had experienced a significant decline in its overall profit margins over the course of the previous fiscal year, the board of directors ultimately made the decision to approve a substantial bonus package for all executive-level employees."
-//const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
-const url = "https://readeasy-simplify-proxy.hiderkey.workers.dev/"; //tenative url for worker to use
+//let sentenceTest = "Despite the fact that the company had experienced a significant decline in its overall profit margins over the course of the previous fiscal year, the board of directors ultimately made the decision to approve a substantial bonus package for all executive-level employees."
+const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
 //getting values from storage
 chrome.storage.local.get([
-    "dysCount", 
-    "adhdCount", 
-    "lowCount", 
-    "simplifyCount", 
+    "dysCount",
+    "adhdCount",
+    "lowCount",
+    "simplifyCount",
     "ttsCount"
-], 
+],
 (count) => {
     console.log(count);
 });
@@ -23,15 +21,15 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     //tabs object handling
     chrome.tabs.query({active: true, currentWindow: true}, (tabs) => {
         chrome.tabs.sendMessage(tabs[0].id, {message: "applyingFeatures"});
-    }) 
-    
+    })
+
     chrome.storage.local.set({
-        "dysCount": request.dysCount, 
-        "adhdCount": request.adhdCount, 
-        "lowCount": request.lowCount, 
-        "simplifyCount": request.simplifyCount, 
+        "dysCount": request.dysCount,
+        "adhdCount": request.adhdCount,
+        "lowCount": request.lowCount,
+        "simplifyCount": request.simplifyCount,
         "ttsCount": request.ttsCount
-    }) 
+    })
 });
 
 //switching to gemini api i got bored of this part
@@ -45,17 +43,17 @@ async function simplifyText(text) {
             headers:
             {
                 "Content-Type": "application/json",
-                //delete later "x-goog-api-key": apiKey  
+                "x-goog-api-key": apiKey  
             },
             body: JSON.stringify({
                 contents: [{
-                    parts: [{text: "describe the following text in 1 simple and short way: " + text}]
+                    parts: [{text: basePrompt+ text}]
                 }]
             })
         }
     );
     const data = await response.json();
-    const gemini_response = data.candidates?.[0]?.content?.parts?.[0]?.text; 
+    const gemini_response = data.candidates?.[0]?.content?.parts?.[0]?.text;
     console.log(data);
     console.log("simplified text: ", gemini_response)
     return gemini_response;
@@ -70,7 +68,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         }).catch((error) => {
             console.error("simplifying text failed: ", error);
             sendResponse({simplifiedText: null});
-            
+
         });
         return true;
     }

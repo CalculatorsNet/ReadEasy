@@ -45,17 +45,18 @@ function dysOff(){
     }
 }
 
+let scaleFactor = 1;
 // low vision
 function lowOn() {
   //CHANGE THIS TO GREATER THAN 1 AFTER LOWOFF IS MADE (does not turn off right now);
-  const scaleFactor = 1;
 
   //Check if the  if the lowvision is currently activated
   if (document.getElementById("generated_lowVision")) return;
   const newSizing = document.createElement('style');
   newSizing.id = "generated_lowVision";
-  newSizing.textContent = ` * { font-size: ${scaleFactor}em !important; }`;
-  (document.head || document.documentElement).appendChild(newSizing);}
+  newSizing.textContent = ` * { font-size: ${scaleFactor}rem !important; }`;
+  (document.head || document.documentElement).appendChild(newSizing);
+}
 // function lowOff(){
 //     if (document.getElementById("readeasy-low") != null){
 //         document.getElementById("readeasy-low").remove();
@@ -124,3 +125,9 @@ chrome.storage.local.get(["activatedFeatures", "permanentFeatures"], (features) 
     applyFeature(feature);
   });
 });
+
+//retrieve the correct vision multiplier
+chrome.storage.local.get(["lowVisionMultiplier"], (value) => {
+  //Have to conver tot number because it is text before in teh slider
+   scaleFactor = Number(value.lowVisionMultiplier) || 1;
+})

@@ -149,7 +149,7 @@ body.modern .modern_only {
     font-size: 13px;
     text-align: center;
 }
-*/ 
+*/
 
 
 body.modern {
@@ -258,7 +258,7 @@ body.classic, body.modern {
     width: 250px;
     height: 100%;
     padding: 16px;
-    
+
     /* slightly darker than the classics page for a little contrast */
     background-color: rgba(212, 211, 198, 0.8);
     color: #0f172a; /* wait what have we been using this color for */
@@ -300,4 +300,12 @@ body.classic, body.modern {
 .setting-label {
     font-size: 14px;
     font-weight: 600;
+}
+
+#vision_multiplier{
+    background-color: white;
+    border-color: black;
+    border: solid;
+    border-width: 1px;
+    border-radius: 20px;
 }
