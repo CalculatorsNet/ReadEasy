@@ -219,10 +219,33 @@ visionSlider.addEventListener('change', async () => {
 // extension multiplier: extension_multiplier
 let extensionSlider = document.getElementById("extension_slider");
 let extensionMultiplierLabel = document.getElementById("extension_multiplier");
-let extFontMult = extensionMultiplierLabel.textContent;                           // keep track of the specific multiplier
+const originalFontSizes = new WeakMap();
 
-// get the value for the vision multiplier visionslider
+// function to multiply all extension sizes :)
+function extensionMultiplier (extFontMult) {
+  const mult = Number(extFontMult);
+
+  if (!Number.isFinite(mult) || mult <= 0) return;
+
+  document.querySelectorAll("body *").forEach((el) => {
+    if (!originalFontSizes.has(el)) {
+      const computedSize = parseFloat(getComputedStyle(el).fontSize);
+      if (Number.isFinite(computedSize)) {
+        originalFontSizes.set(el, computedSize);
+      }
+    }
+
+    const baseSize = originalFontSizes.get(el);
+    if (baseSize !== undefined) {
+      el.style.fontSize = `${baseSize * mult}px`;
+    }
+  });
+}
+
+
+// listen to font size change and then change it using the function
 extensionSlider.addEventListener('change', async () => {
-  extensionMultiplierLabel.textContent = extensionSlider.value;
-  extFontMult = extensionSlider.value;
+  const mult = Number(extensionSlider.value);
+  extensionMultiplierLabel.textContent = mult;
+  extensionMultiplier(mult);
 })
