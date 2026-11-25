@@ -33,8 +33,6 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
 //switching to gemini api i got bored of this part
 
-
-
 //simplify text logic
 async function simplifyText(text) {
     const response = await fetch(url, {
@@ -75,4 +73,4 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
 //more stuff later
 //test code for service worker
-simplifyText(sentenceTest);
+//simplifyText(sentenceTest); SUCCESS!!!!
