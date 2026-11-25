@@ -183,7 +183,8 @@ body.modern .style_picker button {
 }
 
 body.modern label {
-    color: white;
+    color: black;
+    font-size: 18px;
     font-weight: 400;
     font-family: "Playfair Display", "Montserrat", system-ui;
 }
@@ -204,7 +205,6 @@ body.modern #activate {
     place-items: center;
     font-family: "Montserrat", system-ui;
 }
-
 
 /* shared popup frame for the settings stuff */
 body.classic, body.modern {
