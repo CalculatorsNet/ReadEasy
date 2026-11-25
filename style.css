@@ -29,7 +29,7 @@ Colors good for disabilty:
 
 /* body styling, height and width of the page*/
 body.classic {
-    height:450px;
+    height:470px;
     width:400px;
     margin: 0;
     padding: 15px;
@@ -303,6 +303,36 @@ body.classic, body.modern {
 }
 
 #vision_multiplier{
+    background-color: white;
+    border-color: black;
+    border: solid;
+    border-width: 1px;
+    border-radius: 20px;
+    display:none;
+}
+
+.vision_label{
+    font-size: 16px;
+    font-weight: 600;
+    justify-content: center;
+    display:block;
+    margin-top:10px;
+    justify-self: center;
+    display:none;
+}
+
+#vision_slider{
+    justify-self: center;
+    display:block;
+    width: 95%;
+    margin-bottom:5px;
+    opacity:0.7px;
+    background: #d3d3d3;
+    border-radius: 5px;
+    display:none;
+}
+
+#extension_multiplier {
     background-color: white;
     border-color: black;
     border: solid;

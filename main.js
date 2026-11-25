@@ -8,6 +8,7 @@ let modernButton = document.getElementById("modern");
 let classicButton = document.getElementById("classic");
 let visionSlider = document.getElementById("vision_slider");
 let visionMulitplierLabel = document.getElementById("vision_multiplier");
+let visionLabel = document.getElementById("vision_label")
 //Easy scaling for features and implementing toggles
 let features = [dyslexiaButton, adhdButton, lowVisionButton, simplifyButton, ttsButton];
 let dysCount = 0;
@@ -29,6 +30,18 @@ function setColor(element, count, save) {
   } else {
     element.style.backgroundColor = baseColor;
   }
+
+  
+  //Show the multiplier for only the lowvision when it is activated permanently or temporarily and hide otherwise
+  if (element === lowVisionButton && count % 3 >= 1) {
+    visionLabel.style.display = "block";
+    visionSlider.style.display = "block";
+    visionMulitplierLabel.style.display = "block";
+  } else if (element === lowVisionButton) {
+    visionLabel.style.display = "none";
+    visionSlider.style.display = "none";
+    visionMulitplierLabel.style.display = "none";
+  }
 }
 //Load the corresponding color of the buttons based on presses
 chrome.storage.local.get(["dysCount", "adhdCount", "lowCount", "simplifyCount", "ttsCount"], (count) => {
@@ -45,8 +58,14 @@ chrome.storage.local.get(["dysCount", "adhdCount", "lowCount", "simplifyCount", 
   }
   if (count.lowCount % 3 == 2) {
     lowCount = count.lowCount;
+    visionLabel.style.display = "block";
+    visionSlider.style.display = "block";
+    visionMulitplierLabel.style.display = "block";
   } else {
     lowCount = 0;
+    visionLabel.style.display = "none";
+    visionSlider.style.display = "none";
+    visionMulitplierLabel.style.display = "none";
   }
   if (count.simplifyCount % 3 == 2) {
     simplifyCount = count.simplifyCount;
@@ -152,8 +171,10 @@ activateButton.addEventListener('click', async () => {
   //Send the actual requests to the ocntent.js
   await chrome.storage.local.set({ activatedFeatures: activate, permanentFeatures: permanent });
   //Store the slider multiplier so that when the activate button is pressed it is stored.
-  chrome.storage.local.set({ lowVisionMultiplier: Number(visionSlider.value)});
+  await chrome.storage.local.set({ lowVisionMultiplier: Number(visionSlider.value)});
 });
+
+
 //Keeps track of which style is in use currently
 function setPopMode(mode) {
   //Deletes the class
@@ -198,7 +219,6 @@ const closeDrawerButton = document.getElementById("close-drawer-button");   // b
 const drawer = document.getElementById("settings-drawer");                  // the drawer (the whole aside)
 const backdrop = document.getElementById("drawer-backdrop");                // the backdrop to gray out the rest of the screen
 // modernButton and classicButton are defined at the start :)
-// const fontSizeSelect = document.getElementById("font-size-select");         for the future cool thing :) (will need updating)
 
 // function to set drawer open
 function setDrawerOpen (isOpen) {
@@ -215,4 +235,55 @@ backdrop.addEventListener("click", () => setDrawerOpen(false));
 //Get the value for the vision multiplier visionSlider
 visionSlider.addEventListener('change', async () => {
   visionMulitplierLabel.textContent = visionSlider.value;
+})
+
+// extension multiplier: extension_multiplier
+let extensionSlider = document.getElementById("extension_slider");
+let extensionMultiplierLabel = document.getElementById("extension_multiplier");
+const originalFontSizes = new WeakMap();
+
+// function to multiply all extension sizes :)
+function extensionMultiplier (extFontMult) {
+  const mult = Number(extFontMult);
+
+  if (!Number.isFinite(mult) || mult <= 0) return;
+
+  document.querySelectorAll("body *").forEach((el) => {
+    if (!originalFontSizes.has(el)) {
+      const computedSize = parseFloat(getComputedStyle(el).fontSize);
+      if (Number.isFinite(computedSize)) {
+        originalFontSizes.set(el, computedSize);
+      }
+    }
+
+    const baseSize = originalFontSizes.get(el);
+    if (baseSize !== undefined) {
+      el.style.fontSize = `${baseSize * mult}px`;
+    }
+  });
+}
+
+// This version doesn't save to chrome local storage.
+/* extensionSlider.addEventListener('change', async () => {
+  const mult = Number(extensionSlider.value);
+  extensionMultiplierLabel.textContent = mult;
+  extensionMultiplier(mult);
+}) */
+
+// save and apply slider value when changed
+extensionSlider.addEventListener("change", () => {
+  const mult = Number(extensionSlider.value);
+  extensionMultiplierLabel.textContent = mult;
+  extensionMultiplier(mult);
+  chrome.storage.local.set({extensionMultiplier: mult});
+})
+
+// restore the saved slider value when the popup opens
+chrome.storage.local.get(["extensionMultiplier"], (data) => {
+  if (data.extensionMultiplier !== undefined) {
+    const mult = Number(data.extensionMultiplier);
+    extensionSlider.value = mult;
+    extensionMultiplierLabel.textContent = mult;
+    extensionMultiplier(mult);
+  }
 })
