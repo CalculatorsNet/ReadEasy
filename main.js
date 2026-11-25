@@ -31,7 +31,6 @@ function setColor(element, count, save) {
     element.style.backgroundColor = baseColor;
   }
 
-  
   //Show the multiplier for only the lowvision when it is activated permanently or temporarily and hide otherwise
   if (element === lowVisionButton && count % 3 >= 1) {
     visionLabel.style.display = "block";
@@ -65,7 +64,7 @@ chrome.storage.local.get(["dysCount", "adhdCount", "lowCount", "simplifyCount", 
     lowCount = 0;
     visionLabel.style.display = "none";
     visionSlider.style.display = "none";
-    visionMulitplierLabel.style.display = "none";
+    visionMulitplierLabel.style.dis     play = "none";
   }
   if (count.simplifyCount % 3 == 2) {
     simplifyCount = count.simplifyCount;
