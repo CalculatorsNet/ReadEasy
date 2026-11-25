@@ -64,7 +64,7 @@ chrome.storage.local.get(["dysCount", "adhdCount", "lowCount", "simplifyCount", 
     lowCount = 0;
     visionLabel.style.display = "none";
     visionSlider.style.display = "none";
-    visionMulitplierLabel.style.dis     play = "none";
+    visionMulitplierLabel.style.display = "none";
   }
   if (count.simplifyCount % 3 == 2) {
     simplifyCount = count.simplifyCount;
