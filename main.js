@@ -244,10 +244,27 @@ function extensionMultiplier (extFontMult) {
   });
 }
 
-
-// listen to font size change and then change it using the function
-extensionSlider.addEventListener('change', async () => {
+// This version doesn't save to chrome local storage.
+/* extensionSlider.addEventListener('change', async () => {
   const mult = Number(extensionSlider.value);
   extensionMultiplierLabel.textContent = mult;
   extensionMultiplier(mult);
+}) */
+
+// save and apply slider value when changed
+extensionSlider.addEventListener("change", () => {
+  const mult = Number(extensionSlider.value);
+  extensionMultiplierLabel.textContent = mult;
+  extensionMultiplier(mult);
+  chrome.storage.local.set({extensionMultiplier: mult});
+})
+
+// restore the saved slider value when the popup opens
+chrome.storage.local.get(["extensionMultiplier"], (data) => {
+  if (data.extensionMultiplier !== undefined) {
+    const mult = Number(data.extensionMultiplier);
+    extensionSlider.value = mult;
+    extensionMultiplierLabel.textContent = mult;
+    extensionMultiplier(mult);
+  }
 })
