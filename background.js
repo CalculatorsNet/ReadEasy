@@ -21,11 +21,16 @@ chrome.storage.local.get([
 
 //work in progress activate request contact
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-    if(request.type == "activate") {
+    if(request.type === "activate") {
         console.log("activate clicked", request);
         //tabs object handling
         chrome.tabs.query({active: true, currentWindow: true}, (tabs) => {
-            chrome.tabs.sendMessage(tabs[0].id, {message: "applyingFeatures"});
+            //checks if tabs object even exists
+            try {
+                chrome.tabs.sendMessage(tabs[0].id, {message: "applyingFeatures"});
+            }  catch(error) {
+                console.log("tabs[0] unavailable: ", error);
+            } 
         })
 
         chrome.storage.local.set({
@@ -38,7 +43,6 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     }
 });
 
-//switching to gemini api i got bored of this part
 
 //simplify text logic
 async function simplifyText(text) {
@@ -82,3 +86,4 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 //test code for service worker
 //simplifyText(sentenceTest); SUCCESS!!!!
 
+//majority of background.js should be done. (unless we add a crazy feature or something)
