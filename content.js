@@ -182,12 +182,12 @@ function applyFeature(feature) {
 //function that basically syncs all changes when the new info is changed
 function syncChanges() {
   //Receive the actual requests after being sent it in the popup
-  chrome.storage.local.get(["activatedFeatures", "permanentFeatures", "lowVisionMultiplier"], (value) => {
+  chrome.storage.local.get(["activatedFeatures", "permanentFeatures", "lowVisionMultiplier", "adhdOpacity"], (value) => {
     //Load the active and permanent features
     let active = value.activatedFeatures || [];
     let permanent = value.permanentFeatures || [];
     scaleFactor = Number(value.lowVisionMultiplier) || 1;
-
+    adhdOpacity = Number(value.adhdOpacity) || .55;
     //Set all of them off and then let them activate the ones that are correct
     dysOff();
     lowOff();

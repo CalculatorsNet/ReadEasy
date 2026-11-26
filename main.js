@@ -269,6 +269,14 @@ function extensionMultiplier (extFontMult) {
   extensionMultiplier(mult);
 }) */
 
+let adhdOpacitySlider = document.getElementById("adhd_opacity_slider");
+let adhdOpacityLabel = document.getElementById("adhd_opacity_multiplier");
+
+adhdOpacitySlider.addEventListener("change", () => {
+  const opacity = Number(adhdOpacitySlider.value);
+  adhdOpacityLabel.textContent = opacity;
+  chrome.storage.local.set({ adhdOpacity: opacity });
+});
 // save and apply slider value when changed
 extensionSlider.addEventListener("change", () => {
   const mult = Number(extensionSlider.value);
@@ -278,11 +286,18 @@ extensionSlider.addEventListener("change", () => {
 })
 
 // restore the saved slider value when the popup opens
-chrome.storage.local.get(["extensionMultiplier"], (data) => {
+chrome.storage.local.get(["extensionMultiplier", "adhdOpacity"], (data) => {
   if (data.extensionMultiplier !== undefined) {
     const mult = Number(data.extensionMultiplier);
     extensionSlider.value = mult;
     extensionMultiplierLabel.textContent = mult;
     extensionMultiplier(mult);
+  }
+
+  //Save the opacity and load it back wqhen extension opens agian
+  if (data.adhdOpacity !== undefined) {
+    const opacity = Number(data.adhdOpacity);
+    adhdOpacitySlider.value = opacity;
+     adhdOpacityLabel.textContent = opacity;
   }
 })
