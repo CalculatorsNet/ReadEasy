@@ -197,22 +197,37 @@ function applyFeature(feature) {
     adhdOn();
   } else if (feature === "lowVision") {
     lowOn();
+  } else if (feature === "simplify"){
+    createSimpleText();
+  } else if (feature === "tts"){
+    ttsOn();
   }
 }
 
 //function that basically syncs all changes when the new info is changed
 function syncChanges() {
   //Receive the actual requests after being sent it in the popup
-  chrome.storage.local.get(["activatedFeatures", "permanentFeatures", "lowVisionMultiplier", "adhdOpacity"], (value) => {
+  chrome.storage.local.get(["activatedFeatures", "permanentFeatures", "lowVisionMultiplier", "adhdOpacity", "ttsRate"], (value) => {
     //Load the active and permanent features
     let active = value.activatedFeatures || [];
     let permanent = value.permanentFeatures || [];
     scaleFactor = Number(value.lowVisionMultiplier) || 1;
     adhdOpacity = Number(value.adhdOpacity) || .55;
+    ttsRate = Number(value.ttsRate) || 1;
     //Set all of them off and then let them activate the ones that are correct
     dysOff();
     lowOff();
     adhdOff();
+    // simplify and tts are different. we only turn them off if they aren't picked anymore
+    // othwerise simplify would call gemini again every time anything in storage changes
+    // which would probably lead to like a ton of api calls
+    let allFeatures = active.concat(permanent);
+    if (!allFeatures.includes("simplify")){
+        simplifyOff();
+    }
+    if (!allFeatures.includes("tts")){
+        ttsOff();
+    }
     //Need to check what they are and run the functions accordingly
     active.forEach((feature) => {
       applyFeature(feature);
@@ -239,17 +254,25 @@ chrome.storage.onChanged.addListener((changes, area) => {
 //simplify text feature
 
 //using treewalker to figure this out (Abhi as of now)
-let walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+// -- i'm changing this - aarav
+// let walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 //let node = walker.firstChild();
 
+// saves original text of every node we change so simplify can be turned off
+let originalTexts = new Map();
+let simplifyDone = false;
+let simplifyRunning = false; // when waiting on gemini
+// how many text nodes get sent because whole page too much
+const chunkSize = 40;
 function collector() {
+    let walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     //array to store nodes
     let textNodes = [];
     let curr;
     while(curr = walker.nextNode()) {
       if(curr.nodeValue.trim().length > 0) {
         const val = curr.parentElement?.tagName;
-        if(val != "SCRIPT" && val != "NOSCRIPT" && val != "SVG" && val != "TEMPLATE") { //double check other things later when testing to add onto later
+        if(val != "SCRIPT" && val != "NOSCRIPT" && val != "SVG" && val != "TEMPLATE" && val != "STYLE" && val != "TEXTAREA") { //double check other things later when testing to add onto later
           textNodes.push(curr);
         }
       }
