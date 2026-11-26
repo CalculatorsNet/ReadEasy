@@ -214,7 +214,7 @@ function syncChanges() {
     scaleFactor = Number(value.lowVisionMultiplier) || 1;
     adhdOpacity = Number(value.adhdOpacity) || .55;
     ttsRate = Number(value.ttsRate) || 1;
-    adhdGapHeight = Number(value.adhdGap);
+    adhdGapHeight = Number(value.adhdGap) || 90;
     //Set all of them off and then let them activate the ones that are correct
     dysOff();
     lowOff();
