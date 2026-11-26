@@ -323,7 +323,13 @@ function extensionMultiplier (extFontMult) {
 
 let adhdOpacitySlider = document.getElementById("adhd_opacity_slider");
 let adhdOpacityLabel = document.getElementById("adhd_opacity_multiplier");
-
+let adhdGapSlider = document.getElementById("adhd_gap_slider");
+let adhdGapLabel = document.getElementById("adhd_gap_multiplier");
+adhdGapSlider.addEventListener("change", () => {
+  const height = Number(adhdGapSlider.value);
+  adhdGapLabel.textContent = height;
+  chrome.storage.local.set({ adhdGap: height });
+});
 adhdOpacitySlider.addEventListener("change", () => {
   const opacity = Number(adhdOpacitySlider.value);
   adhdOpacityLabel.textContent = opacity;
@@ -338,7 +344,7 @@ extensionSlider.addEventListener("change", () => {
 })
 
 // restore the saved slider value when the popup opens
-chrome.storage.local.get(["extensionMultiplier", "adhdOpacity"], (data) => {
+chrome.storage.local.get(["extensionMultiplier", "adhdOpacity", "adhdGap"], (data) => {
   if (data.extensionMultiplier !== undefined) {
     const mult = Number(data.extensionMultiplier);
     extensionSlider.value = mult;
@@ -351,5 +357,11 @@ chrome.storage.local.get(["extensionMultiplier", "adhdOpacity"], (data) => {
     const opacity = Number(data.adhdOpacity);
     adhdOpacitySlider.value = opacity;
      adhdOpacityLabel.textContent = opacity;
+  }
+
+  if (data.adhdGap !== undefined) {
+    const height = Number(data.adhdGap);
+    adhdGapSlider.value = height;
+    adhdGapLabel.textContent = height;
   }
 })

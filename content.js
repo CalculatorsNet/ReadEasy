@@ -31,7 +31,7 @@ function dysOn(){
     "https://fonts.cdnfonts.com/css/open-dyslexic"
 
     Backup #1: 'OpenDyslexic'
-    "https://cdnjs.cloudflare.com/ajax/libs/fontsource-opendyslexic/5.3.0/index.css" 
+    "https://cdnjs.cloudflare.com/ajax/libs/fontsource-opendyslexic/5.3.0/index.css"
 
     Backup #2: 'OpenDyslexicRegular'
     "https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/open-dyslexic-regular.css"
@@ -207,13 +207,14 @@ function applyFeature(feature) {
 //function that basically syncs all changes when the new info is changed
 function syncChanges() {
   //Receive the actual requests after being sent it in the popup
-  chrome.storage.local.get(["activatedFeatures", "permanentFeatures", "lowVisionMultiplier", "adhdOpacity", "ttsRate"], (value) => {
+  chrome.storage.local.get(["activatedFeatures", "permanentFeatures", "lowVisionMultiplier", "adhdOpacity", "ttsRate", "adhdGap"], (value) => {
     //Load the active and permanent features
     let active = value.activatedFeatures || [];
     let permanent = value.permanentFeatures || [];
     scaleFactor = Number(value.lowVisionMultiplier) || 1;
     adhdOpacity = Number(value.adhdOpacity) || .55;
     ttsRate = Number(value.ttsRate) || 1;
+    adhdGapHeight = Number(value.adhdGap);
     //Set all of them off and then let them activate the ones that are correct
     dysOff();
     lowOff();
@@ -285,7 +286,7 @@ function textSaver() {
   const nodeArr = collector();
 
   let stringArr = []
- 
+
   for(let i = 0; i < nodeArr.length; i++) {
     const val = nodeArr[i].nodeValue;
     if(typeof val == "string") {
@@ -307,14 +308,11 @@ function textSaver() {
 //call this for trigger
 function createSimpleText() {
   const totObj = textSaver();
-  
+
   chrome.runtime.sendMessage({
-    type: "simplify_text", 
+    type: "simplify_text",
     text: totObj.totalString
   }, (response) => {response.simplifiedText}); //check edge cases thru testing
 }
 
 //write function to use text and put back as nodes. commit for now im tired its late
-
-
-

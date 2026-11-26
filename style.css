@@ -13,7 +13,7 @@ Colors good for disabilty:
 
 */
 
-/* no need for font imports anymore, they are loaded in html */ 
+/* no need for font imports anymore, they are loaded in html */
 
 *,
 *::before,
@@ -327,7 +327,7 @@ body.classic, body.modern {
     display:none;
 }
 
-#extension_multiplier{
+.setting_multiplier{
     background-color:white;
     border-color:black;
     border: solid;
@@ -336,11 +336,7 @@ body.classic, body.modern {
     display:block;
 }
 
-#adhd_opacity_multiplier{
-    background-color:white;
-    border-color:black;
-    border: solid;
-    border-width: 1px;
-    border-radius:20px;
-    display:block;
+/*To be filled later*/
+.setting_slider{
+
 }
