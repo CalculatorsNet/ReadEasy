@@ -284,7 +284,6 @@ function collector() {
 
 function textSaver() {
   const nodeArr = collector();
-
   let stringArr = []
 
   for(let i = 0; i < nodeArr.length; i++) {
@@ -368,4 +367,14 @@ function putTextBack(nodeArr, response){
             node.nodeValue = startSpace + newText + endSpace;
         }
     }
+}
+
+// cleanup function
+function simplifyOff(){
+    simplifyRunning = false;
+    simplifyDone = false;
+    originalTexts.forEach((oldText, node) => {
+        node.nodeValue = oldText;
+    });
+    originalTexts.clear();
 }
