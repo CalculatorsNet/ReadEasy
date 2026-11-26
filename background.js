@@ -67,7 +67,7 @@ async function simplifyText(text) {
             },
             body: JSON.stringify({
                 contents: [{
-                    parts: [{text: basePrompt + text}]
+                    parts: [{text: delimiterPrompt + basePrompt + text}]
                 }]
             })
         }
