@@ -233,3 +233,65 @@ chrome.storage.onChanged.addListener((changes, area) => {
     syncChanges();
   }
 })
+
+//add activate clicked power
+
+//simplify text feature
+
+//using treewalker to figure this out (Abhi as of now)
+let walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+//let node = walker.firstChild();
+
+function collector() {
+    //array to store nodes
+    let textNodes = [];
+    let curr;
+    while(curr = walker.nextNode()) {
+      if(curr.nodeValue.trim().length > 0) {
+        const val = curr.parentElement?.tagName;
+        if(val != "SCRIPT" && val != "NOSCRIPT" && val != "SVG" && val != "TEMPLATE") { //double check other things later when testing to add onto later
+          textNodes.push(curr);
+        }
+      }
+    }
+    //textNodes full of stuff
+    return textNodes;
+}
+
+function textSaver() {
+  const nodeArr = collector();
+
+  let stringArr = []
+ 
+  for(let i = 0; i < nodeArr.length; i++) {
+    const val = nodeArr[i].nodeValue;
+    if(typeof val == "string") {
+      stringArr.push(val);
+    }
+  }
+  let totalString = stringArr[0];
+  for(let i = 1; i < stringArr.length; i++) {
+    const val = stringArr[i];
+    totalString = totalString + "$%&" +  val; //delimeter: "$%&"" (im not creative enough)
+  }
+  const totObj = {
+    nodeArr,
+    totalString
+  }
+  return totObj;
+}
+
+//call this for trigger
+function createSimpleText() {
+  const totObj = textSaver();
+  
+  chrome.runtime.sendMessage({
+    type: "simplify_text", 
+    text: totObj.totalString
+  }, (response) => {response.simplifiedText}); //check edge cases thru testing
+}
+
+//write function to use text and put back as nodes. commit for now im tired its late
+
+
+
