@@ -171,7 +171,10 @@ activateButton.addEventListener('click', async () => {
   //Send the actual requests to the ocntent.js
   await chrome.storage.local.set({ activatedFeatures: activate, permanentFeatures: permanent });
   //Store the slider multiplier so that when the activate button is pressed it is stored.
-  await chrome.storage.local.set({ lowVisionMultiplier: Number(visionSlider.value)});
+  await chrome.storage.local.set({ lowVisionMultiplier: Number(visionSlider.value) });
+  chrome.runtime.sendMessage({
+    message: "tts"
+  });
 });
 
 async function activateTheFeatures(){
