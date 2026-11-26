@@ -22,7 +22,7 @@ function dysOn(){
 
     // gonna have to do it differently in order to import the dyslexic font as well.
 
-    s.texContent = `
+    s.textContent = `
       @import url("https://fonts.cdnfonts.com/css/open-dyslexic");
       @import url('https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap');
 
@@ -36,6 +36,7 @@ function dysOn(){
       body {
         background-color: white !important;
         color: black !important;
+        zIndex: 2147483645;
       }
     `;
 
