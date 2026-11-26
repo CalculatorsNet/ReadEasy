@@ -9,7 +9,7 @@
 
     <!-- making it all a header class now, so we can add a menu thing at the top -->
     <header class = "top-bar">
-        <h1>ReadEasy</h1>
+        <h1>Read Easy</h1>
         <button id = "settings" class = "icon_button" type = "button" aria-label = "Open settings" aria-expanded = "false" aria-controls = "settings-drawer">
             &#9881
         </button>
@@ -41,6 +41,10 @@
             <span class="setting-label">Extension Text Multiplier</span>
             <input id="extension_slider" type = "range" min = ".9" max = "2" step = ".05" value = "1">
             <label id = "extension_multiplier">1</label>
+
+            <span class="setting-label">Adhd Background Opacity</span>
+            <input id="adhd_opacity_slider" type="range" min="0" max="1" step=".1" value=".5">
+            <label id ="adhd_opacity_multiplier">0.5</label>
         </div>
 
     </aside>
