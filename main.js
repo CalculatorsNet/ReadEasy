@@ -76,7 +76,8 @@ chrome.storage.local.get(["dysCount", "adhdCount", "lowCount", "simplifyCount", 
   } else {
     ttsCount = 0;
   }
-
+//Should make it so that the temporary feature is turned off and update the list so that only permanent still show
+  activateTheFeatures();
   setColor(dyslexiaButton, dysCount, true);
   setColor(adhdButton, adhdCount, true);
   setColor(lowVisionButton, lowCount, true);
@@ -120,7 +121,7 @@ for (let i = 0; i < features.length; i++){
   toggle(features[i]);
 }
 
-
+//Right now this does not remove the ones that are not currently selected
 activateButton.addEventListener('click', async () => {
   //stores the features that are currently permanent (clicked twice)
   let permanent = [];
@@ -173,6 +174,57 @@ activateButton.addEventListener('click', async () => {
   await chrome.storage.local.set({ lowVisionMultiplier: Number(visionSlider.value)});
 });
 
+async function activateTheFeatures(){
+  //stores the features that are currently permanent (clicked twice)
+  let permanent = [];
+  //permanent and temp together that need to be called
+  let activate = [];
+  //Check all features to see which should be called and which should also be saved
+  if (dysCount%3 === 1) {
+    activate.push("dyslexia");
+  }
+  if (dysCount % 3 === 2) {
+    activate.push("dyslexia");
+    permanent.push("dyslexia")
+  }
+
+  if (adhdCount%3 === 1) {
+    activate.push("adhd");
+  }
+  if (adhdCount % 3 === 2) {
+    activate.push("adhd");
+    permanent.push("adhd")
+  }
+
+  if (lowCount%3 === 1) {
+    activate.push("lowVision");
+  }
+  if (lowCount % 3 === 2) {
+    activate.push("lowVision");
+    permanent.push("lowVision")
+  }
+
+  if (simplifyCount%3 === 1) {
+    activate.push("simplify");
+  }
+  if (simplifyCount % 3 === 2) {
+    activate.push("simplify");
+    permanent.push("simplify")
+  }
+
+  if (ttsCount%3 === 1) {
+    activate.push("tts");
+  }
+  if (ttsCount % 3 === 2) {
+    activate.push("tts");
+    permanent.push("tts")
+  }
+
+  //Send the actual requests to the ocntent.js
+  await chrome.storage.local.set({ activatedFeatures: activate, permanentFeatures: permanent });
+  //Store the slider multiplier so that when the activate button is pressed it is stored.
+  await chrome.storage.local.set({ lowVisionMultiplier: Number(visionSlider.value)});
+}
 
 //Keeps track of which style is in use currently
 function setPopMode(mode) {
@@ -269,6 +321,14 @@ function extensionMultiplier (extFontMult) {
   extensionMultiplier(mult);
 }) */
 
+let adhdOpacitySlider = document.getElementById("adhd_opacity_slider");
+let adhdOpacityLabel = document.getElementById("adhd_opacity_multiplier");
+
+adhdOpacitySlider.addEventListener("change", () => {
+  const opacity = Number(adhdOpacitySlider.value);
+  adhdOpacityLabel.textContent = opacity;
+  chrome.storage.local.set({ adhdOpacity: opacity });
+});
 // save and apply slider value when changed
 extensionSlider.addEventListener("change", () => {
   const mult = Number(extensionSlider.value);
@@ -278,11 +338,18 @@ extensionSlider.addEventListener("change", () => {
 })
 
 // restore the saved slider value when the popup opens
-chrome.storage.local.get(["extensionMultiplier"], (data) => {
+chrome.storage.local.get(["extensionMultiplier", "adhdOpacity"], (data) => {
   if (data.extensionMultiplier !== undefined) {
     const mult = Number(data.extensionMultiplier);
     extensionSlider.value = mult;
     extensionMultiplierLabel.textContent = mult;
     extensionMultiplier(mult);
+  }
+
+  //Save the opacity and load it back wqhen extension opens agian
+  if (data.adhdOpacity !== undefined) {
+    const opacity = Number(data.adhdOpacity);
+    adhdOpacitySlider.value = opacity;
+     adhdOpacityLabel.textContent = opacity;
   }
 })
