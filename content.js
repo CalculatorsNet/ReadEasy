@@ -15,33 +15,62 @@ function getStuff(){
 
 // dyslexia
 function dysOn(){
-    let s = document.createElement("style");
-    s.id = "readeasy-dys";
-    // add styles here in the format of like
-    // s.innerHTML =
-    // open dyslexic font and like letter spacing word spacing that type of stuff
-    page.appendChild(s);
+    if (document.getElementById("readeasy-dys")) return; // guard check to avoid making a new element.
+
+    let s = document.createElement("style"); // creates new style element
+    s.id = "readeasy-dys"; // assign id to it
+
+    // gonna have to do it differently in order to import the dyslexic font as well.
+
+    s.texContent = `
+      @import url("https://fonts.cdnfonts.com/css/open-dyslexic");
+      @import url('https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap');
+
+      body, body *:not(#readeasy-top):not(#readeasy-bottom):not(#readeasy-dys-tint) {
+        font-family: "Open-Dyslexic", "Comic Relief", sans-serif !important;
+        letter-spacing: 0.08em !important;
+        word-spacing: 0.2em !important;
+        line-height: 1.75 !important;
+      }
+
+      body {
+        background-color: white !important;
+        color: black !important;
+      }
+    `;
+
+    // make the browser apply the css either way
+    (document.head || document.documentElement).appendChild(s);
+
+    // make the subtle tint layer to help with visual stress, commonly connected to dyslexia.
+    // also helps reduce eye strain and fatigue anyways, considering the element above is sharp black and white...
     let c = document.createElement("div");
-    // add styles for c here
-    /*
-    c.id =
-    c.style.position =
-    c.style.top =
-    c.style.left =
-    c.style.width =
-    c.style.height =
-    c.style.background =
-    c.style.pointerEvents =
-    c.style.zIndex =
-    */
-   page.appendChild(c);
+    c.id = "readeasy-dys-tint";
+
+    // styles for c here
+    c.style.position = "fixed";
+    c.style.top = "0";
+    c.style.left = "0";
+    c.style.width = "100vw";
+    c.style.height = "100vh";
+    c.style.background = "rgba(250,249,246,.2)" // light opacity tint
+    c.style.pointerEvents = "none"; // lets clicks and selections and all pass through the overlay
+    c.style.zIndex = "2147483645"; //overshadow all elements but not the adhd line reader
+
+    (document.body || document.documentElement).appendChild(c); // make the browser apply the css;
 }
+
+// cleanup function
 function dysOff(){
-    if (document.getElementById("readeasy-dys") != null){
-        document.getElementById("readeasy-dys").remove();
+    let styleElement = document.getElementById("readeasy-dys");
+    if (styleElement) {
+      // if the element exists then remove it
+      styleElement.remove();
     }
-    if (document.getElementById("readeasy-dys") != null){
-        document.getElementById("readeasy-dys").remove();
+    let tintElement = document.getElementById("readeasy-dys-tint");
+    if (tintElement) {
+      // if the element exists then remove it
+      tintElement.remove();
     }
 }
 
@@ -162,6 +191,7 @@ function syncChanges() {
     //Set all of them off and then let them activate the ones that are correct
     dysOff();
     lowOff();
+    adhdOff();
     //Need to check what they are and run the functions accordingly
     active.forEach((feature) => {
       applyFeature(feature);
