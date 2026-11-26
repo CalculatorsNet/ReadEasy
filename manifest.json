@@ -28,5 +28,11 @@
     "default_title": "Read Easy",
     "default_popup": "popup.html"
 },
-  "manifest_version": 3
+  "manifest_version": 3,
+  "web_accessible_resources": [
+    {
+      "resources": ["fonts.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
 }

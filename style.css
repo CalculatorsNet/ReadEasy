@@ -13,12 +13,7 @@ Colors good for disabilty:
 
 */
 
-/* Comic Relief import*/
-@import url('https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap');
-/* Montserrat import*/
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
-/* Playfair Display import */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+/* no need for font imports anymore, they are loaded in html */ 
 
 *,
 *::before,
