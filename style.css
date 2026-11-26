@@ -336,7 +336,25 @@ body.classic, body.modern {
     display:block;
 }
 
-/*To be filled later*/
+/*BLACK AND ORANGE COMBO IS BEST FOR VISIBILITY AND SOME COLOR BLIND*/
+/*The actual slider part*/
 .setting_slider{
+    background-color:#0072B2;
+    /*strip native rendering*/
+    appearance: none;
+    -webkit-appearance: none;
 
+    width: 95%;
+    height:10px;
+    border-radius: 30px;
+}
+
+.setting_slider::-webkit-slider-thumb{
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height:18px;
+    border-radius: 25px;
+    background-color:  #E69F00;
+    cursor: pointer;
 }
