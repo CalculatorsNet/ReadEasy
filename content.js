@@ -379,3 +379,5 @@ function simplifyOff(){
     });
     originalTexts.clear();
 }
+function ttsOn(){} // placeholder
+function ttsOff(){} // placeholder
