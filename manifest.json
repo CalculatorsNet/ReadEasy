@@ -6,7 +6,8 @@
     "tabs",
     "scripting",
     "activeTab",
-    "storage"
+    "storage",
+    "tts"
   ],
   "host_permissions": [
     "<all_urls>"
