@@ -307,12 +307,65 @@ function textSaver() {
 
 //call this for trigger
 function createSimpleText() {
-  const totObj = textSaver();
+    // preventing simplifying page twice or calling gemini a ton of times
+    if (simplifyDone || simplifyRunning) return;
+    simplifyRunning = true;
+    const allNodes = collector();
+    simplifyChunk(allNodes, 0);
+}
 
+//one chunk -> background js, waits for return, then next chunk
+//one at a time so we dont spam api with like 30 requests at once
+function simplifyChunk(allNodes, start){
+    if (!simplifyRunning) return;
+    
+    // no more chunks left
+    if (start >= allNodes.length){
+        simplifyRunning = false;
+        simplifyDone = true;
+        console.log("simplify finished");
+        return;
+    }
+    const totObj = textSaver(allNodes.slice(start, start + chunkSize));
   chrome.runtime.sendMessage({
     type: "simplify_text",
     text: totObj.totalString
-  }, (response) => {response.simplifiedText}); //check edge cases thru testing
+  }, (response) => {
+    // if background.js crashed
+    if (chrome.runtime.lastError){
+        console.log("simplify message failed: ", chrome.runtime.lastError);
+    }
+    // simplify got turned off while waiting
+    if (simplifyRunning){
+        putTextBack(totObj.nodeArr, response);
+    }
+    simplifyChunk(allNodes, start + chunkSize);
+
+  }); 
 }
 
+
 //write function to use text and put back as nodes. commit for now im tired its late
+// relax pal, i gotchu - aarav
+
+// uses text from gemini & puts it back into notes
+function putTextBack(nodeArr, response){
+    const pieces = response.simplifiedText.split("$%&");
+    for(let i = 0; i < nodeArr.length; i++){
+        const node = nodeArr[i];
+        const oldText = node.nodeValue;
+        // save original text just in case
+        // like for an undo
+        if (!originalTexts.has(node)){
+            originalTexts.set(node, oldText);
+        }
+        // keep spaces at start and end of old text so words dont mash together
+        const startSpace = oldText.match(/^\s*/)[0];
+        const endSpace = oldText.match(/\s*$/)[0];
+        //here's what i was going to write:
+        const newText = pieces[i].trim();
+        if (newText.length > 0){
+            node.nodeValue = startSpace + newText + endSpace;
+        }
+    }
+}
