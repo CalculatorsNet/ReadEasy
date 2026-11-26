@@ -12,6 +12,7 @@ const corsObj = {
 
 //keep text as JSON, consistent with background.js
 //check for edge cases later
+//utilize response to send accurate error info
 async function worker(request, env) {
     if(request.method === "OPTIONS") {
         const fail = {
