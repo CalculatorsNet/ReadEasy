@@ -37,7 +37,7 @@ h1 {
     margin: 0 0 6px;
     font-size: 45px;
     text-align: center;
-    font-family: "Comic Relief", "Comic Sans MS", system-ui;
+    font-family: "Ubuntu Mono", "Comic Sans MS", "Montserrat", system-ui;
 }
 
 /* the label that is at the top, explains how buttons work*/
@@ -163,7 +163,7 @@ body.modern h1{
     margin: 0 0 6px;
     font-size: 45px;
     text-align: center;
-    font-family: "Comic Relief", "Comic Sans MS", system-ui;
+    font-family: "Ubuntu Mono", "Comic Relief", "Playfair Display", system-ui;
 }
 
 body.modern .style_picker button {
@@ -178,7 +178,7 @@ body.modern .style_picker button {
 }
 
 body.modern label {
-    color: black;
+    color: white;
     font-size: 18px;
     font-weight: 400;
     font-family: "Playfair Display", "Montserrat", system-ui;
@@ -194,7 +194,7 @@ body.modern .access_features button{
 body.modern #activate {
     border-radius: 30px;
     padding: 5px;
-    width: 100px;
+    width: 125px;
     margin: 18px auto 0;
     display: grid;
     place-items: center;
