@@ -2,7 +2,7 @@
 
 //----IMPORTANT INFO-------
 //(this is what the listeners are looking for)
-//chrome message for simplify text: "simplify_text" 
+//chrome message for simplify text: "simplify_text"
 //chrome message for activate button: "activate"
 const url = "https://readeasy-simplify-proxy.hiderkey.workers.dev/";
 const sentenceTest = "Notwithstanding the fact that the municipal transportation authority had previously allocated substantial budgetary resources toward the modernization of the aging commuter rail infrastructure, persistent supply chain bottlenecks and unforeseen regulatory compliance delays ultimately necessitated a comprehensive reevaluation of the project's projected completion timeline"
@@ -30,9 +30,21 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
                 chrome.tabs.sendMessage(tabs[0].id, {message: "applyingFeatures"});
             }  catch(error) {
                 console.log("tabs[0] unavailable: ", error);
-            } 
+            }
         })
 
+      //Gets request from main.js when the user clicks activate and tries getting text highlighted from content.js to make it speak
+      if (request.message === "tts") {
+        //Does not exist yet because there is no message called text sent
+        text = request.text;
+        chrome.tts.speak(text, {
+          rate: 1.0,
+          pitch: 1.0,
+          volume: 1.0,
+          lang: "en-US"
+        });
+        chrome.tts.stop();
+      }
         chrome.storage.local.set({
             "dysCount": request.dysCount,
             "adhdCount": request.adhdCount,
