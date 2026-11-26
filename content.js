@@ -347,6 +347,7 @@ function simplifyChunk(allNodes, start){
 //write function to use text and put back as nodes. commit for now im tired its late
 // relax pal, i gotchu - aarav
 
+//WRITE EDGE CASES IN HERE (if gemini messes up delimiters, if gemini didn't provide response)
 // uses text from gemini & puts it back into notes
 function putTextBack(nodeArr, response){
     const pieces = response.simplifiedText.split("$%&");
