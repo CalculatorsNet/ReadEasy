@@ -17,17 +17,36 @@ function getStuff(){
 function dysOn(){
     if (document.getElementById("readeasy-dys")) return; // guard check to avoid making a new element.
 
-    let s = document.createElement("style"); // creates new style element
+    // gonna have to do it differently in order to import the dyslexic font as well.
+    // changed mind, import would slow things down. we could make it faster with a dynamic <link> tag.
+    if (!document.getElementById("readeasy-fonts-css")) {
+      const link = document.createElement("link");
+      link.id = "readeasy-fonts-css";
+      link.rel = "stylesheet";
+      link.href = chrome.runtime.getURL("fonts.css");
+      (document.head || document.documentElement).appendChild(link);
+    }
+
+
+    const s = document.createElement("style"); // creates new style element
     s.id = "readeasy-dys"; // assign id to it
 
-    // gonna have to do it differently in order to import the dyslexic font as well.
+  
+    /* keep this to include inside the s.textContent if the font work above doesn't work 
+      @import url("https://fonts.cdnfonts.com/css/open-dyslexic");
+      ^^ refer to this one as 'Open-Dyslexic'
+      @import url('https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap');
+    */
+
+      // keeping one of them in here, OpenDyslexic, in the case that the import fails. it is the second one.
 
     s.textContent = `
-      @import url("https://fonts.cdnfonts.com/css/open-dyslexic");
-      @import url('https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap');
+      
 
       body, body *:not(#readeasy-top):not(#readeasy-bottom):not(#readeasy-dys-tint) {
-        font-family: "Open-Dyslexic", "Comic Relief", sans-serif !important;
+        @import url("https://fonts.cdnfonts.com/css/open-dyslexic");
+
+        font-family: "Open-Dyslexic", sans-serif !important;
         letter-spacing: 0.08em !important;
         word-spacing: 0.2em !important;
         line-height: 1.75 !important;

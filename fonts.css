@@ -5,3 +5,14 @@
     @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
     /* Playfair Display for modern version */
     @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+
+/* DYSLEXIC FONT: Open-Dyslexic */
+    /*@import url("https://fonts.cdnfonts.com/css/open-dyslexic"); */
+
+    /* Backup #1: OpenDyslexic */
+    /* "https://cdnjs.cloudflare.com/ajax/libs/fontsource-opendyslexic/5.3.0/index.css" 
+        kept this one inside content.js as an import in case a web pull here fails... */
+
+    /* Backup #2: OpenDyslexicRegular ... Make sure to refer to it as "OpenDyslexicRegular"*/
+    /* @import url("https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/open-dyslexic-regular.css");
