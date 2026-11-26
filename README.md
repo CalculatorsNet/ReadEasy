@@ -3,7 +3,7 @@
 Created by CalculatorsNet (Ezra), svaki2103 (Suyash), AaravR10 (Aarav), & blnpop1 (Abhinav)
 
 
-## Features:
+## Features
 * Dyslexia
   * Imports the open-dyslexic font from Google Fonts and applies it to the current webpage
   * Slightly increases line and word spacing to allow for easier readability
@@ -19,12 +19,12 @@ Created by CalculatorsNet (Ezra), svaki2103 (Suyash), AaravR10 (Aarav), & blnpop
 * Text to Speech
   * Extracts the contents of the webpage and uses the built in Chrome feature (or possibly an external API) to convert the text into audio that can be heard by individuals unable to see
 
-## Settings:
+## Settings
 * Users can change the...
   * background opacity for ADHD 
   * gap height for ADHD
   * scale factor for Low Vision mode
   * overall extension text scale factor
 
-## Purpose:
+## Purpose
 Not all websites are designed with everyone in mind. We want to change that. ReadEasy is a suite of tools to help those with vision or attention disabilities not miss out on information, all while keeping things in a simple and readable interface. We hope you enjoy it!
