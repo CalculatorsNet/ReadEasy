@@ -86,14 +86,15 @@ label{
 }
 
 .style_picker button {
-    flex: 0 1 50px;
+    flex: 1 1 50px;
     cursor: pointer;
     color: #0f172a;
     border: 1px solid black;
     border-radius: 8px;
     font-size: 16px;
-    padding:5px;
+    padding: 7px 10px;
     font-family: "Montserrat", system-ui;
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease;
 }
 
 /* small showing when the button turns active */
@@ -378,7 +379,7 @@ body.modern .style_picker button {
 
 body.modern .access_features {
     display: grid;
-    grid-template-columns: repeat(2, minimax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
 }
 
@@ -434,12 +435,35 @@ body.modern .setting_multiplier {
     font-weight: 600;
 }
 
-body.modern .settings_drawer {
-    background-color: black;
-    color: black;
+body.modern .settings-drawer {
+    background-color: #0f172a;
+    color: #f8fafc;
+    font-family: "Playfair Display", system-ui;
+    border-right: 1px solid rgba(255,255,255,.16);
 }
 
+body.modern .settings-drawer .style_picker button {
+    flex: 1 1 0;
+    background-color: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    font-size: 13px;
+    padding: 7px 10px;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
 
+body.modern .settings-drawer .style_picker button:hover {
+    background-color: #334155;
+    color: white;
+}
+
+body.modern .settings-drawer #modern {
+    background-color: #38bdf8;
+    color: #090d16;
+    border-color: #7dd3fc;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+}
 
 
 /* MODE VISIBILITY HELPERS */
