@@ -102,6 +102,11 @@ label{
     background-color: rgb(220,220,220);
 }
 
+body.classic #classic {
+    background-color: #0f172a;
+    color: #faf9f6;
+}
+
 /* for the five features */
 .access_features {
     display: flex;
