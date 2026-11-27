@@ -34,7 +34,7 @@ function getEffectiveBgColor() {
   const targets = [document.body, document.documentElement].filter(Boolean);
   for (const el of targets) {
     const bg = getComputedStyle(el).backgroundColor;
-    if (bg && bg !== "transparent" && bg !== "rgba (0,0,0,0)") {
+    if (bg && bg !== "transparent" && bg !== "rgba(0,0,0,0)") {
       return bg;
     }
   }
@@ -56,11 +56,17 @@ function dysOn(){
     if (document.getElementById("readeasy-dys")) return; // guard check to avoid making a new element.
 
     // identify if website is mostly dark or mostly light
-    const isDarkBoolean = isDark(getEffectiveBgColor());
-    const bgColor = isDarkBoolean ? "#181a1f" : "#faf9f6";
-    const textColor = isDarkBoolean ? "#e6e8ec" : "#111111";
-    const tintColor = isDarkBoolean ? "rgba(15, 23, 42, .25)" : "rgba(250, 249, 246, .25)";
+  const isDarkBoolean = isDark(getEffectiveBgColor());
+  //SUYASH logic but honestly it strains my eyes and I don't even have dyslexia
+  // const bgColor = isDarkBoolean ? "#faf9f6" : "#181a1f";
+  //   const textColor = isDarkBoolean ?  "#111111": "#e6e8ec";
+  //   const tintColor = isDarkBoolean ? "rgba(15, 23, 42, .15)" : "rgba(250, 249, 246, .15)";
 
+  //NEW APROACH is to just make light bacgkround websites turn into dark mode to relieve eye strain
+  const applyDark = !isDarkBoolean;
+  const bgColor = applyDark ? "#181a1f" : "";
+    const textColor = applyDark ? "#e6e8ec" : "";
+  const tintColor = "rgba(250, 249, 246, .08)";
 
     /* DYSLEXIC FONT: 'Open-Dyslexic'
     "https://fonts.cdnfonts.com/css/open-dyslexic"
@@ -75,6 +81,8 @@ function dysOn(){
     const s = document.createElement("style"); // creates new style element
     s.id = "readeasy-dys"; // assign id to it
 
+//Only apply these changes if the current website has a really bright background
+//
     s.textContent = `
       @import url("https://fonts.cdnfonts.com/css/open-dyslexic");
       @import url("https://cdnjs.cloudflare.com/ajax/libs/fontsource-opendyslexic/5.3.0/index.css");
@@ -86,21 +94,27 @@ function dysOn(){
         letter-spacing: 0.08em !important;
         word-spacing: 0.2em !important;
         line-height: 1.75 !important;
-        color: ${textColor} !important;
+       ${applyDark ? `color: ${textColor} !important;` : ""};
       }
+      ${applyDark ? `
+        html, body, main, article, section, header, footer, nav, aside,
+        div[class*="container"], div[class*="wrapper"], div[class*="content"],
+        div[class*="page"], div[class*="layout"], div[class*="body"], div[class*="mw-"] {
+          background-color: ${bgColor} !important;
+        }
 
-      body {
-        background-color: ${bgColor} !important;
-        position: relative;
-        zIndex: 2147483645;
-      }
+        body {
+          position: relative;
+          z-index: 2147483645;
+        }
+      ` : ""}
     `;
 
     // make the browser apply the css either way
     (document.head || document.documentElement).appendChild(s);
 
-    // make the subtle tint layer to help with visual stress, commonly connected to dyslexia.
-    // also helps reduce eye strain and fatigue anyways, considering the element above is sharp black and white...
+    // // make the subtle tint layer to help with visual stress, commonly connected to dyslexia.
+    // // also helps reduce eye strain and fatigue anyways, considering the element above is sharp black and white...
     let c = document.createElement("div");
     c.id = "readeasy-dys-tint";
 
