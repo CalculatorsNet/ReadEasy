@@ -8,7 +8,8 @@ let modernButton = document.getElementById("modern");
 let classicButton = document.getElementById("classic");
 let visionSlider = document.getElementById("vision_slider");
 let visionMulitplierLabel = document.getElementById("vision_multiplier");
-let visionLabel = document.getElementById("vision_label")
+let visionLabel = document.getElementById("vision_label");
+let modeInfoLabel = document.querySelector(".mode-info");
 //Easy scaling for features and implementing toggles
 let features = [dyslexiaButton, adhdButton, lowVisionButton, simplifyButton, ttsButton];
 let dysCount = 0;
@@ -17,15 +18,43 @@ let lowCount = 0;
 let simplifyCount = 0;
 let ttsCount = 0;
 
+async function getSiteHost() {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  try { return new URL(tab.url).hostname; } catch (e) { return null; }
+}
+
 // UPDATED BY SUYASH: modifying base colors to be more strongly contrasting (all are of the same shade)
 let baseColor = "#000037";//black
 let singColor = "#00008a"; // medium/dark blue
 let doubColor = "#0000ff"; // darkest blue
 
+function getCurrentState(count, save) {
+  if (count % 3 === 1) return "single";
+  if (count % 3 === 2) return "double";
+  return "off";
+}
+
+function refreshFeatureVisuals() {
+  setColor(dyslexiaButton, dysCount, true);
+  setColor(adhdButton, adhdCount, true);
+  setColor(lowVisionButton, lowCount, true);
+  setColor(simplifyButton, simplifyCount, true);
+  setColor(ttsButton, ttsCount, true);
+}
+
+// needs to be updated because of the new modern feature
+
 function setColor(element, count, save) {
-  if (count % 3 == 1 && !save) {
+
+  const isModern = document.body.classList.contains("modern");
+  const state = getCurrentState(count, save);
+  element.dataset.state = state;
+
+  if(isModern) {
+    element.style.backgroundColor = "";
+  } else if (state === "single") {
     element.style.backgroundColor = singColor;
-  } else  if (count % 3 == 2) {
+  } else if (state === "double") {
     element.style.backgroundColor = doubColor;
   } else {
     element.style.backgroundColor = baseColor;
@@ -42,6 +71,8 @@ function setColor(element, count, save) {
     visionMulitplierLabel.style.display = "none";
   }
 }
+
+/*
 //Load the corresponding color of the buttons based on presses
 chrome.storage.local.get(["dysCount", "adhdCount", "lowCount", "simplifyCount", "ttsCount"], (count) => {
 //Reset the count and make it the basic normal color if the previous entry was either a temporary or just normal color anyways
@@ -84,6 +115,29 @@ chrome.storage.local.get(["dysCount", "adhdCount", "lowCount", "simplifyCount", 
   setColor(simplifyButton, simplifyCount, true);
   setColor(ttsButton, ttsCount, true);
 });
+*/
+
+function normalizeSavedCount(val) {
+  return (Number(val) || 0) % 3 === 2 ? 2 : 0;
+}
+
+chrome.storage.local.get(["dysCount", "adhdCount", "lowCount", "simplifyCount", "ttsCount", "siteFeatures"], async (data) => {
+  const host = await getSiteHost();
+  const site = (data.siteFeatures && host && data.siteFeatures[host]) || [];
+
+  // green (2) if saved as permanent, else yellow (1) if saved for this site, else off (0)
+  const start = (saved, name) =>
+    normalizeSavedCount(saved) === 2 ? 2 : (site.includes(name) ? 1 : 0);
+
+  dysCount = start(data.dysCount, "dyslexia");
+  adhdCount = start(data.adhdCount, "adhd");
+  lowCount = start(data.lowCount, "lowVision");
+  simplifyCount = start(data.simplifyCount, "simplify");
+  ttsCount = start(data.ttsCount, "tts");
+
+  refreshFeatureVisuals();
+})
+
 //Handles the color scheming for toggles when single and double tapped given button
 function toggle(element) {
   let item = element.id.toLowerCase();
@@ -121,6 +175,7 @@ for (let i = 0; i < features.length; i++){
   toggle(features[i]);
 }
 
+/*
 //Right now this does not remove the ones that are not currently selected
 activateButton.addEventListener('click', async () => {
   //stores the features that are currently permanent (clicked twice)
@@ -176,7 +231,38 @@ activateButton.addEventListener('click', async () => {
     message: "tts"
   });
 });
+*/
 
+activateButton.addEventListener('click', async () => {
+  const counts = {
+    dyslexia: dysCount,
+    adhd: adhdCount,
+    lowVision: lowCount,
+    simplify: simplifyCount,
+    tts: ttsCount
+  };
+  const temp = [];        // yellow, this tab only
+  const permanent = [];   // green, all sites
+  for (const [name, c] of Object.entries(counts)) {
+    if (c % 3 === 1) temp.push(name);
+    if (c % 3 === 2) permanent.push(name);
+  }
+
+  const host = await getSiteHost();
+  const { siteFeatures = {} } = await chrome.storage.local.get("siteFeatures");
+  if (host) {
+    if (temp.length) siteFeatures[host] = temp;
+    else delete siteFeatures[host];
+  }
+
+  await chrome.storage.local.set({
+    permanentFeatures: permanent,
+    siteFeatures: siteFeatures,
+    lowVisionMultiplier: Number(visionSlider.value)
+  })
+});
+
+/*
 async function activateTheFeatures(){
   //stores the features that are currently permanent (clicked twice)
   let permanent = [];
@@ -228,6 +314,7 @@ async function activateTheFeatures(){
   //Store the slider multiplier so that when the activate button is pressed it is stored.
   await chrome.storage.local.set({ lowVisionMultiplier: Number(visionSlider.value)});
 }
+*/
 
 //Keeps track of which style is in use currently
 function setPopMode(mode) {
@@ -238,13 +325,20 @@ function setPopMode(mode) {
   if (mode === "modern") {
     modernButton.style.fontWeight = "bold";
     classicButton.style.fontWeight = "250";
+    if (modeInfoLabel) {
+      modeInfoLabel.textContent = "Gray: off  ··· Yellow: this site  ···  Green: all sites";
+    }
   } else {
     classicButton.style.fontWeight = "bold";
     modernButton.style.fontWeight = "250";
+    if (modeInfoLabel) {
+      modeInfoLabel.textContent = "Single tap for current website · Double tap for all websites"
+    }
   }
 
   //Applies the correct style class to body
   document.body.classList.add(mode);
+  refreshFeatureVisuals();
   chrome.storage.local.set({ popMode: mode });
 }
 

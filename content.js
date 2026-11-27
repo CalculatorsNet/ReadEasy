@@ -257,9 +257,9 @@ function applyFeature(feature) {
 //function that basically syncs all changes when the new info is changed
 function syncChanges() {
   //Receive the actual requests after being sent it in the popup
-  chrome.storage.local.get(["activatedFeatures", "permanentFeatures", "lowVisionMultiplier", "adhdOpacity", "ttsRate", "adhdGap"], (value) => {
+  chrome.storage.local.get(["siteFeatures", "permanentFeatures", "lowVisionMultiplier", "adhdOpacity", "ttsRate", "adhdGap"], (value) => {
     //Load the active and permanent features
-    let active = value.activatedFeatures || [];
+    let active = (value.siteFeatures && value.siteFeatures[location.hostname]) || []; // was value.activatedFeatures || []
     let permanent = value.permanentFeatures || [];
     scaleFactor = Number(value.lowVisionMultiplier) || 1;
     adhdOpacity = Number(value.adhdOpacity) || .55;
@@ -301,9 +301,9 @@ chrome.storage.onChanged.addListener((changes, area) => {
 })
 
 //If the change was reloading the page then sync but remove the temporary ones
-chrome.storage.local.set({ activatedFeatures: [] }, () => {
+//chrome.storage.local.set({ activatedFeatures: [] }, () => {
   syncChanges();
-});
+//});
 //add activate clicked power
 
 //simplify text feature
