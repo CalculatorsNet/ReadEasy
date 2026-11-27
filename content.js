@@ -336,8 +336,8 @@ function collector() {
     return textNodes;
 }
 
-function textSaver() {
-  const nodeArr = collector();
+//returns an object containing the original array of nodes and the string sepearted with the "$%&" delimeter
+function textSaver(nodeArr = collector()) {
   let stringArr = []
 
   for(let i = 0; i < nodeArr.length; i++) {
@@ -349,7 +349,7 @@ function textSaver() {
   let totalString = stringArr[0];
   for(let i = 1; i < stringArr.length; i++) {
     const val = stringArr[i];
-    totalString = totalString + "$%&" +  val; //delimeter: "$%&"" (im not creative enough)
+    totalString = totalString + "$%&" +  val; //delimeter: "$%&" (im not creative enough)
   }
   const totObj = {
     nodeArr,
@@ -404,7 +404,7 @@ function simplifyChunk(allNodes, start){
 //WRITE EDGE CASES IN HERE (if gemini messes up delimiters, if gemini didn't provide response)
 // uses text from gemini & puts it back into notes
 function putTextBack(nodeArr, response){
-    const pieces = response.simplifiedText.split("$%&");
+    const pieces = response?.simplifiedText.split("$%&");
     for(let i = 0; i < nodeArr.length; i++){
         const node = nodeArr[i];
         const oldText = node.nodeValue;
@@ -417,7 +417,11 @@ function putTextBack(nodeArr, response){
         const startSpace = oldText.match(/^\s*/)[0];
         const endSpace = oldText.match(/\s*$/)[0];
         //here's what i was going to write:
-        const newText = pieces[i].trim();
+        //make sure pieces i exists in the first place
+        let newText = pieces[i]
+        if(pieces[i]) {
+          newText = newText.trim();
+        }
         if (newText.length > 0){
             node.nodeValue = startSpace + newText + endSpace;
         }
@@ -433,5 +437,9 @@ function simplifyOff(){
     });
     originalTexts.clear();
 }
+
+//add further functionality for highlighted text walking (simplify text feature)
+
 function ttsOn(){} // placeholder
 function ttsOff(){} // placeholder
+
