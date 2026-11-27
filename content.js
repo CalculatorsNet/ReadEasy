@@ -319,15 +319,19 @@ let simplifyDone = false;
 let simplifyRunning = false; // when waiting on gemini
 // how many text nodes get sent because whole page too much
 const chunkSize = 40;
-function collector() {
-    let walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+
+//utilizing highlight elements to cross reference with user highlights
+function collector(area = document.body, range = null) {
+    let walker = document.createTreeWalker(area, NodeFilter.SHOW_TEXT);
     //array to store nodes
     let textNodes = [];
+    //current node
     let curr;
     while(curr = walker.nextNode()) {
       if(curr.nodeValue.trim().length > 0) {
         const val = curr.parentElement?.tagName;
         if(val != "SCRIPT" && val != "NOSCRIPT" && val != "SVG" && val != "TEMPLATE" && val != "STYLE" && val != "TEXTAREA") { //double check other things later when testing to add onto later
+          if(!range || range.intersectsNode(curr))
           textNodes.push(curr);
         }
       }
@@ -359,11 +363,44 @@ function textSaver(nodeArr = collector()) {
 }
 
 //call this for trigger
+//added logic for highlighted window instead.
 function createSimpleText() {
     // preventing simplifying page twice or calling gemini a ton of times
     if (simplifyDone || simplifyRunning) return;
     simplifyRunning = true;
-    const allNodes = collector();
+    const selection = window.getSelection();
+
+    let existSelection = false;
+    let range;
+    if(selection && selection.rangeCount > 0 && selection.toString().trim().length > 0) {
+      existSelection = true;
+    }
+    if(existSelection) {
+        if(selection.getRangeAt(0)) {
+          range = selection.getRangeAt(0);
+        } else {
+          simplifyRunning = false;
+          range = null;
+          return;
+        }
+    } else {
+      simplifyRunning = false;
+      console.log("error: no starting selected");
+      return;
+    }
+    //defines where text is highlighted
+    //defines which html tags to look through
+    
+    let root = range;
+    if(range == null) {
+      root = document.body;
+    } else if(range.commonAncestorContainer.nodeType === Node.TEXT_NODE) {
+      root = range.commonAncestorContainer.parentElement;
+    } else {
+      root = range.commonAncestorContainer;
+    }    
+   
+    const allNodes = collector(root, range);
     simplifyChunk(allNodes, 0);
 }
 
