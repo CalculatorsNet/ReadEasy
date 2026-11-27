@@ -60,7 +60,7 @@ function dysOn(){
     const bgColor = isDarkBoolean ? "#181a1f" : "#faf9f6";
     const textColor = isDarkBoolean ? "#e6e8ec" : "#111111";
     const tintColor = isDarkBoolean ? "rgba(15, 23, 42, .25)" : "rgba(250, 249, 246, .25)";
-    
+
 
     /* DYSLEXIC FONT: 'Open-Dyslexic'
     "https://fonts.cdnfonts.com/css/open-dyslexic"
@@ -277,15 +277,19 @@ function syncChanges() {
 }
 
 //Initial call
-syncChanges();
 
 //Update everything when there is a change in activity on the popup
 chrome.storage.onChanged.addListener((changes, area) => {
+  //If it was a physical change in the popup then sync
   if (area === "local") {
     syncChanges();
   }
 })
 
+//If the change was reloading the page then sync but remove the temporary ones
+chrome.storage.local.set({ activatedFeatures: [] }, () => {
+  syncChanges();
+});
 //add activate clicked power
 
 //simplify text feature
@@ -353,7 +357,7 @@ function createSimpleText() {
 //one at a time so we dont spam api with like 30 requests at once
 function simplifyChunk(allNodes, start){
     if (!simplifyRunning) return;
-    
+
     // no more chunks left
     if (start >= allNodes.length){
         simplifyRunning = false;
@@ -376,7 +380,7 @@ function simplifyChunk(allNodes, start){
     }
     simplifyChunk(allNodes, start + chunkSize);
 
-  }); 
+  });
 }
 
 
