@@ -460,23 +460,25 @@ function putTextBack(nodeArr, response){
         //make sure pieces i exists in the first place
         let newText = pieces[i];
         const parent = node.parentElement;
+        //good lord theres some niche edge cases here
         if(pieces[i]) {
           if(parent == null) {
             continue;
           }
         
-          
+          newText = newText.trim();
+          if (newText.length > 0){
+            node.nodeValue = startSpace + newText + endSpace;
+          }
+        }
+
+        
+        if(pieces[i]) {
           if(tagTrack.has(parent)) {
-           continue; 
+            continue; 
           } else {
             tagTrack.add(parent);
           }
-        
-          newText = newText.trim();
-        }
-
-        if (newText.length > 0){
-            node.nodeValue = startSpace + newText + endSpace;
         }
 
         parent.style.opacity = "0.25";
