@@ -13,19 +13,54 @@ function getStuff(){
     return  stuff;
 }
 
-// dyslexia
-function dysOn(){
-    if (document.getElementById("readeasy-dys")) return; // guard check to avoid making a new element.
-
-    // could potentially integrate this into fonts.css in the future. currently all the code in there has been commented out for these 3 fonts.
-    // potential previous code that could work. had trouble with it.
-    /* if (!document.getElementById("readeasy-fonts-css")) {
+/* could potentially integrate this into fonts.css in the future. currently all the code in there has been commented out for these 3 fonts.
+    potential previous code that could work. had trouble with it:
+    if (!document.getElementById("readeasy-fonts-css")) {
         const link = document.createElement("link");
         link.id = "readeasy-fonts-css";
         link.rel = "stylesheet";
         link.href = chrome.runtime.getURL("fonts.css");
         (document.head || document.documentElement).appendChild(link);
     } */
+
+
+/* two tint colors:
+dark mode site: #181a1f surface, #e6e8ec text, maybe slate tint
+light mode site: #faf9f6 surface, #111111 text, maybe a cream tint
+*/
+
+// function to get the effective backgoround color
+function getEffectiveBgColor() {
+  const targets = [document.body, document.documentElement].filter(Boolean);
+  for (const el of targets) {
+    const bg = getComputedStyle(el).backgroundColor;
+    if (bg && bg !== "transparent" && bg !== "rgba (0,0,0,0)") {
+      return bg;
+    }
+  }
+  return "rgb(255,255,255)";
+}
+
+// check if it is dark, convert it
+function isDark (rgb) {
+  if (!rgb) return false;
+  const match = rgb.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+  if (!match) return false;
+  const [r,g,b] = [Number(match[1]), Number(match[2]), Number(match[3])];
+  const luminance = .299 * r + .587 * g + .114 * b; // using Luma formula Rec. 601
+  return luminance < 128; // half of 256
+}
+
+// dyslexia
+function dysOn(){
+    if (document.getElementById("readeasy-dys")) return; // guard check to avoid making a new element.
+
+    // identify if website is mostly dark or mostly light
+    const isDarkBoolean = isDark(getEffectiveBgColor());
+    const bgColor = isDarkBoolean ? "#181a1f" : "#faf9f6";
+    const textColor = isDarkBoolean ? "#e6e8ec" : "#111111";
+    const tintColor = isDarkBoolean ? "rgba(15, 23, 42, .25)" : "rgba(250, 249, 246, .25)";
+    
 
     /* DYSLEXIC FONT: 'Open-Dyslexic'
     "https://fonts.cdnfonts.com/css/open-dyslexic"
@@ -51,11 +86,12 @@ function dysOn(){
         letter-spacing: 0.08em !important;
         word-spacing: 0.2em !important;
         line-height: 1.75 !important;
+        color: ${textColor} !important;
       }
 
       body {
-        background-color: white !important;
-        color: black !important;
+        background-color: ${bgColor} !important;
+        position: relative;
         zIndex: 2147483645;
       }
     `;
@@ -74,7 +110,7 @@ function dysOn(){
     c.style.left = "0";
     c.style.width = "100vw";
     c.style.height = "100vh";
-    c.style.background = "rgba(250,249,246,.2)" // light opacity tint
+    c.style.background =  tintColor; // tint
     c.style.pointerEvents = "none"; // lets clicks and selections and all pass through the overlay
     c.style.zIndex = "2147483645"; //overshadow all elements but not the adhd line reader
 
