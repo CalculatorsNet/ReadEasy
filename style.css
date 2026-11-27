@@ -336,6 +336,18 @@ body.classic, body.modern {
     display:block;
 }
 
+/* modern version of the setting multipliers */
+body.modern .setting_multiplier {
+    background-color:white;
+    border-color:black;
+    border: solid;
+    border-width: 1px;
+    border-radius:20px;
+    display:block;
+    color: #0f172a;
+    font-weight: 600;
+}
+
 /*BLACK AND ORANGE COMBO IS BEST FOR VISIBILITY AND SOME COLOR BLIND*/
 /*The actual slider part*/
 .setting_slider{
