@@ -470,7 +470,7 @@ function putTextBack(nodeArr, response){
           if (newText.length > 0){
             node.nodeValue = startSpace + newText + endSpace;
           }
-        }
+        } 
 
         
         if(pieces[i]) {
