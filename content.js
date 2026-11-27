@@ -13,19 +13,60 @@ function getStuff(){
     return  stuff;
 }
 
-// dyslexia
-function dysOn(){
-    if (document.getElementById("readeasy-dys")) return; // guard check to avoid making a new element.
-
-    // could potentially integrate this into fonts.css in the future. currently all the code in there has been commented out for these 3 fonts.
-    // potential previous code that could work. had trouble with it.
-    /* if (!document.getElementById("readeasy-fonts-css")) {
+/* could potentially integrate this into fonts.css in the future. currently all the code in there has been commented out for these 3 fonts.
+    potential previous code that could work. had trouble with it:
+    if (!document.getElementById("readeasy-fonts-css")) {
         const link = document.createElement("link");
         link.id = "readeasy-fonts-css";
         link.rel = "stylesheet";
         link.href = chrome.runtime.getURL("fonts.css");
         (document.head || document.documentElement).appendChild(link);
     } */
+
+
+/* two tint colors:
+dark mode site: #181a1f surface, #e6e8ec text, maybe slate tint
+light mode site: #faf9f6 surface, #111111 text, maybe a cream tint
+*/
+
+// function to get the effective backgoround color
+function getEffectiveBgColor() {
+  const targets = [document.body, document.documentElement].filter(Boolean);
+  for (const el of targets) {
+    const bg = getComputedStyle(el).backgroundColor;
+    if (bg && bg !== "transparent" && bg !== "rgba(0,0,0,0)") {
+      return bg;
+    }
+  }
+  return "rgb(255,255,255)";
+}
+
+// check if it is dark, convert it
+function isDark (rgb) {
+  if (!rgb) return false;
+  const match = rgb.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+  if (!match) return false;
+  const [r,g,b] = [Number(match[1]), Number(match[2]), Number(match[3])];
+  const luminance = .299 * r + .587 * g + .114 * b; // using Luma formula Rec. 601
+  return luminance < 128; // half of 256
+}
+
+// dyslexia
+function dysOn(){
+    if (document.getElementById("readeasy-dys")) return; // guard check to avoid making a new element.
+
+    // identify if website is mostly dark or mostly light
+  const isDarkBoolean = isDark(getEffectiveBgColor());
+  //SUYASH logic but honestly it strains my eyes and I don't even have dyslexia
+  // const bgColor = isDarkBoolean ? "#faf9f6" : "#181a1f";
+  //   const textColor = isDarkBoolean ?  "#111111": "#e6e8ec";
+  //   const tintColor = isDarkBoolean ? "rgba(15, 23, 42, .15)" : "rgba(250, 249, 246, .15)";
+
+  //NEW APROACH is to just make light bacgkround websites turn into dark mode to relieve eye strain
+  const applyDark = !isDarkBoolean;
+  const bgColor = applyDark ? "#181a1f" : "";
+    const textColor = applyDark ? "#e6e8ec" : "";
+  const tintColor = "rgba(250, 249, 246, .08)";
 
     /* DYSLEXIC FONT: 'Open-Dyslexic'
     "https://fonts.cdnfonts.com/css/open-dyslexic"
@@ -40,6 +81,8 @@ function dysOn(){
     const s = document.createElement("style"); // creates new style element
     s.id = "readeasy-dys"; // assign id to it
 
+//Only apply these changes if the current website has a really bright background
+//
     s.textContent = `
       @import url("https://fonts.cdnfonts.com/css/open-dyslexic");
       @import url("https://cdnjs.cloudflare.com/ajax/libs/fontsource-opendyslexic/5.3.0/index.css");
@@ -51,20 +94,27 @@ function dysOn(){
         letter-spacing: 0.08em !important;
         word-spacing: 0.2em !important;
         line-height: 1.75 !important;
+       ${applyDark ? `color: ${textColor} !important;` : ""};
       }
+      ${applyDark ? `
+        html, body, main, article, section, header, footer, nav, aside,
+        div[class*="container"], div[class*="wrapper"], div[class*="content"],
+        div[class*="page"], div[class*="layout"], div[class*="body"], div[class*="mw-"] {
+          background-color: ${bgColor} !important;
+        }
 
-      body {
-        background-color: white !important;
-        color: black !important;
-        zIndex: 2147483645;
-      }
+        body {
+          position: relative;
+          z-index: 2147483645;
+        }
+      ` : ""}
     `;
 
     // make the browser apply the css either way
     (document.head || document.documentElement).appendChild(s);
 
-    // make the subtle tint layer to help with visual stress, commonly connected to dyslexia.
-    // also helps reduce eye strain and fatigue anyways, considering the element above is sharp black and white...
+    // // make the subtle tint layer to help with visual stress, commonly connected to dyslexia.
+    // // also helps reduce eye strain and fatigue anyways, considering the element above is sharp black and white...
     let c = document.createElement("div");
     c.id = "readeasy-dys-tint";
 
@@ -74,7 +124,7 @@ function dysOn(){
     c.style.left = "0";
     c.style.width = "100vw";
     c.style.height = "100vh";
-    c.style.background = "rgba(250,249,246,.2)" // light opacity tint
+    c.style.background =  tintColor; // tint
     c.style.pointerEvents = "none"; // lets clicks and selections and all pass through the overlay
     c.style.zIndex = "2147483645"; //overshadow all elements but not the adhd line reader
 
@@ -207,9 +257,9 @@ function applyFeature(feature) {
 //function that basically syncs all changes when the new info is changed
 function syncChanges() {
   //Receive the actual requests after being sent it in the popup
-  chrome.storage.local.get(["activatedFeatures", "permanentFeatures", "lowVisionMultiplier", "adhdOpacity", "ttsRate", "adhdGap"], (value) => {
+  chrome.storage.local.get(["siteFeatures", "permanentFeatures", "lowVisionMultiplier", "adhdOpacity", "ttsRate", "adhdGap"], (value) => {
     //Load the active and permanent features
-    let active = value.activatedFeatures || [];
+    let active = (value.siteFeatures && value.siteFeatures[location.hostname]) || []; // was value.activatedFeatures || []
     let permanent = value.permanentFeatures || [];
     scaleFactor = Number(value.lowVisionMultiplier) || 1;
     adhdOpacity = Number(value.adhdOpacity) || .55;
@@ -241,15 +291,19 @@ function syncChanges() {
 }
 
 //Initial call
-syncChanges();
 
 //Update everything when there is a change in activity on the popup
 chrome.storage.onChanged.addListener((changes, area) => {
+  //If it was a physical change in the popup then sync
   if (area === "local") {
     syncChanges();
   }
 })
 
+//If the change was reloading the page then sync but remove the temporary ones
+//chrome.storage.local.set({ activatedFeatures: [] }, () => {
+  syncChanges();
+//});
 //add activate clicked power
 
 //simplify text feature
@@ -265,15 +319,19 @@ let simplifyDone = false;
 let simplifyRunning = false; // when waiting on gemini
 // how many text nodes get sent because whole page too much
 const chunkSize = 40;
-function collector() {
-    let walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+
+//utilizing highlight elements to cross reference with user highlights
+function collector(area = document.body, range = null) {
+    let walker = document.createTreeWalker(area, NodeFilter.SHOW_TEXT);
     //array to store nodes
     let textNodes = [];
+    //current node
     let curr;
     while(curr = walker.nextNode()) {
       if(curr.nodeValue.trim().length > 0) {
         const val = curr.parentElement?.tagName;
         if(val != "SCRIPT" && val != "NOSCRIPT" && val != "SVG" && val != "TEMPLATE" && val != "STYLE" && val != "TEXTAREA") { //double check other things later when testing to add onto later
+          if(!range || range.intersectsNode(curr))
           textNodes.push(curr);
         }
       }
@@ -282,8 +340,8 @@ function collector() {
     return textNodes;
 }
 
-function textSaver() {
-  const nodeArr = collector();
+//returns an object containing the original array of nodes and the string sepearted with the "$%&" delimeter
+function textSaver(nodeArr = collector()) {
   let stringArr = []
 
   for(let i = 0; i < nodeArr.length; i++) {
@@ -295,7 +353,7 @@ function textSaver() {
   let totalString = stringArr[0];
   for(let i = 1; i < stringArr.length; i++) {
     const val = stringArr[i];
-    totalString = totalString + "$%&" +  val; //delimeter: "$%&"" (im not creative enough)
+    totalString = totalString + "$%&" +  val; //delimeter: "$%&" (im not creative enough)
   }
   const totObj = {
     nodeArr,
@@ -305,11 +363,44 @@ function textSaver() {
 }
 
 //call this for trigger
+//added logic for highlighted window instead.
 function createSimpleText() {
     // preventing simplifying page twice or calling gemini a ton of times
     if (simplifyDone || simplifyRunning) return;
     simplifyRunning = true;
-    const allNodes = collector();
+    const selection = window.getSelection();
+
+    let existSelection = false;
+    let range;
+    if(selection && selection.rangeCount > 0 && selection.toString().trim().length > 0) {
+      existSelection = true;
+    }
+    if(existSelection) {
+        if(selection.getRangeAt(0)) {
+          range = selection.getRangeAt(0);
+        } else {
+          simplifyRunning = false;
+          range = null;
+          return;
+        }
+    } else {
+      simplifyRunning = false;
+      console.log("error: no starting selected");
+      return;
+    }
+    //defines where text is highlighted
+    //defines which html tags to look through
+    
+    let root = range;
+    if(range == null) {
+      root = document.body;
+    } else if(range.commonAncestorContainer.nodeType === Node.TEXT_NODE) {
+      root = range.commonAncestorContainer.parentElement;
+    } else {
+      root = range.commonAncestorContainer;
+    }    
+   
+    const allNodes = collector(root, range);
     simplifyChunk(allNodes, 0);
 }
 
@@ -317,7 +408,7 @@ function createSimpleText() {
 //one at a time so we dont spam api with like 30 requests at once
 function simplifyChunk(allNodes, start){
     if (!simplifyRunning) return;
-    
+
     // no more chunks left
     if (start >= allNodes.length){
         simplifyRunning = false;
@@ -340,7 +431,7 @@ function simplifyChunk(allNodes, start){
     }
     simplifyChunk(allNodes, start + chunkSize);
 
-  }); 
+  });
 }
 
 
@@ -350,7 +441,7 @@ function simplifyChunk(allNodes, start){
 //WRITE EDGE CASES IN HERE (if gemini messes up delimiters, if gemini didn't provide response)
 // uses text from gemini & puts it back into notes
 function putTextBack(nodeArr, response){
-    const pieces = response.simplifiedText.split("$%&");
+    const pieces = response?.simplifiedText.split("$%&");
     for(let i = 0; i < nodeArr.length; i++){
         const node = nodeArr[i];
         const oldText = node.nodeValue;
@@ -363,7 +454,11 @@ function putTextBack(nodeArr, response){
         const startSpace = oldText.match(/^\s*/)[0];
         const endSpace = oldText.match(/\s*$/)[0];
         //here's what i was going to write:
-        const newText = pieces[i].trim();
+        //make sure pieces i exists in the first place
+        let newText = pieces[i]
+        if(pieces[i]) {
+          newText = newText.trim();
+        }
         if (newText.length > 0){
             node.nodeValue = startSpace + newText + endSpace;
         }
@@ -379,5 +474,5 @@ function simplifyOff(){
     });
     originalTexts.clear();
 }
-function ttsOn(){/*TODO*/} // placeholder
-function ttsOff(){/*TODO*/} // placeholder
+function ttsOn(){} // placeholder
+function ttsOff(){} // placeholder

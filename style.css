@@ -21,23 +21,40 @@ Colors good for disabilty:
     box-sizing: border-box;
 }
 
+/* shared popup */
+body.classic, body.modern {
+    position: relative;
+    overflow: hidden;
+    width: 400px;
+    height: 470px;
+    margin: 0;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ---------------------------------------
+        CLASSIC THEME (base) (and defaults i guess)
+---------------------------*/
+
+#classic {
+    font-family: "Montserrat", system-ui;
+}
 
 /* body styling, height and width of the page*/
 body.classic {
-    height:470px;
-    width:400px;
-    margin: 0;
-    padding: 15px;
     background-color:rgba(232, 231, 224, 0.8);
     color: #0f172a;
     font-family: system-ui;
 }
+
     /* only for the top header that says ReadEasy*/
 h1 {
     margin: 0 0 6px;
     font-size: 45px;
     text-align: center;
-    font-family: "Ubuntu Mono", "Comic Sans MS", "Montserrat", system-ui;
+    font-family: "Ubuntu Mono", "Comic Relief", "Montserrat", system-ui;
 }
 
 /* the label that is at the top, explains how buttons work*/
@@ -49,7 +66,22 @@ label{
     color: black;
     text-align:center;
     font-family: "Montserrat", system-ui;
-    }
+}
+
+/* the 6 icons that are with the buttons */
+/* hidden by default (hence display is none) during classic, used for modern */
+.button-icon {
+    display: none;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+/* status dots for modern mode */
+.status-dot {
+    display: none;
+}
+
 
 /* classy vs modern style picker */
 .style_picker {
@@ -60,29 +92,28 @@ label{
 }
 
 .style_picker button {
-    flex: 0 1 50px;
+    flex: 1 1 50px;
     cursor: pointer;
     color: #0f172a;
     border: 1px solid black;
     border-radius: 8px;
     font-size: 16px;
-    padding:5px;
+    padding: 7px 10px;
     font-family: "Montserrat", system-ui;
-}
-#classic {
-    font-family: "Montserrat", system-ui;
-}
-#modern {
-    font-family: "Playfair Display", "Montserrat", system-ui;
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease;
 }
 
+/* small showing when the button turns active */
 .style_picker button:active {
     background-color: rgb(220,220,220);
 }
 
+body.classic #classic {
+    background-color: #0f172a;
+    color: #faf9f6;
+}
 
-/* from the buttons div, access_features */
-
+/* for the five features */
 .access_features {
     display: flex;
     flex-wrap: wrap;
@@ -106,6 +137,7 @@ label{
     cursor: pointer;
 }
 
+/* activate buttons */
 #activate {
     display: block;
     width: 100%;
@@ -124,99 +156,23 @@ label{
     background-color: rgb(220,220,220);
 }
 
-/* hide modern only by default */
-.modern_only{
-    display: none;
-}
 
-/* show only when class = modern */
-body.modern .modern_only {
-    display: block;
-}
+/*-------------------
+    TOP BAR & SETTINGS
+--------------*/
 
-/* ADD ALL MODERN ONLY HERE ... FORMAT:*/
-/* body.modern .modern_only .modern_text {
-    margin-top: 10px;
-    padding: 8px;
-    border-radius: 8px;
-    background-color: rgba(232, 231, 224, 0.8);
-    color: #0f172a;
-    font-size: 13px;
-    text-align: center;
-}
-*/
-
-
-body.modern {
-    height:450px;
-    width:400px;
-    margin: 0;
-    padding: 15px;
-    background-color: #f9fce6;
-    background: linear-gradient(45deg, #0000ff 0%, #0084ff 100%);
-    color: white;
-    font-family: Helvetica, Arial, sans-serif;
-}
-
-/* ALL CONFIGURATIONS TO ELEMENTS that look different in modern mode*/
-body.modern h1{
-    margin: 0 0 6px;
-    font-size: 45px;
-    text-align: center;
-    font-family: "Ubuntu Mono", "Comic Relief", "Playfair Display", system-ui;
-}
-
-body.modern .style_picker button {
-    flex: 0 1 50px;
-    cursor: pointer;
-    color: #0f172a;
-    border: 1px solid black;
-    border-radius: 8px;
-    font-size: 16px;
-    padding:5px;
-    font-family: "Playfair Display", "Montserrat", system-ui;
-}
-
-body.modern label {
-    color: white;
-    font-size: 18px;
-    font-weight: 400;
-    font-family: "Playfair Display", "Montserrat", system-ui;
-}
-
-body.modern .access_features button{
-    border-radius: 30px;
-    box-sizing: border-box;
-    padding: 5px 5px;
-    font-family: "Playfair Display", "Montserrat", system-ui;
-}
-
-body.modern #activate {
-    border-radius: 30px;
-    padding: 5px;
-    width: 125px;
-    margin: 18px auto 0;
-    display: grid;
-    place-items: center;
-    font-family: "Montserrat", system-ui;
-}
-
-/* shared popup frame for the settings stuff */
-body.classic, body.modern {
-    position: relative;
-    overflow: hidden;
-    width: 400px;
-    height: 450px;
-    margin: 0;
-    padding: 15px;
-}
-
-/* overall top bar */
+/* overall top nbar */
 .top-bar {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.top-bar .icon_button {
+    position: absolute;
+    left: 0;
+    top: 2px;
 }
 
 /* refers to both the settings icon and the x icon */
@@ -231,12 +187,7 @@ body.classic, body.modern {
     padding: 6px 8px;
 }
 
-.top-bar .icon_button {
-    position: absolute;
-    left: 0;
-    top: 2px;
-}
-
+/* the graying out of the normal app when settings r open */
 .drawer-backdrop {
     position: fixed;
     inset: 0;
@@ -245,7 +196,7 @@ body.classic, body.modern {
     z-index: 3;
 }
 
-/* the actual aside drawer, finally !! */
+/* the actual aside drawer */
 .settings-drawer {
     position: fixed;
     top: 0;
@@ -297,45 +248,12 @@ body.classic, body.modern {
     font-weight: 600;
 }
 
-#vision_multiplier{
-    background-color: white;
-    border-color: black;
-    border: solid;
-    border-width: 1px;
-    border-radius: 20px;
-    display:none;
-}
 
-.vision_label{
-    font-size: 16px;
-    font-weight: 600;
-    justify-content: center;
-    display:block;
-    margin-top:10px;
-    justify-self: center;
-    display:none;
-}
+/* ---------------
+    SLIDERS & MULTIPLIERS 
+------------------*/
 
-#vision_slider{
-    justify-self: center;
-    display:block;
-    width: 95%;
-    margin-bottom:5px;
-    opacity:0.7px;
-    background: #d3d3d3;
-    border-radius: 5px;
-    display:none;
-}
-
-.setting_multiplier{
-    background-color:white;
-    border-color:black;
-    border: solid;
-    border-width: 1px;
-    border-radius:20px;
-    display:block;
-}
-
+/* slider settings */
 /*BLACK AND ORANGE COMBO IS BEST FOR VISIBILITY AND SOME COLOR BLIND*/
 /*The actual slider part*/
 .setting_slider{
@@ -357,4 +275,272 @@ body.classic, body.modern {
     border-radius: 25px;
     background-color:  #E69F00;
     cursor: pointer;
+}
+
+.setting_multiplier, #vision_multiplier {
+    background-color:white;
+    color: #0f172a;
+    
+    border-color:black;
+    border: solid;
+    border-width: 1px;
+
+    border-radius:20px;
+    font-weight: 600px;
+}
+
+.setting_multiplier {
+    display:block;
+}
+
+.vision_label{
+    font-size: 16px;
+    font-weight: 600;
+    justify-content: center;
+    margin-top:10px;
+    justify-self: center;
+    display:none;
+}
+
+#vision_slider{
+    justify-self: center;
+    width: 95%;
+    margin-bottom:5px;
+    opacity:0.7;
+    background: #d3d3d3;
+    border-radius: 5px;
+    display:none;
+}
+
+#vision_multiplier {
+    display:none;
+}
+
+
+/*-----------
+    MODERN THEME OVERRIDES :))))
+*/
+
+body.modern {
+    background-color:#0b132b;
+    background: linear-gradient(45deg, #0000ff 0%, #0084ff 100%);
+    color: #f8fafc;
+    font-family: "Montserrat", system-ui, sans-serif;
+    display: flex;
+}
+
+/* ALL CONFIGURATIONS TO ELEMENTS that look different in modern mode*/
+
+body.modern .top-bar {
+    margin-bottom: 6px;
+}
+
+body.modern h1{
+    margin: 0;
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    color: white;
+    font-family: "Ubuntu Mono", "Comic Relief", "Playfair Display", system-ui;
+}
+
+body.modern .style_picker button {
+    flex: 0 1 50px;
+    cursor: pointer;
+    color: #0f172a;
+    border: 1px solid black;
+    border-radius: 8px;
+    font-size: 16px;
+    padding:5px;
+    font-family: "Playfair Display", "Montserrat", system-ui;
+}
+
+body.modern label.mode-info {
+    margin: 0 0 12px;
+    padding: 6px 10px;
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: "Playfair Display", "Montserrat", system-ui;
+    line-height: 1.3;
+    
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 10px;
+}
+
+body.modern .button-icon {
+    display: inline-flex;
+}
+
+body.modern .style_picker button,
+body.modern .access_features button,
+body.modern #activate {
+    font-family: "Playfair Display", "Montserrat", system-ui, sans-serif;
+    border-radius: 14px;
+}
+
+body.modern .style_picker button {
+    flex: 0 1 68px;
+    color: white;
+    background: rgba(255,255,255,.2);
+    border: 1px solid rgba(255,255,255, .25);
+    font-size: 13px;
+    padding: 6px 8px;
+}
+
+/* UPDATED For NEW SYSTEm */
+body.modern .access_features {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    align-items: flex-start;
+    gap: 7px;
+    width: 100%;
+    padding-right: 44px; /* open space on the right, space for status circles */
+}
+
+body.modern .access_features button{
+    flex: 0 0 auto;
+    min-width: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 100%;
+    min-height: 38px;
+    padding: 7px 12px;
+
+    background-color: rgba(15,23,42,0.45);
+    color: white;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: left;
+}
+
+/* the status dot */
+body.modern .status-dot {
+    position: absolute;
+    right: -34px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: #94a3b8;
+    border: 2px solid rgba(255,255,255,.75);
+    box-shadow: 0 0 0 2px rgba(15,23,42,.35);
+}
+
+body.modern .access_features button[data-state="single"] .status-dot {
+    background-color: #facc15;
+    border-color: #fef08a;
+    box-shadow: 0 0 8px rgba(250,204,21,.65);
+}
+
+body.modern .access_features button[data-state = "double"] .status-dot {
+    background-color: #22c55e;
+    border-color: #bbf7d0;
+    box-shadow: 0 0 8px rgba(250,204,21,.65);
+}
+
+body.modern #activate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: auto;
+    padding: 11px 16px;
+
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: #0b132b;
+    background: #f8fafc;
+    border: none;
+    box-shadow: 0px 8px 20px rgba(0,0,0,.3);
+}
+
+body.modern #activate:active {
+    background-color: #cbd5e1;
+}
+
+/* modern version of the setting multipliers */
+body.modern .setting_multiplier {
+    background-color:white;
+    border-color:black;
+    border: solid;
+    border-width: 1px;
+    border-radius:20px;
+    display:block;
+    color: #0f172a;
+    font-weight: 600;
+}
+
+body.modern .settings-drawer {
+    background-color: #0f172a;
+    color: #f8fafc;
+    font-family: "Playfair Display", system-ui;
+    border-right: 1px solid rgba(255,255,255,.16);
+}
+
+body.modern .settings-drawer .style_picker button {
+    flex: 1 1 0;
+    background-color: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    font-size: 13px;
+    padding: 7px 10px;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+body.modern .settings-drawer .style_picker button:hover {
+    background-color: #334155;
+    color: white;
+}
+
+body.modern .settings-drawer #modern {
+    background-color: #38bdf8;
+    color: #090d16;
+    border-color: #7dd3fc;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+}
+
+
+/* MODE VISIBILITY HELPERS */
+
+/* ITEMS THAT ARE ONLY IN MODERN */
+.modern_only{
+    display: none;
+}
+
+/* show only when class = modern */
+body.modern .modern_only {
+    display: block;
+}
+
+/* ADD ALL MODERN ONLY HERE ... FORMAT:*/
+/* body.modern .modern_only .modern_text {
+    margin-top: 10px;
+    padding: 8px;
+    border-radius: 8px;
+    background-color: rgba(232, 231, 224, 0.8);
+    color: #0f172a;
+    font-size: 13px;
+    text-align: center;
+}
+*/
+
+/* MIRROR: show only when class = classic */
+body.modern .classic_only {
+    display: none;
 }
