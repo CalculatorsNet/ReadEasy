@@ -390,7 +390,7 @@ function createSimpleText() {
     }
     //defines where text is highlighted
     //defines which html tags to look through
-    
+
     let root = range;
     if(range == null) {
       root = document.body;
@@ -440,7 +440,10 @@ function simplifyChunk(allNodes, start){
 
 //WRITE EDGE CASES IN HERE (if gemini messes up delimiters, if gemini didn't provide response)
 // uses text from gemini & puts it back into notes
+
+//adds a sweet animation
 function putTextBack(nodeArr, response){
+    const tagTrack = new Set();
     const pieces = response?.simplifiedText.split("$%&");
     for(let i = 0; i < nodeArr.length; i++){
         const node = nodeArr[i];
@@ -455,13 +458,34 @@ function putTextBack(nodeArr, response){
         const endSpace = oldText.match(/\s*$/)[0];
         //here's what i was going to write:
         //make sure pieces i exists in the first place
-        let newText = pieces[i]
+        let newText = pieces[i];
+        const parent = node.parentElement;
         if(pieces[i]) {
+          if(parent == null) {
+            continue;
+          }
+        
+          
+          if(tagTrack.has(parent)) {
+           continue; 
+          } else {
+            tagTrack.add(parent);
+          }
+        
           newText = newText.trim();
         }
+
         if (newText.length > 0){
             node.nodeValue = startSpace + newText + endSpace;
         }
+
+        parent.style.opacity = "0.25";
+        parent.style.transition = "opacity 0.3s ease";
+        window.requestAnimationFrame(() => {parent.style.opacity = "0.25"});
+
+        setTimeout(
+          () => {window.requestAnimationFrame(() => {parent.style.opacity = "1"});}, 300
+        )
     }
 }
 
