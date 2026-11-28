@@ -506,5 +506,71 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) =>{
     createSimpleText();
   }
 })
-function ttsOn(){} // placeholder
-function ttsOff(){} // placeholder
+
+//tts - text to speech
+function ttsOn(){
+  let type;
+  if(window.getSelection().toString().trim().length > 0) {
+      console.log("text highlighted!");
+      const highlightedString = window.getSelection().toString().trim();
+
+      //clear out old speech gunk
+      window.speechSynthesis.cancel();
+
+      reader = new SpeechSynthesisUtterance(highlightedString);
+      reader.rate = 1;
+      window.speechSynthesis.speak(reader);
+
+  } else {
+    console.log("text NOT highlighted! Resorting to manual TTS.")
+    if(document.querySelector("article")) {
+      type = document.querySelector("article");
+      console.log("current type: ", type);
+    } else if(document.querySelector("main")) {
+      type = document.querySelector("main");
+      console.log("tts found: ", type);
+    } else {
+      type = document.body;
+      console.log("using entire body");
+    }
+
+    let nodeAndStr = textSaver(collector(type));
+    let fullStr = nodeAndStr.totalString;
+
+    //around here, create logic to filter out navigation elements, like nav, aside, header, and footer. check edge cases
+    //commit for now im tired and I want to watch anime - Abhi
+
+    let fullStrArr = fullStr.split("$%&");
+    let chunkArr = [];
+    let counter = 0;
+    let i = 0;
+    while(i < fullStrArr.length) {
+      let miniStr = "";
+      while(counter < 32 && i < fullStrArr.length) { 
+        miniStr += fullStrArr[i].trim() + " ";
+        counter++;
+        i++;
+      } 
+
+      //actually kinda handy edge case ngl
+      if(miniStr.trim().length > 0) {
+        chunkArr.push(miniStr);
+      }
+      counter = 0;
+      
+    }
+    console.log(chunkArr.length);
+    console.log(chunkArr[0]);
+    window.speechSynthesis.cancel();
+    for(let i = 0; i < chunkArr.length; i++) {
+      reader = new SpeechSynthesisUtterance(chunkArr[i]);
+      reader.rate = 1;
+      window.speechSynthesis.speak(reader);
+    }
+
+  }
+} 
+
+function ttsOff(){
+  window.speechSynthesis.cancel();
+} 

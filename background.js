@@ -107,6 +107,8 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 //creating right click menu for simplify (extra)
 
 chrome.runtime.onInstalled.addListener((request) => {
+    //clean up stuff to ensure fresh installs don't crash
+    chrome.contextMenus.removeAll(); 
     chrome.contextMenus.create({
         id: "simplify-selection", 
         title: "Simplify Text with ReadEasy", 
@@ -114,7 +116,7 @@ chrome.runtime.onInstalled.addListener((request) => {
     });
 });
 
-
+//check edge cases 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
     if(info.menuItemId === "simplify-selection" && tab?.id) {
         const tabId = tab?.id;
@@ -122,3 +124,6 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
         chrome.tabs.sendMessage(tabId, message); 
     } 
 });
+
+//TEXT TO SPEECH, LOCAL PROCESSING
+//using onboard ai
