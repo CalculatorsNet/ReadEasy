@@ -31,7 +31,7 @@
             </button>
         </div>
 
-        <!-- div for c/m theme choice -->
+        <!-- div for the setting group -->
         <div class = "setting-group">
             <span class = "setting-label">Theme</span>
             <div class = "style_picker">
@@ -40,15 +40,39 @@
             </div>
 
             <span class="setting-label">Extension Text Multiplier</span>
-            <input class="setting_slider" id="extension_slider" type = "range" min = ".9" max = "2" step = ".05" value = "1">
+            <div class = "slider-row">
+                <input class="setting_slider" id="extension_slider" type = "range" min = ".9" max = "2" step = ".05" value = "1" data-default = "1">
+                <button class = "reset-button" type = "button" data-target = "extension_slider" data-label = "extension_multiplier" data-storage = "extensionMultiplier" aria-label = "Reset Extension Text Multiplier" title = "Reset to Default">
+                    <svg viewBox = "0 0 24 24" width = "14" height = "14" fill = "none" stroke = "currentColor" stroke-width = "2.2" stroke-linecap = "round" stroke-linejoin = "round" aria-hidden = "true">
+                        <path d = "M 3 12 a 9 9 0 1 0 3 -6 .7 L 3 8"/>
+                        <path d = "M 3 3 v 5 h 5"/>
+                    </svg>
+                </button>
+            </div>
             <label class="setting_multiplier" id = "extension_multiplier">1</label>
 
             <span class="setting-label">ADHD Background Opacity</span>
-            <input  class="setting_slider" id="adhd_opacity_slider" type="range" min="0" max="1" step=".1" value=".5">
+            <div class = "slider-row">
+                <input  class="setting_slider" id="adhd_opacity_slider" type="range" min="0" max="1" step=".1" value=".5" data-default = ".5">
+                <button class = "reset-button" type = "button" data-target = "adhd_opacity_slider" data-label = "adhd_opacity_multiplier" data-storage = "adhdOpacity" aria-label = "Reset ADHD Background Opacity" title = "Reset to Default">
+                    <svg viewBox = "0 0 24 24" width = "14" height = "14" fill = "none" stroke = "currentColor" stroke-width = "2.2" stroke-linecap ="round" stroke-linejoin = "round" aria-hidden = "true">
+                        <path d = "M 3 12 a 9 9 0 1 0 3 -6 .7 L 3 8"/>
+                        <path d = "M 3 3 v 5 h 5"/>
+                    </svg> 
+                </button>
+            </div>
             <label class="setting_multiplier"  id ="adhd_opacity_multiplier">0.5</label>
 
             <span class="setting-label">ADHD Gap Length</span>
-            <input class="setting_slider" id="adhd_gap_slider" type="range" min="80" max="600" step="5" value="90">
+            <div class = "slider-row">
+                <input class="setting_slider" id="adhd_gap_slider" type="range" min="80" max="600" step="5" value="90" data-defalt = "90">
+                <button class = "reset-button" type = "button" data-target = "adhd_gap_slider" data-label = "adhd_gap_multiplier" data-storage = "adhdGap" aria-label = "Reset ADHD Gap Length" title = "Reset to default">
+                    <svg viewBox = "0 0 24 24" width = "14" height = "14" fill = "none" stroke = "currentColor" stroke-width = "2.2" stroke-liencap = "round" stroke-linejoin = "round" aria-hidden = "true">
+                        <path d = "M 3 12 a 9 9 0 1 0 3 -6 .7 L 3 8"/>
+                        <path d = "M 3 3 v 5 h 5"/>
+                    </svg>
+                </button>
+            </div>
             <label class="setting_multiplier" id="adhd_gap_multiplier">90</label>
         </div>
 
@@ -107,6 +131,8 @@
             <span class = "status-dot" aria-hidden = "true"></span>
         </button>
 
+        <p class = "middle-label">test</p>
+
         <!-- SIMPLOIFY -->
         <button id = "simplify_but" type = "button">
             <span class = "button-icon" aria-hidden = "true">
@@ -133,10 +159,17 @@
         
     </div>
 
+    <!-- Low Vision Text Multiplier (normally hidden unless clicked on) -->
     <span id="vision_label" class="vision_label">Low Vision Text Multiplier</span>
-
-    <input id="vision_slider" type = "range" min=".9" max="2" step=".05" value="1">
-
+    <div class = "slider-row" id = "vision_slider_row" style = "display: none;">
+        <input id="vision_slider" type = "range" min=".9" max="2" step=".05" value="1" data-default = "1">
+        <button class = "reset-button" type = "button" data-target = "vision_slider" data-label = "vision_multiplier" data-storage = "lowVisionMultiplier" aria-label = "Reset Low Vision Text Multiplier" title = "Reset to default">
+            <svg viewBox = "0 0 24 24" width = "14" height = "14" fill = "none" stroke = "currentColor" stroke-width = "2.2" stroke-linecap = "round" stroke-linejoin = "round" aria-hidden = "true">
+                <path d = "M 3 12 a 9 9 0 1 0 3 -6 .7 L 3 8"/>
+                <path d = "M3 3 v 5 h 5"/>
+            </svg>
+        </button>
+    </div>
     <label id="vision_multiplier">1</label>
 
     <!-- ACTIVATE BUTTON -->

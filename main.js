@@ -7,9 +7,12 @@ let activateButton = document.getElementById("activate");
 let modernButton = document.getElementById("modern");
 let classicButton = document.getElementById("classic");
 let visionSlider = document.getElementById("vision_slider");
-let visionMulitplierLabel = document.getElementById("vision_multiplier");
+let visionMultiplierLabel = document.getElementById("vision_multiplier");
 let visionLabel = document.getElementById("vision_label");
 let modeInfoLabel = document.querySelector(".mode-info");
+let visionSliderRow = document.getElementById("vision_slider_row");
+
+
 //Easy scaling for features and implementing toggles
 let features = [dyslexiaButton, adhdButton, lowVisionButton, simplifyButton, ttsButton];
 let dysCount = 0;
@@ -63,12 +66,14 @@ function setColor(element, count, save) {
   //Show the multiplier for only the lowvision when it is activated permanently or temporarily and hide otherwise
   if (element === lowVisionButton && count % 3 >= 1) {
     visionLabel.style.display = "block";
+    if (visionSliderRow) visionSliderRow.style.display = "flex";
     visionSlider.style.display = "block";
-    visionMulitplierLabel.style.display = "block";
+    visionMultiplierLabel.style.display = "block";
   } else if (element === lowVisionButton) {
     visionLabel.style.display = "none";
+    if (visionSliderRow) visionSliderRow.style.display = "none";
     visionSlider.style.display = "none";
-    visionMulitplierLabel.style.display = "none";
+    visionMultiplierLabel.style.display = "none";
   }
 }
 
@@ -381,8 +386,10 @@ closeDrawerButton.addEventListener("click", () => setDrawerOpen(false));
 backdrop.addEventListener("click", () => setDrawerOpen(false));
 
 //Get the value for the vision multiplier visionSlider
-visionSlider.addEventListener('change', async () => {
-  visionMulitplierLabel.textContent = visionSlider.value;
+visionSlider.addEventListener('input', async () => {
+  const val = Number(visionSlider.value);
+  visionMultiplierLabel.textContent = val;
+  chrome.storage.local.set({ lowVisionMultiplier: val });
 })
 
 // extension multiplier: extension_multiplier
@@ -422,26 +429,47 @@ let adhdOpacitySlider = document.getElementById("adhd_opacity_slider");
 let adhdOpacityLabel = document.getElementById("adhd_opacity_multiplier");
 let adhdGapSlider = document.getElementById("adhd_gap_slider");
 let adhdGapLabel = document.getElementById("adhd_gap_multiplier");
-adhdGapSlider.addEventListener("change", () => {
+adhdGapSlider.addEventListener("input", () => {
   const height = Number(adhdGapSlider.value);
   adhdGapLabel.textContent = height;
   chrome.storage.local.set({ adhdGap: height });
 });
-adhdOpacitySlider.addEventListener("change", () => {
+adhdOpacitySlider.addEventListener("input", () => {
   const opacity = Number(adhdOpacitySlider.value);
   adhdOpacityLabel.textContent = opacity;
   chrome.storage.local.set({ adhdOpacity: opacity });
 });
 // save and apply slider value when changed
-extensionSlider.addEventListener("change", () => {
+extensionSlider.addEventListener("input", () => {
   const mult = Number(extensionSlider.value);
   extensionMultiplierLabel.textContent = mult;
   extensionMultiplier(mult);
   chrome.storage.local.set({extensionMultiplier: mult});
 })
 
+// reset buttons next to slidrs
+document.querySelectorAll(".reset-button").forEach((but) => {
+  but.addEventListener("click", () => {
+    const slider = document.getElementById(but.dataset.target);
+    const label = document.getElementById(but.dataset.label);
+    const storageKey = but.dataset.storage;
+    if (!slider) return;
+
+    const defaultVal = Number(slider.dataset.default ?? slider.defaultValue);
+    slider.value = defaultVal;
+    if(label) label.textContent = defaultVal;
+
+    if (slider.id === "extension_slider") {
+      extensionMultiplier(defaultVal);
+    }
+    if (storageKey) {
+      chrome.storage.local.set({ [storageKey]: defaultVal });
+    }
+  });
+});
+
 // restore the saved slider value when the popup opens
-chrome.storage.local.get(["extensionMultiplier", "adhdOpacity", "adhdGap"], (data) => {
+chrome.storage.local.get(["extensionMultiplier", "adhdOpacity", "adhdGap", "lowVisionMultiplier"], (data) => {
   if (data.extensionMultiplier !== undefined) {
     const mult = Number(data.extensionMultiplier);
     extensionSlider.value = mult;
@@ -460,5 +488,11 @@ chrome.storage.local.get(["extensionMultiplier", "adhdOpacity", "adhdGap"], (dat
     const height = Number(data.adhdGap);
     adhdGapSlider.value = height;
     adhdGapLabel.textContent = height;
+  }
+
+  if (data.lowVisionMultiplier !== undefined) {
+    const x = Number(data.lowVisionMultiplier);
+    visionSlider.value = x;
+    visionMultiplierLabel.textContent = x;
   }
 })

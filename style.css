@@ -256,7 +256,7 @@ body.classic #classic {
 /* slider settings */
 /*BLACK AND ORANGE COMBO IS BEST FOR VISIBILITY AND SOME COLOR BLIND*/
 /*The actual slider part*/
-.setting_slider{
+.setting_slider, #vision_slider{
     background-color:#0072B2;
     /*strip native rendering*/
     appearance: none;
@@ -267,7 +267,7 @@ body.classic #classic {
     border-radius: 30px;
 }
 
-.setting_slider::-webkit-slider-thumb{
+.setting_slider::-webkit-slider-thumb, #vision_slider::-webkit-slider-thumb{
     appearance: none;
     -webkit-appearance: none;
     width: 18px;
@@ -275,6 +275,43 @@ body.classic #classic {
     border-radius: 25px;
     background-color:  #E69F00;
     cursor: pointer;
+}
+
+.slider-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.slider-row .setting_slider, .slider-row #vision_slider {
+    flex: 1 1 auto;
+    width: auto;
+    margin: 0;
+}
+
+.reset-button {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 7px;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.reset-button:hover{
+    background-color: rgba(255,255,255,.25);
+}
+
+.reset-button:active{
+    transform: scale(0.92) rotate (-35deg);
 }
 
 .setting_multiplier, #vision_multiplier {
@@ -303,13 +340,8 @@ body.classic #classic {
 }
 
 #vision_slider{
-    justify-self: center;
-    width: 95%;
-    margin-bottom:5px;
-    opacity:0.7;
-    background: #d3d3d3;
-    border-radius: 5px;
-    display:none;
+    padding: 10px;
+    height: 5px;
 }
 
 #vision_multiplier {
