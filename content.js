@@ -500,5 +500,11 @@ function simplifyOff(){
     });
     originalTexts.clear();
 }
+
+chrome.runtime.onMessage.addListener((request, sender, sendResponse) =>{
+  if(request.type === "simplify_text_menu") {
+    createSimpleText();
+  }
+})
 function ttsOn(){} // placeholder
 function ttsOff(){} // placeholder

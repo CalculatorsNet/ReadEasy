@@ -101,5 +101,24 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 //more stuff later
 //test code for service worker
 //simplifyText(sentenceTest); SUCCESS!!!!
-
 //majority of background.js should be done. (unless we add a crazy feature or something)
+
+
+//creating right click menu for simplify (extra)
+
+chrome.runtime.onInstalled.addListener((request) => {
+    chrome.contextMenus.create({
+        id: "simplify-selection", 
+        title: "Simplify Text with ReadEasy", 
+        contexts: ["selection"] 
+    });
+});
+
+
+chrome.contextMenus.onClicked.addListener((info, tab) => {
+    if(info.menuItemId === "simplify-selection" && tab?.id) {
+        const tabId = tab?.id;
+        const message = {type: "simplify_text_menu"};
+        chrome.tabs.sendMessage(tabId, message); 
+    } 
+});
