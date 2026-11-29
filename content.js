@@ -517,7 +517,7 @@ function ttsOn(){
       //clear out old speech gunk
       window.speechSynthesis.cancel();
 
-      reader = new SpeechSynthesisUtterance(highlightedString);
+      const reader = new SpeechSynthesisUtterance(highlightedString);
       reader.rate = 1;
       window.speechSynthesis.speak(reader);
 
@@ -535,12 +535,25 @@ function ttsOn(){
     }
 
     let nodeAndStr = textSaver(collector(type));
-    let fullStr = nodeAndStr.totalString;
+    let fullNode = nodeAndStr.nodeArr;
+    let fullStrArr = [];
 
     //around here, create logic to filter out navigation elements, like nav, aside, header, and footer. check edge cases
-    //commit for now im tired and I want to watch anime - Abhi
+    for(let i = 0; i < fullNode.length; i++) {
+      const nodeParr = fullNode[i].parentElement;
+      if(nodeParr != null && nodeParr.closest("nav, aside, header, footer")) {
+        continue;
+      }
+      
+      let val = fullNode[i].nodeValue;
 
-    let fullStrArr = fullStr.split("$%&");
+      //absolutley make certain this is true otherwise everything goes to ----
+      if(typeof val === "string") {
+        fullStrArr.push(val);
+      }
+    }
+    
+    
     let chunkArr = [];
     let counter = 0;
     let i = 0;
@@ -559,13 +572,17 @@ function ttsOn(){
       counter = 0;
       
     }
-    console.log(chunkArr.length);
+    console.log("chunk arr length: ", chunkArr.length);
     console.log(chunkArr[0]);
+    console.log(chunkArr[1]);
     window.speechSynthesis.cancel();
-    for(let i = 0; i < chunkArr.length; i++) {
-      reader = new SpeechSynthesisUtterance(chunkArr[i]);
+    console.log("canclled speech to make room for new stuff")
+    for(let i = 0; i < 2; i++) {
+      console.log("starting reader!")
+      const reader = new SpeechSynthesisUtterance(chunkArr[i]);
       reader.rate = 1;
       window.speechSynthesis.speak(reader);
+      console.log("speaking should have started")
     }
 
   }
