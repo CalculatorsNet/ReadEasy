@@ -6,6 +6,8 @@ let adhd = false;
 let low = false;
 let simp = false;
 let tts = false;
+let ttsActive = false;
+let ttsRate = 1;
 
 // get page
 function getStuff(){
@@ -511,6 +513,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) =>{
 function ttsOn(){
   let type;
   if(window.getSelection().toString().trim().length > 0) {
+      ttsActive = true;
       console.log("text highlighted!");
       const highlightedString = window.getSelection().toString().trim();
 
@@ -522,6 +525,7 @@ function ttsOn(){
       window.speechSynthesis.speak(reader);
 
   } else {
+    ttsActive = true;
     console.log("text NOT highlighted! Resorting to manual TTS.")
     if(document.querySelector("article")) {
       type = document.querySelector("article");
@@ -576,18 +580,29 @@ function ttsOn(){
     console.log(chunkArr[0]);
     console.log(chunkArr[1]);
     window.speechSynthesis.cancel();
-    console.log("canclled speech to make room for new stuff")
-    for(let i = 0; i < 2; i++) {
-      console.log("starting reader!")
-      const reader = new SpeechSynthesisUtterance(chunkArr[i]);
-      reader.rate = 1;
-      window.speechSynthesis.speak(reader);
-      console.log("speaking should have started")
-    }
+    console.log("canclled speech to make room for new stuff");
+
+    //so important to set a timeout, otherwise callstack would be overwhelemed
+    setTimeout(() => playChunkAt(0, chunkArr), 20);
 
   }
 } 
 
 function ttsOff(){
+  ttsActive = false;
   window.speechSynthesis.cancel();
 } 
+
+//wow recursion ftw 
+//uses a recurive loop to speak all chunks, only after one chunk ends.
+function playChunkAt(index, chunks) {
+  if(!ttsActive || index >= chunks.length) {
+    return;
+  } else {
+    const reader = new SpeechSynthesisUtterance(chunks[index]);
+    reader.rate = ttsRate;
+    reader.onend = () => playChunkAt(index + 1, chunks);
+    reader.onerror = () => playChunkAt(index +1, chunks)
+    window.speechSynthesis.speak(reader);
+  }
+}
