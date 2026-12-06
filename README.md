@@ -13,7 +13,7 @@ ReadEasy is designed to be an all-in-one suite to help many with vision or atten
   * Darkens background leaving only a slim gap to read and look at webpages one section at a time
   * Opacity of the background and the height of the gap can be changed in settings
 * Low Vision
-  * Scrapes all text from webpages and applies multiplies by a scale factor to increase the textx size
+  * Scrapes all text from webpages and applies multiplies by a scale factor to increase the text size
   * The scale factor can be changed in settings
 * Simplify
   * Extracts the contents of a webpage using tree walker and sends the contents to Gemini, which simplifies the contents so that they are easy to read and understand
@@ -35,7 +35,8 @@ Settings:
 
 ## Getting Started
 ### Dependencies
-None!
+
+A browser with Manifest V3 support. Examples include Firefox, Chrome, Chromium, etc.
 
 ### Installing (depends on browser)
 1. Download this Repository (click Code -> Downlaod ZIP -> Extract the files)
