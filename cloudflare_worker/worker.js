@@ -2,6 +2,13 @@
 //hides api key as this code runs on cloudflare servers
 //GEMINI_API_KEY is defined in cloudflare's encrypted database, assume it stores a value
 //let GEMINI_API_KEY = "testing"; //delete afterward, keeping for consistency
+
+/*
+IF YOU WOULD LIKE TO PROXY YOUR OWN API KEY, USE YOUR OWN SEPERATE CLOUDFLARE WORKER
+use this code and use your own api key stored as a secret in clouflare. 
+copy and paste this code there afterward.
+REPLACE THE URL IN BACKGROUND.JS WITH YOUR OWN WORKER URL.
+*/
 const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-lite:generateContent";
 const corsObj = {
     "Access-Control-Allow-Methods": "POST, OPTIONS",
