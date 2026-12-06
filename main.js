@@ -12,6 +12,12 @@ let visionLabel = document.getElementById("vision_label");
 let modeInfoLabel = document.querySelector(".mode-info");
 let visionSliderRow = document.getElementById("vision_slider_row");
 
+let ttsButtons = document.getElementById("tts_buttons");
+
+let ttsPause = document.getElementById("tts_pause");
+let ttsResume = document.getElementById("tts_resume");
+let ttsCancel = document.getElementById("tts_cancel");
+
 
 //Easy scaling for features and implementing toggles
 let features = [dyslexiaButton, adhdButton, lowVisionButton, simplifyButton, ttsButton];
@@ -26,7 +32,7 @@ async function getSiteHost() {
   try { return new URL(tab.url).hostname; } catch (e) { return null; }
 }
 
-// UPDATED BY SUYASH: modifying base colors to be more strongly contrasting (all are of the same shade)
+// UPDATED BY svaki: modifying base colors to be more strongly contrasting (all are of the same shade)
 let baseColor = "#000037";//black
 let singColor = "#00008a"; // medium/dark blue
 let doubColor = "#0000ff"; // darkest blue
@@ -74,6 +80,18 @@ function setColor(element, count, save) {
     if (visionSliderRow) visionSliderRow.style.display = "none";
     visionSlider.style.display = "none";
     visionMultiplierLabel.style.display = "none";
+  }
+
+  if( element === ttsButton && count % 3 >= 1) {
+    ttsButtons.style.display = "block";
+    ttsPause.style.display = "block";
+    ttsResume.style.display = "block";
+    ttsCancel.style.display = "block"; 
+  } else if (element === ttsButton) {
+    ttsButtons.style.display = "none";
+    ttsPause.style.display = "none";
+    ttsResume.style.display = "none";
+    ttsCancel.style.display = "none";
   }
 }
 
@@ -140,6 +158,7 @@ chrome.storage.local.get(["dysCount", "adhdCount", "lowCount", "simplifyCount", 
   simplifyCount = start(data.simplifyCount, "simplify");
   ttsCount = start(data.ttsCount, "tts");
 
+
   refreshFeatureVisuals();
 })
 
@@ -163,7 +182,7 @@ function toggle(element) {
     }else if (item === "tts_but") {
       ttsCount++;
       count = ttsCount;
-    }
+    } 
     chrome.storage.local.set({
       dysCount,
       adhdCount,
@@ -174,6 +193,8 @@ function toggle(element) {
     setColor(element, count, false);
   });
 }
+
+
 
 //adds the toggle functionality to all of the feature buattons
 for (let i = 0; i < features.length; i++){
@@ -233,7 +254,7 @@ activateButton.addEventListener('click', async () => {
   //Store the slider multiplier so that when the activate button is pressed it is stored.
   await chrome.storage.local.set({ lowVisionMultiplier: Number(visionSlider.value) });
   chrome.runtime.sendMessage({
-    message: "tts"
+    message: "tts" 
   });
 });
 */
@@ -265,6 +286,26 @@ activateButton.addEventListener('click', async () => {
     siteFeatures: siteFeatures,
     lowVisionMultiplier: Number(visionSlider.value)
   })
+});
+
+async function ttsButtonHandling(message) {
+  const [tab] = await chrome.tabs.query({
+    active: true,
+    currentWindow: true
+  })
+  chrome.tabs.sendMessage(tab.id, {type: message});
+}
+
+ttsPause.addEventListener('click', async () => {
+  ttsButtonHandling("pause");
+});
+
+ttsResume.addEventListener('click', async () => {
+ ttsButtonHandling("resume");
+});
+
+ttsCancel.addEventListener('click', async () => {
+  ttsButtonHandling("cancel");
 });
 
 /*

@@ -64,7 +64,7 @@
 
             <span class="setting-label">ADHD Gap Length</span>
             <div class = "slider-row">
-                <input class="setting_slider" id="adhd_gap_slider" type="range" min="80" max="600" step="5" value="90" data-defalt = "90">
+                <input class="setting_slider" id="adhd_gap_slider" type="range" min="80" max="600" step="5" value="90" data-default = "90">
                 <button class = "reset-button" type = "button" data-target = "adhd_gap_slider" data-label = "adhd_gap_multiplier" data-storage = "adhdGap" aria-label = "Reset ADHD Gap Length" title = "Reset to default">
                     <svg viewBox = "0 0 24 24" width = "14" height = "14" fill = "none" stroke = "currentColor" stroke-width = "2.2" stroke-liencap = "round" stroke-linejoin = "round" aria-hidden = "true">
                         <path d = "M 3 12 a 9 9 0 1 0 3 -6 .7 L 3 8"/>
@@ -173,6 +173,12 @@
         </button>
     </div>
     <label id="vision_multiplier">1</label>
+    <!-- add hidden buttons for tts-->
+    <div id = "tts_buttons">
+        <button id = "tts_pause" type = "button">Pause</button>
+        <button id = "tts_resume" type = "button">Resume</button>
+        <button id = "tts_cancel" type = "button">Cancel</button>
+    </div> 
 
     <!-- ACTIVATE BUTTON -->
     <button id="activate" type = "button">

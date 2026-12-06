@@ -24,11 +24,11 @@ Colors good for disabilty:
 /* shared popup */
 body.classic, body.modern {
     position: relative;
-    overflow: hidden;
+    overflow: auto;
     width: 425px;
     height: 550px;
     margin: 0;
-    padding: 15px;
+    padding: 15px; 
     display: flex;
     flex-direction: column;
 }
@@ -581,3 +581,9 @@ body.modern .modern_only {
 body.modern .classic_only {
     display: none;
 }
+
+#tts_buttons {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+} 

@@ -59,7 +59,7 @@ function dysOn(){
 
     // identify if website is mostly dark or mostly light
   const isDarkBoolean = isDark(getEffectiveBgColor());
-  //SUYASH logic but honestly it strains my eyes and I don't even have dyslexia
+  //svaki's logic but honestly it strains my eyes and I don't even have dyslexia
   // const bgColor = isDarkBoolean ? "#faf9f6" : "#181a1f";
   //   const textColor = isDarkBoolean ?  "#111111": "#e6e8ec";
   //   const tintColor = isDarkBoolean ? "rgba(15, 23, 42, .15)" : "rgba(250, 249, 246, .15)";
@@ -310,8 +310,8 @@ chrome.storage.onChanged.addListener((changes, area) => {
 
 //simplify text feature
 
-//using treewalker to figure this out (Abhi as of now)
-// -- i'm changing this - aarav
+//using treewalker to figure this out (blnpop1 as of now)
+// -- i'm changing this - AaravR10
 // let walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 //let node = walker.firstChild();
 
@@ -438,7 +438,7 @@ function simplifyChunk(allNodes, start){
 
 
 //write function to use text and put back as nodes. commit for now im tired its late
-// relax pal, i gotchu - aarav
+// relax pal, i gotchu - AaravR10
 
 //WRITE EDGE CASES IN HERE (if gemini messes up delimiters, if gemini didn't provide response)
 // uses text from gemini & puts it back into notes
@@ -542,7 +542,7 @@ function ttsOn(){
     let fullNode = nodeAndStr.nodeArr;
     let fullStrArr = [];
 
-    //around here, create logic to filter out navigation elements, like nav, aside, header, and footer. check edge cases
+    //around here, create logic to filter out navigation elements, like nav, aside, header, and footer. check edge cases [DONE]
     for(let i = 0; i < fullNode.length; i++) {
       const nodeParr = fullNode[i].parentElement;
       if(nodeParr != null && nodeParr.closest("nav, aside, header, footer")) {
@@ -593,6 +593,22 @@ function ttsOff(){
   window.speechSynthesis.cancel();
 } 
 
+
+chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+  if(request.type === "cancel") {
+    ttsOff();
+  } else if (request.type === "pause") {
+    window.speechSynthesis.pause();
+  } else if (request.type === "resume") {
+    window.speechSynthesis.resume();
+  }
+})
+
+chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+  if(request.type === "read_aloud_selection") {
+    ttsOn();
+  }
+})
 //wow recursion ftw 
 //uses a recurive loop to speak all chunks, only after one chunk ends.
 function playChunkAt(index, chunks) {

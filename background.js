@@ -4,6 +4,7 @@
 //(this is what the listeners are looking for)
 //chrome message for simplify text: "simplify_text"
 //chrome message for activate button: "activate"
+//chrome message for text to speech: "read_aloud_selection"
 //utilizing gemini 3.5-flash-lite to process simplify text
 //if we want accurate answers accross the most complex web pages, use gemini 3.8 flash 
 // (only 20 requests per day as compared to 500 with 3.5 flash lite)
@@ -17,7 +18,10 @@ chrome.storage.local.get([
     "adhdCount",
     "lowCount",
     "simplifyCount",
-    "ttsCount"
+    "ttsCount",
+    "cancelVal",
+    "pauseVal",
+    "resumeVal",
 ],
 (count) => {
     console.log(count);
@@ -36,25 +40,13 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
                 console.log("tabs[0] unavailable: ", error);
             }
         })
-
-      //Gets request from main.js when the user clicks activate and tries getting text highlighted from content.js to make it speak
-      if (request.message === "tts") {
-        //Does not exist yet because there is no message called text sent
-        text = request.text;
-        chrome.tts.speak(text, {
-          rate: 1.0,
-          pitch: 1.0,
-          volume: 1.0,
-          lang: "en-US"
-        });
-        chrome.tts.stop();
-      }
+      
         chrome.storage.local.set({
             "dysCount": request.dysCount,
             "adhdCount": request.adhdCount,
             "lowCount": request.lowCount,
             "simplifyCount": request.simplifyCount,
-            "ttsCount": request.ttsCount
+            "ttsCount": request.ttsCount,
         })
     }
 });
@@ -105,7 +97,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
 
 //creating right click menu for simplify (extra)
-
+//creating right click menu for tts (extra)
 chrome.runtime.onInstalled.addListener((request) => {
     //clean up stuff to ensure fresh installs don't crash
     chrome.contextMenus.removeAll(); 
@@ -113,6 +105,11 @@ chrome.runtime.onInstalled.addListener((request) => {
         id: "simplify-selection", 
         title: "Simplify Text with ReadEasy", 
         contexts: ["selection"] 
+    });
+    chrome.contextMenus.create({
+        id: "tts-selection",
+        title: "Read Aloud with ReadEasy",
+        contexts: ["selection"]
     });
 });
 
@@ -125,5 +122,12 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
     } 
 });
 
-//TEXT TO SPEECH, LOCAL PROCESSING
-//using onboard ai
+//TEXT TO SPEECH, right click menu other stuff
+
+chrome.contextMenus.onClicked.addListener((info, tab) => {
+    if(info.menuItemId === "tts-selection" && tab?.id) {
+        const tabId = tab?.id;
+        const message = {type: "read_aloud_selection"}
+        chrome.tabs.sendMessage(tabId, message);
+    }
+})
