@@ -152,14 +152,11 @@ chrome.storage.local.get(["dysCount", "adhdCount", "lowCount", "simplifyCount", 
   const start = (saved, name) =>
     normalizeSavedCount(saved) === 2 ? 2 : (site.includes(name) ? 1 : 0);
 
-  const specialStart = (name) =>
-    (site.includes(name) ? 1 : 0);
-
   dysCount = start(data.dysCount, "dyslexia");
   adhdCount = start(data.adhdCount, "adhd");
   lowCount = start(data.lowCount, "lowVision");
   //will either be yellow or grey, since they are different special features
-  simplifyCount = specialStart("simplify");
+  simplifyCount = 0;
   ttsCount = 0; 
 
 
@@ -294,6 +291,10 @@ activateButton.addEventListener('click', async () => {
   if(ttsCount === 1) {
     const [tab] = await chrome.tabs.query({active: true, currentWindow: true});
     chrome.tabs.sendMessage(tab.id, {type: "tts_start"});
+  }
+  if(simplifyCount === 1) {
+    const [tab] = await chrome.tabs.query({active: true, currentWindow: true});
+    chrome.tabs.sendMessage(tab.id, {type: "simplify_text_menu"});
   }
 });
 

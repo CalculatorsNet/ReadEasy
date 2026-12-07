@@ -289,7 +289,7 @@ function syncChanges() {
     });
 
     permanent.forEach((feature) => {
-      if(feature != "tts") {
+      if(feature != "tts" || feature != "simplify") {
         applyFeature(feature);
       }
     });
