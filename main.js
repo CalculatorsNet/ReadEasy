@@ -297,6 +297,14 @@ activateButton.addEventListener('click', async () => {
   }
 });
 
+chrome.runtime.onMessage.addListener((request, _sender, _sendResponse) => {
+  if(request.type === "simplify_done") {
+    simplifyCount = 0;
+    chrome.storage.local.set({ simplifyCount });
+    setColor(simplifyButton, 0, false);
+  }
+})
+
 async function ttsButtonHandling(message) {
   const [tab] = await chrome.tabs.query({
     active: true,

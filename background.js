@@ -28,7 +28,7 @@ chrome.storage.local.get([
 });
 
 //activate request contact
-chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((request, _sender, _sendResponse) => {
     if(request.type === "activate") {
         console.log("activate clicked", request);
         //tabs object handling
@@ -76,7 +76,7 @@ async function simplifyText(text) {
 
 //function to grab website text from content.js, process and send back to content.js to display on website
 //request type should be "simplify_text"
-chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((request, _sender, sendResponse) => {
     if(request.type === "simplify_text"){
         simplifyText(request.text).then((simplifiedText) => {
             sendResponse({simplifiedText: simplifiedText});

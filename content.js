@@ -372,7 +372,7 @@ function textSaver(nodeArr = collector()) {
 //added logic for highlighted window instead.
 function createSimpleText() {
     // preventing simplifying page twice or calling gemini a ton of times
-    if (simplifyDone || simplifyRunning) return;
+    if (simplifyRunning) return;
     simplifyRunning = true;
     const selection = window.getSelection();
 
@@ -407,7 +407,18 @@ function createSimpleText() {
     }    
    
     const allNodes = collector(root, range);
-    simplifyChunk(allNodes, 0);
+    let optimNodes = [];
+    for(let i = 0; i < allNodes.length; i++) {
+      if(!originalTexts.has(allNodes[i])) {
+        optimNodes.push(allNodes[i]);
+      }
+    }
+    if(optimNodes.length === 0) {
+      simplifyRunning = false;
+      return;
+    }
+    simplifyChunk(optimNodes, 0);
+    chrome.runtime.sendMessage({type: "simplify_done"});
 }
 
 //one chunk -> background js, waits for return, then next chunk
@@ -507,7 +518,7 @@ function simplifyOff(){
     originalTexts.clear();
 }
 
-chrome.runtime.onMessage.addListener((request, sender, sendResponse) =>{
+chrome.runtime.onMessage.addListener((request, _sender, _sendResponse) =>{
   if(request.type === "simplify_text_menu") {
     createSimpleText();
   }
@@ -598,7 +609,7 @@ function ttsOff(){
 } 
 
 
-chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((request, _sender, _sendResponse) => {
   if(request.type === "cancel") {
     ttsOff();
   } else if (request.type === "pause") {
@@ -608,13 +619,13 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   }
 })
 
-chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((request, _sender, _sendResponse) => {
   if(request.type === "read_aloud_selection") {
     ttsOn();
   }
 })
 
-chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((request, _sender, _sendResponse) => {
   if(request.type === "tts_start") {
     ttsOn();
   }
