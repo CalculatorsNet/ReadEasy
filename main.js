@@ -152,11 +152,15 @@ chrome.storage.local.get(["dysCount", "adhdCount", "lowCount", "simplifyCount", 
   const start = (saved, name) =>
     normalizeSavedCount(saved) === 2 ? 2 : (site.includes(name) ? 1 : 0);
 
+  const specialStart = (name) =>
+    (site.includes(name) ? 1 : 0);
+
   dysCount = start(data.dysCount, "dyslexia");
   adhdCount = start(data.adhdCount, "adhd");
   lowCount = start(data.lowCount, "lowVision");
-  simplifyCount = start(data.simplifyCount, "simplify");
-  ttsCount = start(data.ttsCount, "tts");
+  //will either be yellow or grey, since they are different special features
+  simplifyCount = specialStart("simplify");
+  ttsCount = 0; 
 
 
   refreshFeatureVisuals();
@@ -177,10 +181,10 @@ function toggle(element) {
       lowCount++;
       count = lowCount;
     }else if (item === "simplify_but") {
-      simplifyCount++;
+      simplifyCount = (simplifyCount + 1) % 2;
       count = simplifyCount;
     }else if (item === "tts_but") {
-      ttsCount++;
+      ttsCount = (ttsCount + 1) % 2;
       count = ttsCount;
     } 
     chrome.storage.local.set({
@@ -286,6 +290,11 @@ activateButton.addEventListener('click', async () => {
     siteFeatures: siteFeatures,
     lowVisionMultiplier: Number(visionSlider.value)
   })
+
+  if(ttsCount === 1) {
+    const [tab] = await chrome.tabs.query({active: true, currentWindow: true});
+    chrome.tabs.sendMessage(tab.id, {type: "tts_start"});
+  }
 });
 
 async function ttsButtonHandling(message) {
@@ -306,7 +315,10 @@ ttsResume.addEventListener('click', async () => {
 
 ttsCancel.addEventListener('click', async () => {
   ttsButtonHandling("cancel");
-});
+  ttsCount = 0;
+  chrome.storage.local.set({ ttsCount  });
+  setColor(ttsButton, 0, false);
+}); 
 
 /*
 async function activateTheFeatures(){

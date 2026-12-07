@@ -279,15 +279,19 @@ function syncChanges() {
         simplifyOff();
     }
     if (!allFeatures.includes("tts")){
-        ttsOff();
+        ttsOff(); 
     }
     //Need to check what they are and run the functions accordingly
     active.forEach((feature) => {
-      applyFeature(feature);
+      if(feature != "tts") {
+        applyFeature(feature);
+      }
     });
 
     permanent.forEach((feature) => {
-      applyFeature(feature);
+      if(feature != "tts") {
+        applyFeature(feature);
+      }
     });
   });
 }
@@ -521,7 +525,7 @@ function ttsOn(){
       window.speechSynthesis.cancel();
 
       const reader = new SpeechSynthesisUtterance(highlightedString);
-      reader.rate = 1;
+      reader.rate = ttsRate;
       window.speechSynthesis.speak(reader);
 
   } else {
@@ -606,6 +610,12 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if(request.type === "read_aloud_selection") {
+    ttsOn();
+  }
+})
+
+chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+  if(request.type === "tts_start") {
     ttsOn();
   }
 })

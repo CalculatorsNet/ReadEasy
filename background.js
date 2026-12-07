@@ -27,7 +27,7 @@ chrome.storage.local.get([
     console.log(count);
 });
 
-//work in progress activate request contact
+//activate request contact
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if(request.type === "activate") {
         console.log("activate clicked", request);
