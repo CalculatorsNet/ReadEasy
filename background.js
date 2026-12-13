@@ -100,17 +100,24 @@ chrome.runtime.onMessage.addListener((request, _sender, sendResponse) => {
 //creating right click menu for tts (extra)
 chrome.runtime.onInstalled.addListener((request) => {
     //clean up stuff to ensure fresh installs don't crash
-    chrome.contextMenus.removeAll(); 
-    chrome.contextMenus.create({
-        id: "simplify-selection", 
-        title: "Simplify Text with ReadEasy", 
-        contexts: ["selection"] 
-    });
-    chrome.contextMenus.create({
-        id: "tts-selection",
-        title: "Read Aloud with ReadEasy",
-        contexts: ["selection"]
-    });
+    chrome.contextMenus.removeAll(() => {
+        chrome.contextMenus.create({
+            id: "simplify-selection", 
+            title: "Simplify Text", 
+            contexts: ["selection"] 
+        });
+        chrome.contextMenus.create({
+            id: "tts-selection",
+            title: "Read Aloud",
+            contexts: ["selection"]
+        });
+        chrome.contextMenus.create({
+            id: "undo-simplified",
+            title: "Undo Simplified Text",
+            contexts: ["page"]
+        });
+    }); 
+    
 });
 
 //check edge cases 
@@ -128,6 +135,14 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
     if(info.menuItemId === "tts-selection" && tab?.id) {
         const tabId = tab?.id;
         const message = {type: "read_aloud_selection"}
+        chrome.tabs.sendMessage(tabId, message);
+    }
+})
+
+chrome.contextMenus.onClicked.addListener((info, tab) => {
+    if(info.menuItemId === "undo-simplified" && tab.id != null) {
+        const tabId = tab?.id;
+        const message = {type: "undo_text"};
         chrome.tabs.sendMessage(tabId, message);
     }
 })

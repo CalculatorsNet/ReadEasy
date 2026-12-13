@@ -23,7 +23,7 @@ const corsObj = {
 //check for edge cases later
 //utilize response to send accurate error info
 async function worker(request, env) {
-    if(request.method === "OPTIONS") {
+    if(request.method === "OPTIONS") { 
         const fail = {
             status: 204,
             headers:corsObj

@@ -160,7 +160,8 @@ chrome.storage.local.get(["dysCount", "adhdCount", "lowCount", "simplifyCount", 
   ttsCount = 0; 
 
 
-  refreshFeatureVisuals();
+  refreshFeatureVisuals(); 
+  updateSimplifyButtton(); 
 })
 
 //Handles the color scheming for toggles when single and double tapped given button
@@ -289,7 +290,7 @@ activateButton.addEventListener('click', async () => {
   })
 
   if(ttsCount === 1) {
-    const [tab] = await chrome.tabs.query({active: true, currentWindow: true});
+    const [tab] = await chrome.tabs.query({active: true, currentWindow: true}); 
     chrome.tabs.sendMessage(tab.id, {type: "tts_start"});
   }
   if(simplifyCount === 1) {
@@ -298,13 +299,29 @@ activateButton.addEventListener('click', async () => {
   }
 });
 
+
 chrome.runtime.onMessage.addListener((request, _sender, _sendResponse) => {
   if(request.type === "simplify_done") {
     simplifyCount = 0;
     chrome.storage.local.set({ simplifyCount });
-    setColor(simplifyButton, 0, false);
+    setColor(simplifyButton, 0, false); 
+    updateSimplifyButtton();
   }
 })
+
+async function updateSimplifyButtton() {
+  const [tab] = await chrome.tabs.query({ 
+    active: true, 
+    currentWindow: true
+  })
+  chrome.tabs.sendMessage(tab.id, {type: "simplify_active"}, (response) => {
+    simplifyButton.disabled = !response;
+    if(!response) {
+      setColor(simplifyButton, 0, false); 
+    }
+  });
+  
+}
 
 async function ttsButtonHandling(message) {
   const [tab] = await chrome.tabs.query({

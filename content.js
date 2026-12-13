@@ -258,6 +258,7 @@ function applyFeature(feature) {
 
 //function that basically syncs all changes when the new info is changed
 function syncChanges() {
+  
   //Receive the actual requests after being sent it in the popup
   chrome.storage.local.get(["siteFeatures", "permanentFeatures", "lowVisionMultiplier", "adhdOpacity", "ttsRate", "adhdGap"], (value) => {
     //Load the active and permanent features
@@ -275,21 +276,18 @@ function syncChanges() {
     // othwerise simplify would call gemini again every time anything in storage changes
     // which would probably lead to like a ton of api calls
     let allFeatures = active.concat(permanent);
-    if (!allFeatures.includes("simplify")){
-        simplifyOff();
-    }
     if (!allFeatures.includes("tts")){
         ttsOff(); 
     }
     //Need to check what they are and run the functions accordingly
     active.forEach((feature) => {
-      if(feature != "tts") {
+      if(feature != "tts" && feature != "simplify") {
         applyFeature(feature);
       }
     });
 
     permanent.forEach((feature) => {
-      if(feature != "tts" || feature != "simplify") {
+      if(feature != "tts" && feature != "simplify") {
         applyFeature(feature);
       }
     });
@@ -320,7 +318,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
 //let node = walker.firstChild();
 
 // saves original text of every node we change so simplify can be turned off
-let originalTexts = new Map();
+let originalTexts = new Map(); 
 let simplifyDone = false;
 let simplifyRunning = false; // when waiting on gemini
 // how many text nodes get sent because whole page too much
@@ -418,7 +416,6 @@ function createSimpleText() {
       return;
     }
     simplifyChunk(optimNodes, 0);
-    chrome.runtime.sendMessage({type: "simplify_done"});
 }
 
 //one chunk -> background js, waits for return, then next chunk
@@ -429,6 +426,7 @@ function simplifyChunk(allNodes, start){
     // no more chunks left
     if (start >= allNodes.length){
         simplifyRunning = false;
+        chrome.runtime.sendMessage({type: "simplify_done"});
         simplifyDone = true;
         console.log("simplify finished");
         return;
@@ -460,9 +458,15 @@ function simplifyChunk(allNodes, start){
 
 //adds a sweet animation
 function putTextBack(nodeArr, response){
-    const tagTrack = new Set();
+    const tagTrack = new Set(); 
+    if(!response || typeof response.simplifiedText !== "string") {
+      return;
+    }
     const pieces = response?.simplifiedText.split("$%&");
     for(let i = 0; i < nodeArr.length; i++){
+        if(i >= pieces.length || typeof pieces[i] !== "string") {
+          continue; 
+        }
         const node = nodeArr[i];
         const oldText = node.nodeValue;
         // save original text just in case
@@ -491,16 +495,19 @@ function putTextBack(nodeArr, response){
 
         
         if(pieces[i]) {
+          if(!parent) continue;
           if(tagTrack.has(parent)) {
             continue; 
           } else {
             tagTrack.add(parent);
           }
         }
-
-        parent.style.opacity = "0.25";
-        parent.style.transition = "opacity 0.3s ease";
-        window.requestAnimationFrame(() => {parent.style.opacity = "0.25"});
+        if(newText.trim().length > 0) {
+          parent.style.opacity = "0.25";
+          parent.style.transition = "opacity 0.3s ease";
+          window.requestAnimationFrame(() => {parent.style.opacity = "0.25"});
+        }
+        
 
         setTimeout(
           () => {window.requestAnimationFrame(() => {parent.style.opacity = "1"});}, 300
@@ -524,6 +531,19 @@ chrome.runtime.onMessage.addListener((request, _sender, _sendResponse) =>{
   }
 })
 
+chrome.runtime.onMessage.addListener((request, _sender, sendResponse) => {
+  if(request.type === "simplify_active") {
+    const active = window.getSelection().toString().trim().length > 0;
+    sendResponse(active);
+
+  }
+})
+
+chrome.runtime.onMessage.addListener((request, _sender, _sendResponse) => {
+  if(request.type === "undo_text") {
+    simplifyOff();
+  }
+})
 //tts - text to speech
 function ttsOn(){
   let type;
