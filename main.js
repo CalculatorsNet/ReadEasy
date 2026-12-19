@@ -14,8 +14,10 @@ let visionSliderRow = document.getElementById("vision_slider_row");
 
 let ttsButtons = document.getElementById("tts_buttons");
 
-let ttsPause = document.getElementById("tts_pause");
-let ttsResume = document.getElementById("tts_resume");
+let ttsToggle = document.getElementById("tts_toggle");
+//true means plays false means paused
+let toggleState = true;
+//let ttsResume = document.getElementById("tts_resume");
 let ttsCancel = document.getElementById("tts_cancel");
 
 
@@ -83,14 +85,14 @@ function setColor(element, count, save) {
   }
 
   if( element === ttsButton && count % 3 >= 1) {
-    ttsButtons.style.display = "block";
-    ttsPause.style.display = "block";
-    ttsResume.style.display = "block";
-    ttsCancel.style.display = "block"; 
+    ttsButtons.style.display = "flex";
+    ttsToggle.style.display = "";
+   // ttsResume.style.display = "block";
+    ttsCancel.style.display = ""; 
   } else if (element === ttsButton) {
     ttsButtons.style.display = "none";
-    ttsPause.style.display = "none";
-    ttsResume.style.display = "none";
+    ttsToggle.style.display = "none";
+   // ttsResume.style.display = "none";
     ttsCancel.style.display = "none";
   }
 }
@@ -328,22 +330,29 @@ async function ttsButtonHandling(message) {
     active: true,
     currentWindow: true
   })
+  if(!tab?.id) return;
   chrome.tabs.sendMessage(tab.id, {type: message});
 }
 
-ttsPause.addEventListener('click', async () => {
-  ttsButtonHandling("pause");
-});
-
-ttsResume.addEventListener('click', async () => {
- ttsButtonHandling("resume");
-});
+ttsToggle.addEventListener('click', async () => {
+  if(toggleState) {
+    ttsButtonHandling("pause");
+    ttsToggle.textContent = "▶ Play";
+    toggleState = !toggleState;
+  } else {
+    ttsButtonHandling("resume");
+    ttsToggle.textContent = "⏸ Pause";
+    toggleState = !toggleState;
+  }
+}); 
 
 ttsCancel.addEventListener('click', async () => {
   ttsButtonHandling("cancel");
   ttsCount = 0;
   chrome.storage.local.set({ ttsCount  });
   setColor(ttsButton, 0, false);
+  ttsToggle.textContent = "⏸ Pause";
+  toggleState = true;
 }); 
 
 /*

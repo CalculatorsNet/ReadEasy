@@ -584,6 +584,27 @@ body.modern .classic_only {
 
 #tts_buttons {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
+    align-items: center;
     gap: 8px;
+    width: 100%;
 } 
+body.modern #tts_cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px; 
+    flex: 1 1 0;
+    min-height: 36 px;
+    font-size: 14px;
+}
+body.modern #tts_toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 1 1 0;
+    min-height: 36 px;
+    font-size: 14px;
+
+}

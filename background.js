@@ -114,7 +114,7 @@ chrome.runtime.onInstalled.addListener((request) => {
         chrome.contextMenus.create({
             id: "undo-simplified",
             title: "Undo Simplified Text",
-            contexts: ["page"]
+            contexts: ["page"] 
         });
     }); 
     
@@ -138,6 +138,8 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
         chrome.tabs.sendMessage(tabId, message);
     }
 })
+
+//undo simplified message to content.js
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
     if(info.menuItemId === "undo-simplified" && tab.id != null) {
