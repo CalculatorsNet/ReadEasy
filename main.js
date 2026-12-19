@@ -293,11 +293,22 @@ activateButton.addEventListener('click', async () => {
 
   if(ttsCount === 1) {
     const [tab] = await chrome.tabs.query({active: true, currentWindow: true}); 
-    chrome.tabs.sendMessage(tab.id, {type: "tts_start"});
+    chrome.tabs.sendMessage(tab.id, {type: "tts_start"}, () => {
+      //needed this stupid callbacks the errors kept getting on my nerves
+      if(chrome.runtime.lastError) {
+        console.error("message failed to get sent: ", chrome.runtime.lastError.message);
+        return;
+      }
+    });
   }
   if(simplifyCount === 1) {
     const [tab] = await chrome.tabs.query({active: true, currentWindow: true});
-    chrome.tabs.sendMessage(tab.id, {type: "simplify_text_menu"});
+    chrome.tabs.sendMessage(tab.id, {type: "simplify_text_menu"}, () => {
+      if(chrome.runtime.lastError) {
+        console.error("message failed to get sent: ", chrome.runtime.lastError.message);
+        return;
+      }
+    });
   }
 });
 
@@ -317,6 +328,10 @@ async function updateSimplifyButtton() {
     currentWindow: true
   })
   chrome.tabs.sendMessage(tab.id, {type: "simplify_active"}, (response) => {
+    if(chrome.runtime.lastError) {
+        console.error("message failed to get sent: ", chrome.runtime.lastError.message);
+        return;
+    }
     simplifyButton.disabled = !response;
     if(!response) {
       setColor(simplifyButton, 0, false); 
@@ -325,13 +340,19 @@ async function updateSimplifyButtton() {
   
 }
 
+
 async function ttsButtonHandling(message) {
   const [tab] = await chrome.tabs.query({
     active: true,
     currentWindow: true
   })
   if(!tab?.id) return;
-  chrome.tabs.sendMessage(tab.id, {type: message});
+  chrome.tabs.sendMessage(tab.id, {type: message}, () => {
+      if(chrome.runtime.lastError) {
+        console.error("message failed to get sent: ", chrome.runtime.lastError.message);
+        return;
+      }
+  });
 }
 
 ttsToggle.addEventListener('click', async () => {
