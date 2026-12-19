@@ -369,6 +369,7 @@ function textSaver(nodeArr = collector()) {
 //call this for trigger
 //added logic for highlighted window instead.
 function createSimpleText() {
+    console.log("create simple text function called...")
     // preventing simplifying page twice or calling gemini a ton of times
     if (simplifyRunning) return;
     simplifyRunning = true;
@@ -405,6 +406,7 @@ function createSimpleText() {
     }    
    
     const allNodes = collector(root, range);
+    console.log("all nodes collected: ", allNodes.length);
     let optimNodes = [];
     for(let i = 0; i < allNodes.length; i++) {
       if(!originalTexts.has(allNodes[i])) {
@@ -527,6 +529,7 @@ function simplifyOff(){
 
 chrome.runtime.onMessage.addListener((request, _sender, _sendResponse) =>{
   if(request.type === "simplify_text_menu") {
+    console.log("simplify_text_menu broadcast received. creating simple text...")
     createSimpleText();
   }
 })

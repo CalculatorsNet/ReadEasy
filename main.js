@@ -303,9 +303,10 @@ activateButton.addEventListener('click', async () => {
   }
   if(simplifyCount === 1) {
     const [tab] = await chrome.tabs.query({active: true, currentWindow: true});
+    console.log("simplify_text_menu being broadcasted");
     chrome.tabs.sendMessage(tab.id, {type: "simplify_text_menu"}, () => {
       if(chrome.runtime.lastError) {
-        console.error("message failed to get sent: ", chrome.runtime.lastError.message);
+        console.error("message failed to get sent: ", chrome.runtime.lastError.message); 
         return;
       }
     });
@@ -327,6 +328,7 @@ async function updateSimplifyButtton() {
     active: true, 
     currentWindow: true
   })
+  console.log("simplify_active being broadcasted");
   chrome.tabs.sendMessage(tab.id, {type: "simplify_active"}, (response) => {
     if(chrome.runtime.lastError) {
         console.error("message failed to get sent: ", chrome.runtime.lastError.message);

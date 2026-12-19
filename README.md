@@ -16,7 +16,7 @@ ReadEasy is designed to be an all-in-one suite to help many with vision or atten
   * Scrapes all text from webpages and applies multiplies by a scale factor to increase the text size
   * The scale factor can be changed in settings
 * Simplify
-  * Extracts the contents of a webpage using tree walker and sends the contents to Gemini, which simplifies the contents so that they are easy to read and understand
+  * Extracts the contents of a user's selection on a webpage using tree walker and sends the contents to Gemini, which simplifies the contents so that they are easy to read and understand
 * Text to Speech
   * Extracts the contents of the webpage and uses the built in Chrome feature (or possibly an external API) to convert the text into audio that can be heard by individuals unable to see
 ### Settings
