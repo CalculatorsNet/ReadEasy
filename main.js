@@ -88,7 +88,7 @@ function setColor(element, count, save) {
     ttsButtons.style.display = "flex";
     ttsToggle.style.display = "";
    // ttsResume.style.display = "block";
-    ttsCancel.style.display = ""; 
+    ttsCancel.style.display = "";
   } else if (element === ttsButton) {
     ttsButtons.style.display = "none";
     ttsToggle.style.display = "none";
@@ -159,11 +159,11 @@ chrome.storage.local.get(["dysCount", "adhdCount", "lowCount", "simplifyCount", 
   lowCount = start(data.lowCount, "lowVision");
   //will either be yellow or grey, since they are different special features
   simplifyCount = 0;
-  ttsCount = 0; 
+  ttsCount = 0;
 
 
-  refreshFeatureVisuals(); 
-  updateSimplifyButtton(); 
+  refreshFeatureVisuals();
+  updateSimplifyButtton();
 })
 
 //Handles the color scheming for toggles when single and double tapped given button
@@ -186,7 +186,7 @@ function toggle(element) {
     }else if (item === "tts_but") {
       ttsCount = (ttsCount + 1) % 2;
       count = ttsCount;
-    } 
+    }
     chrome.storage.local.set({
       dysCount,
       adhdCount,
@@ -258,7 +258,7 @@ activateButton.addEventListener('click', async () => {
   //Store the slider multiplier so that when the activate button is pressed it is stored.
   await chrome.storage.local.set({ lowVisionMultiplier: Number(visionSlider.value) });
   chrome.runtime.sendMessage({
-    message: "tts" 
+    message: "tts"
   });
 });
 */
@@ -292,7 +292,7 @@ activateButton.addEventListener('click', async () => {
   })
 
   if(ttsCount === 1) {
-    const [tab] = await chrome.tabs.query({active: true, currentWindow: true}); 
+    const [tab] = await chrome.tabs.query({active: true, currentWindow: true});
     chrome.tabs.sendMessage(tab.id, {type: "tts_start"}, () => {
       //needed this stupid callbacks the errors kept getting on my nerves
       if(chrome.runtime.lastError) {
@@ -306,7 +306,7 @@ activateButton.addEventListener('click', async () => {
     console.log("simplify_text_menu being broadcasted");
     chrome.tabs.sendMessage(tab.id, {type: "simplify_text_menu"}, () => {
       if(chrome.runtime.lastError) {
-        console.error("message failed to get sent: ", chrome.runtime.lastError.message); 
+        console.error("message failed to get sent: ", chrome.runtime.lastError.message);
         return;
       }
     });
@@ -318,14 +318,14 @@ chrome.runtime.onMessage.addListener((request, _sender, _sendResponse) => {
   if(request.type === "simplify_done") {
     simplifyCount = 0;
     chrome.storage.local.set({ simplifyCount });
-    setColor(simplifyButton, 0, false); 
+    setColor(simplifyButton, 0, false);
     updateSimplifyButtton();
   }
 })
 
 async function updateSimplifyButtton() {
-  const [tab] = await chrome.tabs.query({ 
-    active: true, 
+  const [tab] = await chrome.tabs.query({
+    active: true,
     currentWindow: true
   })
   console.log("simplify_active being broadcasted");
@@ -336,10 +336,10 @@ async function updateSimplifyButtton() {
     }
     simplifyButton.disabled = !response;
     if(!response) {
-      setColor(simplifyButton, 0, false); 
+      setColor(simplifyButton, 0, false);
     }
   });
-  
+
 }
 
 
@@ -367,7 +367,7 @@ ttsToggle.addEventListener('click', async () => {
     ttsToggle.textContent = "⏸ Pause";
     toggleState = !toggleState;
   }
-}); 
+});
 
 ttsCancel.addEventListener('click', async () => {
   ttsButtonHandling("cancel");
@@ -376,7 +376,7 @@ ttsCancel.addEventListener('click', async () => {
   setColor(ttsButton, 0, false);
   ttsToggle.textContent = "⏸ Pause";
   toggleState = true;
-}); 
+});
 
 /*
 async function activateTheFeatures(){
@@ -442,7 +442,7 @@ function setPopMode(mode) {
     modernButton.style.fontWeight = "bold";
     classicButton.style.fontWeight = "250";
     if (modeInfoLabel) {
-      modeInfoLabel.textContent = "Gray: off  ··· Yellow: this site  ···  Green: all sites";
+      modeInfoLabel.textContent = "Gray: off  | Yellow: this site only |  Green: all sites";
     }
   } else {
     classicButton.style.fontWeight = "bold";
